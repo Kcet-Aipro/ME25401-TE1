@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ME25401 Thermal Engineering – I | KCET Cuddalore</title>
+<style>
+:root{--bg:#f6f9ff;--card:#fff;--ink:#0b1b3a;--mut:#4a5b7a;--bd:#d5e0f5;--pri:#1456c8}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1526;--card:#15213a;--ink:#eaf1ff;--mut:#a9b8d6;--bd:#2a3b60;--pri:#7fb0ff}}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.w{max-width:960px;margin:0 auto;padding:14px}img{max-width:100%;height:auto;border-radius:8px;background:#fff}
+h1{font-size:1.5rem;margin:.6em 0 .2em}.sub{color:var(--mut);margin:0 0 1em}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.u{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--c);border-radius:10px;padding:12px}
+.u b{display:block}.u span{color:var(--mut);font-size:.9rem}.soon{font-size:.8rem;border:1px solid var(--bd);border-radius:99px;padding:2px 8px;margin-top:6px;display:inline-block}
+footer{margin:22px 0;color:var(--mut);font-size:.85rem}
+</style></head><body><div class="w">
+<img id="b" alt="Krishnasamy College of Engineering and Technology" src="kcet-banner.jpg">
+<h1 id="t">ME25401 Thermal Engineering – I</h1><p class="sub" id="s"></p>
+<div class="g" id="g"></div>
+<footer id="f"></footer></div>
+<script src="site-config.js"></script>
+<script>
+const S=window.SITE,C=S.course;
+t.textContent=C.code+" "+C.title+" · "+C.titleTa;
+s.textContent=C.programme+", Semester "+C.semester+" ("+C.regulation+") · Classes begin "+C.firstClass+" · Site opens before the first class";
+S.units.forEach(u=>{g.insertAdjacentHTML("beforeend",`<div class="u" style="--c:${u.c}"><b>${u.icon} Unit ${u.n}: ${u.name}</b><span>${u.ta}</span><br><span class="soon">${u.ready?"Open":"Coming soon"}</span></div>`)});
+f.textContent=S.faculty.name+", "+S.faculty.role+" · "+S.faculty.college+" · Sources will be acknowledged on each page.";
+</script></body></html>
