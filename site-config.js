@@ -3,7 +3,7 @@ window.SITE = {
   course: { code: "ME25401", title: "Thermal Engineering – I", titleTa: "வெப்ப இயந்திரவியல் – I",
     programme: "B.E. Mechanical Engineering", semester: "IV", regulation: "R2025", cohort: "2026-27 (Even)",
     firstClass: "2026-12-21", examStart: "2027-05-05", dateNote: "Dates are tentative until the college calendar is circulated" },
-  faculty: { name: "Dr. S. Karthikeyan", role: "Professor of Mechanical Engineering", college: "Krishnasamy College of Engineering & Technology, Cuddalore", home: "https://karthi21c.github.io/" },
+  faculty: { name: "Dr. S. Karthikeyan", role: "Professor of Mechanical Engineering", college: "Krishnasamy College of Engineering & Technology, Cuddalore", home: "https://kcet-aipro.github.io/" },
   banner: "kcet-banner.jpg",
   /* Units follow the approved course work plan: periods per unit and colour code */
   units: [
