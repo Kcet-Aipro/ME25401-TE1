@@ -20,4 +20,4 @@ Course site for B.E. Mechanical Engineering, Semester IV, 2026-27 (even semester
 - Three slip tests (20 marks each) per entry are added as bonus to the test marks, capped at 100 and converted to 50.
 
 ## Publishing
-Settings → Pages → Deploy from branch → `main` / root. Turn flags on in `site-config.js` only after the content is approved.
+Repository: https://github.com/Kcet-Aipro/ME25401-TE1 . Settings → Pages → Deploy from branch → `main` / root. The site then opens at https://kcet-aipro.github.io/ME25401-TE1/ . Turn flags on in `site-config.js` only after the content is approved.
