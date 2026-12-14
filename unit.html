@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ME25401 Unit | KCET Cuddalore</title>
+<style>
+:root{--bg:#f6f9ff;--card:#fff;--ink:#0b1b3a;--mut:#4a5b7a;--bd:#d5e0f5;--c:#1456c8;--t:#e8f0ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1526;--card:#15213a;--ink:#eaf1ff;--mut:#a9b8d6;--bd:#2a3b60}}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.w{max-width:900px;margin:0 auto;padding:12px}img{max-width:100%;height:auto;border-radius:8px;background:#fff}
+a{color:var(--c)}h1{font-size:1.35rem;margin:.5em 0}h2{font-size:1.1rem;margin:1.4em 0 .5em;border-left:6px solid var(--c);padding-left:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;margin:8px 0}
+.ta{display:block;color:var(--mut);margin-top:4px}.off .ta{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.note{border:1px dashed var(--c);border-radius:8px;padding:8px;margin:8px 0;font-size:.9rem}
+button{font:inherit;border:1px solid var(--c);background:var(--t);color:#0b1b3a;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:36px}
+button.on{background:var(--c);color:#fff}input[type=text],textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--ink)}
+.sol{white-space:pre-line;margin-top:8px;padding:8px;border-radius:8px;background:var(--t);color:#0b1b3a}.part{font-weight:700;color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:6px;text-align:left;vertical-align:top}.sc{overflow-x:auto}
+code{background:var(--t);color:#0b1b3a;padding:1px 5px;border-radius:5px}footer{margin:22px 0;color:var(--mut);font-size:.85rem}
+@media print{button,.bar,textarea{display:none}.card{break-inside:avoid}}
+</style></head><body><div class="w" id="w">
+<p><a href="./">← ME25401 home</a></p><img id="b" alt="Krishnasamy College of Engineering and Technology">
+<h1 id="h"></h1><div id="note"></div>
+<div class="bar"><label><input type="checkbox" id="tg" checked> தமிழ் (Thanglish) on / off</label><span id="prog"></span></div>
+<h2>Why, How, What</h2><div id="gc"></div>
+<h2>Key points</h2><div id="kp"></div>
+<h2>Formula gist</h2><div class="sc"><table id="fm"></table></div>
+<h2>Glossary with Tamil meaning</h2><input type="text" id="q" placeholder="Search a word"><div id="gl"></div>
+<h2>Worked examples</h2><div id="ex"></div>
+<footer id="f"></footer></div>
+<script src="site-config.js"></script>
+<script>
+const S=window.SITE,P=new URLSearchParams(location.search),N=+P.get("n")||1,$=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const info=S.units.find(u=>u.n===N)||S.units[0];
+document.documentElement.style.setProperty("--c",info.c);document.documentElement.style.setProperty("--t",info.t);
+$("b").src=S.banner;document.title=`Unit ${N}: ${info.name} | ${S.course.code}`;
+$("h").textContent=`${info.icon} Unit ${N}: ${info.name} · ${info.ta}`;
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let spoken=null;
+function listen(text,lang,btn){
+  if(!("speechSynthesis" in window)){alert("Listen is not available on this browser. Try Chrome.");return}
+  const ss=window.speechSynthesis; if(spoken===btn){ss.cancel();spoken=null;btn.classList.remove("on");return}
+  ss.cancel();document.querySelectorAll("button.on").forEach(b=>b.classList.remove("on"));
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;
+  const v=ss.getVoices().find(v=>v.lang.replace("_","-").toLowerCase().startsWith(lang.toLowerCase()));if(v)u.voice=v;
+  u.onend=()=>{spoken=null;btn.classList.remove("on")};spoken=btn;btn.classList.add("on");ss.speak(u)}
+const lb=(t,l)=>{const b=el("button",null,l==="ta-IN"?"🔊 தமிழ்":"🔊 English");b.onclick=()=>listen(t,l,b);return b};
+$("tg").checked=LS.get("me25401-ta")!=="0";
+function applyTa(){$("w").classList.toggle("off",!$("tg").checked);LS.set("me25401-ta",$("tg").checked?"1":"0")}
+$("tg").onchange=applyTa;applyTa();
+const s=document.createElement("script");s.src=`unit${N}.js`;
+s.onerror=()=>{$("note").append(el("div","note","This unit is not on the site yet."))};
+s.onload=()=>render(window.UNIT);document.body.appendChild(s);
+function render(U){
+  if(!U.approved)$("note").append(el("div","note","Draft: waiting for faculty approval. Content may change."));
+  if(!U.tamilReviewed&&S.tamilStatus==="under review")$("note").append(el("div","note","தமிழ் உரை மறுஆய்வில் உள்ளது (Tamil under review)."));
+  U.goldenCircle.forEach(g=>{const c=el("div","card");c.append(el("span","part",g.part),el("div",null,g.en));
+    const t=el("span","ta",g.ta);c.append(t,lb(g.en,"en-IN"),lb(g.ta,"ta-IN"));$("gc").append(c)});
+  const key=`me25401-u${N}-kp`;let done=JSON.parse(LS.get(key)||"[]");
+  const prog=()=>$("prog").textContent=`Understood: ${done.length} of ${U.keyPoints.length} (saved on this device only)`;
+  U.keyPoints.forEach(k=>{const c=el("div","card");c.append(el("b",null,`${k.n}. (${k.session}) `),el("span",null,k.en),el("span","ta",k.ta));
+    const l=el("label",null," ");const cb=document.createElement("input");cb.type="checkbox";cb.checked=done.includes(k.n);
+    cb.onchange=()=>{done=cb.checked?[...new Set([...done,k.n])]:done.filter(x=>x!==k.n);LS.set(key,JSON.stringify(done));prog()};
+    l.prepend(cb);l.append("I understood this");const r=el("div","bar");r.append(lb(k.en,"en-IN"),lb(k.ta,"ta-IN"),l);c.append(r);$("kp").append(c)});prog();
+  const hr=el("tr");["Name","Formula","Symbols"].forEach(h=>hr.append(el("th",null,h)));$("fm").append(hr);
+  U.formulas.forEach(f=>{const r=el("tr");const c2=el("td");c2.append(el("code",null,f.formula));r.append(el("td",null,f.name),c2,el("td",null,f.symbols));$("fm").append(r)});
+  const gl=()=>{$("gl").textContent="";const q=$("q").value.toLowerCase();
+    U.glossary.filter(g=>(g.term+g.meaning+g.ta).toLowerCase().includes(q)).forEach(g=>{const c=el("div","card");c.append(el("b",null,g.term+": "),el("span",null,g.meaning),el("span","ta",g.ta));$("gl").append(c)})};
+  $("q").oninput=gl;gl();
+  U.examples.forEach(e=>{const c=el("div","card");c.append(el("b",null,e.item),el("div",null,e.problem));
+    const ta=document.createElement("textarea");ta.rows=3;ta.placeholder="Try it on paper first, then write your steps or answer here";
+    const b=el("button",null,"Check my attempt");const sol=el("div","sol");sol.hidden=true;
+    b.onclick=()=>{if(ta.value.trim().length<3){alert("Write your attempt first. Then the solution opens. / முதலில் உங்கள் முயற்சியை எழுதுங்கள்.");return}
+      sol.hidden=false;sol.textContent=e.solution;if(!sol.nextSibling){const t=el("span","ta",e.ta);c.append(t)}};
+    c.append(ta,b,sol);$("ex").append(c)});
+  $("f").textContent=`${S.faculty.name}, ${S.faculty.role} · ${S.faculty.college}. Sources: standard textbooks listed in the syllabus; steam values from IAPWS-IF97. Progress is saved only in your browser.`;
+}
+</script></body></html>

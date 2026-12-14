@@ -4,7 +4,9 @@ Course site for B.E. Mechanical Engineering, Semester IV, 2026-27 (even semester
 
 ## Files
 - `site-config.js` – the one file edited per cohort: dates, units, feature flags, assessment rules.
-- `index.html` – home page (placeholder until Unit 1 and Unit 2 are approved).
+- `index.html` – home page with the five unit cards; a unit opens when its `ready` flag is true in `site-config.js`.
+- `unit.html` – one page for every unit (`unit.html?n=2`): golden circle, key points with a Listen button and Tamil switch, formula gist, glossary search, worked examples that open after an attempt.
+- `unit1.js`, `unit2.js` – unit content from the approved review sheets (`approved` and `tamilReviewed` flags control the draft notes).
 - `kcet-banner.jpg` – college banner.
 - `schedule.js`, `tests.html`, unit pages, practice, simulations – added stage by stage after approval.
 

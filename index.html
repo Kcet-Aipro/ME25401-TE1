@@ -8,7 +8,7 @@
 h1{font-size:1.5rem;margin:.6em 0 .2em}.sub{color:var(--mut);margin:0 0 1em}
 .g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .u{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--c);border-radius:10px;padding:12px}
-.u b{display:block}.u span{color:var(--mut);font-size:.9rem}.soon{font-size:.8rem;border:1px solid var(--bd);border-radius:99px;padding:2px 8px;margin-top:6px;display:inline-block}
+.u b{display:block}.u span{color:var(--mut);font-size:.9rem}.soon{text-decoration:none;color:inherit;font-size:.8rem;border:1px solid var(--bd);border-radius:99px;padding:2px 8px;margin-top:6px;display:inline-block}
 footer{margin:22px 0;color:var(--mut);font-size:.85rem}
 </style></head><body><div class="w">
 <img id="b" alt="Krishnasamy College of Engineering and Technology" src="kcet-banner.jpg">
@@ -20,6 +20,6 @@ footer{margin:22px 0;color:var(--mut);font-size:.85rem}
 const S=window.SITE,C=S.course;
 t.textContent=C.code+" "+C.title+" · "+C.titleTa;
 s.textContent=C.programme+", Semester "+C.semester+" ("+C.regulation+") · Classes begin "+C.firstClass+" · Site opens before the first class";
-S.units.forEach(u=>{g.insertAdjacentHTML("beforeend",`<div class="u" style="--c:${u.c}"><b>${u.icon} Unit ${u.n}: ${u.name}</b><span>${u.ta}</span><br><span class="soon">${u.ready?"Open":"Coming soon"}</span></div>`)});
+S.units.forEach(u=>{g.insertAdjacentHTML("beforeend",`<div class="u" style="--c:${u.c}"><b>${u.icon} Unit ${u.n}: ${u.name}</b><span>${u.ta}</span><br>${u.ready?`<a class="soon" href="unit.html?n=${u.n}">Open unit →</a>`:`<span class="soon">Coming soon</span>`}</div>`)});
 f.textContent=S.faculty.name+", "+S.faculty.role+" · "+S.faculty.college+" · Sources will be acknowledged on each page.";
 </script></body></html>
