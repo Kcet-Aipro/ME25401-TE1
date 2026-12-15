@@ -14,12 +14,13 @@ footer{margin:22px 0;color:var(--mut);font-size:.85rem}
 <img id="b" alt="Krishnasamy College of Engineering and Technology" src="kcet-banner.jpg">
 <h1 id="t">ME25401 Thermal Engineering – I</h1><p class="sub" id="s"></p>
 <div class="g" id="g"></div>
-<footer id="f"></footer></div>
+<p id="pr"></p><footer id="f"></footer></div>
 <script src="site-config.js"></script>
 <script>
 const S=window.SITE,C=S.course;
 t.textContent=C.code+" "+C.title+" · "+C.titleTa;
 s.textContent=C.programme+", Semester "+C.semester+" ("+C.regulation+") · Classes begin "+C.firstClass+" · Site opens before the first class";
 S.units.forEach(u=>{g.insertAdjacentHTML("beforeend",`<div class="u" style="--c:${u.c}"><b>${u.icon} Unit ${u.n}: ${u.name}</b><span>${u.ta}</span><br>${u.ready?`<a class="soon" href="unit.html?n=${u.n}">Open unit →</a>`:`<span class="soon">Coming soon</span>`}</div>`)});
+if(S.flags.practice)pr.innerHTML=`<a class="soon" href="practice.html">🎯 Practice: GATE-standard MCQs →</a>`;
 f.textContent=S.faculty.name+", "+S.faculty.role+" · "+S.faculty.college+" · Sources will be acknowledged on each page.";
 </script></body></html>

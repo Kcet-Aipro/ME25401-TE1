@@ -7,7 +7,7 @@ window.SITE = {
   banner: "kcet-banner.jpg",
   /* Units follow the approved course work plan: periods per unit and colour code */
   units: [
-    { n: 1, name: "Air Standard Cycles", ta: "காற்று அடிப்படை சுழற்சிகள்", icon: "🔁", c: "#d9622b", t: "#fbe9de", periods: 11, ready: false },
+    { n: 1, name: "Air Standard Cycles", ta: "காற்று அடிப்படை சுழற்சிகள்", icon: "🔁", c: "#d9622b", t: "#fbe9de", periods: 11, ready: true },
     { n: 2, name: "Vapour Power Cycles", ta: "நீராவி சக்தி சுழற்சிகள்", icon: "♨️", c: "#2f7d46", t: "#e6f3ea", periods: 10, ready: true },
     { n: 3, name: "Internal Combustion Engines", ta: "உள் எரி பொறிகள்", icon: "🏍️", c: "#2f6db5", t: "#e3edf8", periods: 10, ready: false },
     { n: 4, name: "IC Engine Testing and Auxiliary Systems", ta: "பொறி சோதனையும் துணை அமைப்புகளும்", icon: "🧪", c: "#6a4c93", t: "#efe9f6", periods: 11, ready: false },
@@ -15,7 +15,7 @@ window.SITE = {
   ],
   tamilStatus: "under review",          /* change to "reviewed" after Tamil approval */
   flags: { thanglish: true, listen: true, glossary: true, formulas: true, maps: false, sims: false, ladder: false,
-           practice: false, leaderboard: false, revision: false, last24: false, agent: false, analytics: false },
+           practice: true, leaderboard: false, revision: false, last24: false, agent: false, analytics: false },
   analyticsEndpoint: "",                /* Apps Script web app URL, added at the analytics stage */
   /* R2025 continuous assessment: two web portal entries, each out of 100 (50 activity + 50 tests) */
   assessment: {
