@@ -38,12 +38,12 @@ const S=window.SITE,$=i=>document.getElementById(i);
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 $("b").src=S.banner;$("tg").checked=LS.get("me25401-ta")!=="0";
 const ap=()=>{$("w").classList.toggle("off",!$("tg").checked);LS.set("me25401-ta",$("tg").checked?"1":"0")};$("tg").onchange=ap;ap();
-const items=[["Open Unit 1 and read the Why, How, What","Unit 1-ஐ திறந்து Why, How, What படித்தேன்"],["Press the 🔊 Listen button once","🔊 Listen button-ஐ ஒருமுறை அழுத்தினேன்"],["Switch the Tamil line off and on","தமிழ் switch-ஐ off, on செய்து பார்த்தேன்"],["Try one worked example on paper","ஒரு worked example-ஐ paper-ல் முயற்சித்தேன்"],["Do five practice questions","ஐந்து practice கேள்விகளைச் செய்தேன்"]];
+const items=[["Open Unit 1 and read the Why, How, What","Unit 1-ஐ திறந்து Why, How, What படித்தேன்"],["Press the 🔊 Listen button once","🔊 Listen button-ஐ ஒருமுறை அழுத்தினேன்"],["Switch the Tamil line off and on","தமிழ் switch-ஐ off, on செய்து பார்த்தேன்"],["Try one worked example on paper","ஒரு worked example-ஐ paper-ல் முயற்சித்தேன்"],["Do the Week 1 diagnostic (it is not marked)","Week 1 diagnostic செய்தேன் (இது marks-க்கு இல்லை)"],["Do five practice questions","ஐந்து practice கேள்விகளைச் செய்தேன்"]];
 let done=JSON.parse(LS.get("me25401-week1")||"[]");
 items.forEach((it,i)=>{const l=document.createElement("label");l.className="t";const c=document.createElement("input");c.type="checkbox";c.checked=done.includes(i);
   c.onchange=()=>{done=c.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);LS.set("me25401-week1",JSON.stringify(done))};
   l.append(c,it[0]);const t=document.createElement("span");t.className="ta";t.textContent=it[1];l.append(t);$("ck").append(l)});
 S.units.filter(u=>u.ready).forEach(u=>{const a=document.createElement("a");a.className="btn";a.href=`unit.html?n=${u.n}`;a.textContent=`${u.icon} Unit ${u.n}`;$("go").append(a)});
-if(S.flags.practice){const a=document.createElement("a");a.className="btn";a.href="practice.html";a.textContent="🎯 Practice";$("go").append(a)}
+if(S.flags.practice){const d=document.createElement("a");d.className="btn";d.href="practice.html?u=0";d.textContent="🩺 Week 1 diagnostic";$("go").append(d);const a=document.createElement("a");a.className="btn";a.href="practice.html";a.textContent="🎯 Practice";$("go").append(a)}
 $("f").textContent=`${S.faculty.name}, ${S.faculty.role} · ${S.faculty.college}. Your ticks are saved on this device only.`;
 </script></body></html>

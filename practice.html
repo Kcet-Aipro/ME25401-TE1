@@ -16,7 +16,7 @@ button.pri{background:var(--c);color:#fff}.opt{display:block;width:100%;text-ali
 <h1>🎯 Practice: GATE-standard MCQs</h1>
 <p class="mut">Practice for learning. No marks come from this page. Your scores stay on this device only.</p>
 <div class="card" id="setup"></div><div id="run"></div></div>
-<script src="site-config.js"></script><script src="practice-data-b1.js"></script><script src="practice-data-b2.js"></script>
+<script src="site-config.js"></script><script src="practice-data-b1.js"></script><script src="practice-data-b2.js"></script><script src="practice-data-d.js"></script>
 <script>
 const S=window.SITE,B=window.QBANK||[],$=i=>document.getElementById(i);
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -28,18 +28,20 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function streak(){const d=new Date().toISOString().slice(0,10);st.days=st.days||[];if(!st.days.includes(d))st.days.push(d);save();
   let n=0,t=new Date();while(st.days.includes(t.toISOString().slice(0,10))){n++;t.setDate(t.getDate()-1)}return n}
 function setup(){const s=$("setup");s.textContent="";
-  const best=Object.entries(st.best||{}).map(([u,v])=>`Unit ${u}: best ${v}%`).join(" · ")||"No attempts yet";
+  const nm=u=>+u===0?"Diagnostic":"Unit "+u;const best=Object.entries(st.best||{}).map(([u,v])=>`${nm(u)}: best ${v}%`).join(" · ")||"No attempts yet";
   s.append(el("div","mut","Your best scores: "+best+(st.days?` · Practice days: ${st.days.length}`:"")));
   const r=el("div","row");const sel=document.createElement("select");
-  units.forEach(u=>{const o=el("option",null,`Unit ${u} (${B.filter(q=>q.u===u).length} questions)`);o.value=u;sel.append(o)});
+  units.forEach(u=>{const o=el("option",null,`${u===0?"Week 1 diagnostic (not marked)":"Unit "+u} (${B.filter(q=>q.u===u).length} questions)`);o.value=u;sel.append(o)});
   const mo=document.createElement("select");[["practice","Practice mode: answer and learn"],["exam","Exam mode: timed, marks at the end"]].forEach(([v,t])=>{const o=el("option",null,t);o.value=v;mo.append(o)});
   const neg=document.createElement("input");neg.type="checkbox";const nl=el("label",null," GATE negative marking (−1/3)");nl.prepend(neg);
+  const pu=new URLSearchParams(location.search).get("u");if(pu!==null&&[...sel.options].some(o=>o.value===pu))sel.value=pu;
   const go=el("button","pri","Start");go.onclick=()=>start(+sel.value,mo.value,neg.checked);r.append(sel,mo,go);s.append(r,nl)}
 function start(u,mode,neg){const qs=shuffle(B.filter(q=>q.u===u));let i=0,score=0,wrong=[],tm=null,left=qs.length*60;
   const run=$("run");run.textContent="";
   function finish(){clearInterval(tm);run.textContent="";const pct=Math.round(score/qs.length*100);
     st.best=st.best||{};if(pct>(st.best[u]||0))st.best[u]=pct;const sk=streak();save();
-    const c=el("div","card");c.append(el("h2",null,`Score: ${Math.round(score*100)/100} of ${qs.length} (${pct}%)`),el("div","mut",`Practice streak: ${sk} day${sk>1?"s":""}. A streak counts each day you practise.`));
+    const c=el("div","card");if(u===0){c.append(el("p",null,pct>=80?"You are ready for Unit 1. 👍 Keep going.":pct>=50?"A good start. Look at the questions below and revise those topics. Ask in class if anything is unclear.":"This is only a check, not a mark. Your faculty will help you revise these basics in the first week. உதவி கேளுங்கள்."))}
+    c.append(el("h2",null,`Score: ${Math.round(score*100)/100} of ${qs.length} (${pct}%)`),el("div","mut",`Practice streak: ${sk} day${sk>1?"s":""}. A streak counts each day you practise.`));
     wrong.forEach(q=>{const d=el("div","card");d.append(el("b",null,q.q),el("div",null,"Correct: "+q.o[q.a]),el("div","ex",q.ex),el("span","ta",q.tip));run.append(d)});
     const again=el("button","pri","Practise again");again.onclick=()=>{run.textContent="";setup()};c.append(again);run.prepend(c)}
   function show(){run.textContent="";if(i>=qs.length)return finish();const q=qs[i];const c=el("div","card");
