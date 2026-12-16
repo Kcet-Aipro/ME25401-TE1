@@ -14,7 +14,7 @@ window.SITE = {
     { n: 5, name: "Gas Turbine Cycles and Jet Propulsion", ta: "வாயு விசையாழி சுழற்சிகளும் ஜெட் உந்துதலும்", icon: "✈️", c: "#14877c", t: "#e0f3f1", periods: 10, ready: false }
   ],
   tamilStatus: "under review",          /* change to "reviewed" after Tamil approval */
-  flags: { thanglish: true, listen: true, glossary: true, formulas: true, maps: false, sims: false, ladder: false,
+  flags: { orientation: true, thanglish: true, listen: true, glossary: true, formulas: true, maps: false, sims: false, ladder: false,
            practice: true, leaderboard: false, revision: false, last24: false, agent: false, analytics: false },
   analyticsEndpoint: "",                /* Apps Script web app URL, added at the analytics stage */
   /* R2025 continuous assessment: two web portal entries, each out of 100 (50 activity + 50 tests) */
