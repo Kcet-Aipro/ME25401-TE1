@@ -1,25 +1,27 @@
-# ME25401 Thermal Engineering – I (R2025) | KCET Cuddalore
+# ME25401 Thermal Engineering – I: course site
 
-Course site for B.E. Mechanical Engineering, Semester IV, 2026-27 (even semester). Faculty: Dr. S. Karthikeyan.
+Live: https://kcet-aipro.github.io/ME25401-TE1/
+B.E. Mechanical Engineering, Semester IV, Anna University **Regulations 2025**, KCET Cuddalore. Built on the CME392 course-site engine.
 
-## Files
-- `site-config.js` – the one file edited per cohort: dates, units, feature flags, assessment rules.
-- `index.html` – home page with the five unit cards; a unit opens when its `ready` flag is true in `site-config.js`.
-- `unit.html` – one page for every unit (`unit.html?n=2`): golden circle, key points with a Listen button and Tamil switch, formula gist, glossary search, worked examples that open after an attempt.
-- `unit1.js`, `unit2.js` – unit content from the approved review sheets (`approved` and `tamilReviewed` flags control the draft notes).
-- `kcet-banner.jpg` – college banner.
-- `schedule.js`, `tests.html`, unit pages, practice, simulations – added stage by stage after approval.
+## Files (Stage 1A scaffold)
+| File | Purpose |
+|---|---|
+| `index.html` | Home: today's session, six-unit strip, Golden Circle, learning mode |
+| `orientation.html` | Start here: course outcomes, how a unit works, R2025 marks, prerequisites, AI rules |
+| `syllabus.html` | R2025 syllabus, activities, CO–PO–PSO mapping, references |
+| `tests.html` | R2025 assessment (CA 40 / ESE 60, CA split from the syllabus, attendance rules), windows, slip tests and assignments |
+| `calendar.html` | All 77 sessions with unit filter |
+| `glossary.html` + `glossary.js` | English terms with Thanglish lines (48 terms, Units I–VI) |
+| `coming.html` | Shown for a unit until its pack is ready |
+| `schedule.js` | 77-session calendar: AU even-semester dates + KCET timetable periods (Mon P1, Tue P5, Wed P7, Thu P4, Fri P3) + 1 extra class on 23 Dec |
+| `site-config.js` | Units, colours, opening dates, CA split, analytics endpoint |
+| `common.js`, `cme.css` | Shared engine (navigation, Thanglish switch, Listen) |
 
-## Rules followed
-- Short sentences; Thanglish (Tamil with English technical words) with a switch to turn Tamil off; Tamil marked "under review" until approved.
-- Every item stays inside the ME25401 syllabus; sources are acknowledged.
-- Public pages store no names or marks. No question papers or answer keys are published here.
-- Dates stay tentative until the college academic calendar is circulated.
+## Rules
+- Thanglish lines (Tamil script with English technical terms) are reviewed by the faculty; the switch in the top bar turns Tamil on or off.
+- Banks, slides and videos stay on Google Drive (view-only); this public repository holds no question papers.
+- Dates and periods follow the KCET timetable (signed 16 Dec 2026); edit `schedule.js` if it changes.
+- Learner data stays on the device (keys start with `te1_`) unless the learner joins the register.
 
-## R2025 continuous assessment (two web portal entries, each out of 100)
-- Activity marks 45 to 50 from engagement (quiz, GATE-standard review, MCQ, simulation, concept map).
-- Test marks 50: CA-I from IAT 1 (100); CA-II from the better of Unit Test 1 + Unit Test 2 (50 + 50) or IAT 2 (100).
-- Three slip tests (20 marks each) per entry are added as bonus to the test marks, capped at 100 and converted to 50.
-
-## Publishing
-Repository: https://github.com/Kcet-Aipro/ME25401-TE1 . Settings → Pages → Deploy from branch → `main` / root. The site then opens at https://kcet-aipro.github.io/ME25401-TE1/ . Turn flags on in `site-config.js` only after the content is approved.
+## Build plan
+Unit packs one week before each unit: I by 21 Dec 2026, II by 20 Jan, III by 2 Feb, IV by 16 Feb, V by 8 Mar, VI by 22 Mar 2027.

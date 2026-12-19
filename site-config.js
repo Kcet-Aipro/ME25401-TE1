@@ -1,30 +1,22 @@
-/* ME25401 Thermal Engineering – I | KCET Cuddalore | edit this one file for each cohort */
+/* ME25401 site settings. EACH NEW COHORT: edit only this file and schedule.js (see README.md). */
 window.SITE = {
-  course: { code: "ME25401", title: "Thermal Engineering – I", titleTa: "வெப்ப இயந்திரவியல் – I",
-    programme: "B.E. Mechanical Engineering", semester: "IV", regulation: "R2025", cohort: "2026-27 (Even)",
-    firstClass: "2026-12-21", examStart: "2027-05-05", dateNote: "Dates are tentative until the college calendar is circulated" },
-  faculty: { name: "Dr. S. Karthikeyan", role: "Professor of Mechanical Engineering", college: "Krishnasamy College of Engineering & Technology, Cuddalore", home: "https://kcet-aipro.github.io/" },
-  banner: "kcet-banner.jpg",
-  /* Units follow the approved course work plan: periods per unit and colour code */
+  course: "ME25401", title: "Thermal Engineering – I",
+  siteUrl: "https://kcet-aipro.github.io/ME25401-TE1/",
+  regulation: "R2025", cohort: "2026–27", startDate: "2026-12-21",
+  updated: "19 Dec 2026",
+  /* s0 = first session number of the unit in schedule.js */
   units: [
-    { n: 1, name: "Air Standard Cycles", ta: "காற்று அடிப்படை சுழற்சிகள்", icon: "🔁", c: "#d9622b", t: "#fbe9de", periods: 11, ready: true },
-    { n: 2, name: "Vapour Power Cycles", ta: "நீராவி சக்தி சுழற்சிகள்", icon: "♨️", c: "#2f7d46", t: "#e6f3ea", periods: 10, ready: true },
-    { n: 3, name: "Internal Combustion Engines", ta: "உள் எரி பொறிகள்", icon: "🏍️", c: "#2f6db5", t: "#e3edf8", periods: 10, ready: false },
-    { n: 4, name: "IC Engine Testing and Auxiliary Systems", ta: "பொறி சோதனையும் துணை அமைப்புகளும்", icon: "🧪", c: "#6a4c93", t: "#efe9f6", periods: 11, ready: false },
-    { n: 5, name: "Gas Turbine Cycles and Jet Propulsion", ta: "வாயு விசையாழி சுழற்சிகளும் ஜெட் உந்துதலும்", icon: "✈️", c: "#14877c", t: "#e0f3f1", periods: 10, ready: false }
+    {n:1, r:"I",   s0:2,  short:"Air Standard Cycles",  name:"Air Standard Cycles",                     ta:"Air standard cycles (காற்று நியமச் சுழற்சிகள்)",       c:"#c43d52", t:"#fbe9ec", ready:false},
+    {n:2, r:"II",  s0:14, short:"Vapour Power Cycles",  name:"Vapour Power Cycles",                     ta:"Vapour power cycles (நீராவி சக்திச் சுழற்சிகள்)",      c:"#2f7d46", t:"#e6f3ea", ready:false},
+    {n:3, r:"III", s0:25, short:"IC Engines",           name:"Internal Combustion Engines",             ta:"IC engines (உள் எரி பொறிகள்)",                         c:"#6a4c93", t:"#efe9f6", ready:false},
+    {n:4, r:"IV",  s0:36, short:"Engine Testing",       name:"IC Engine Testing",                       ta:"Engine testing (பொறி சோதனை)",                          c:"#14877c", t:"#e0f3f1", ready:false},
+    {n:5, r:"V",   s0:47, short:"Auxiliary Systems",    name:"IC Engine Auxiliary Systems",             ta:"Auxiliary systems (துணை அமைப்புகள்)",                  c:"#c98512", t:"#fbf0da", ready:false},
+    {n:6, r:"VI",  s0:58, short:"Gas Turbines and Jets",name:"Gas Turbines and Jet Propulsion",         ta:"Gas turbine, jet propulsion (வாயு டர்பைன், ஜெட் உந்துவிசை)", c:"#8e3b2f", t:"#f6e3df", ready:false}
   ],
-  tamilStatus: "under review",          /* change to "reviewed" after Tamil approval */
-  flags: { orientation: true, thanglish: true, listen: true, glossary: true, formulas: true, maps: false, sims: false, ladder: false,
-           practice: true, leaderboard: false, revision: false, last24: false, agent: false, analytics: false },
-  analyticsEndpoint: "",                /* Apps Script web app URL, added at the analytics stage */
-  /* R2025 continuous assessment: two web portal entries, each out of 100 (50 activity + 50 tests) */
-  assessment: {
-    entries: [
-      { id: "CA-I",  activity: { min: 45, max: 50 }, test: "IAT 1 (100)",                         slipBonus: "3 slip tests, 20 marks each" },
-      { id: "CA-II", activity: { min: 45, max: 50 }, test: "Better of (Unit Test 1 + Unit Test 2) or IAT 2 (100)", slipBonus: "3 slip tests, 20 marks each" }
-    ],
-    testCap: 100, testToMarks: 50,
-    slipTests: ["Air standard cycles", "Vapour power cycles", "IC engines", "IC engine testing", "IC engine auxiliary systems", "Gas turbine cycles"]
-  },
-  privacy: "Public pages store no names. Graded activity is logged against register numbers in a restricted Google Sheet only; the leaderboard uses opt-in nicknames."
+  readyDates: {1:"21 Dec 2026", 2:"20 Jan 2027", 3:"2 Feb 2027", 4:"16 Feb 2027", 5:"8 Mar 2027", 6:"22 Mar 2027"},
+  /* R2025: CA 40 % + ESE 60 %. Split of CA follows the ME25401 syllabus; the faculty may adjust it (see tests.html). */
+  ca: { quiz:10, assignments:20, gate:20, internal:50, attendanceMarks:"1–5 (R2025 clause 11.3)" },
+  analytics: { endpoint: "" /* Apps Script web app URL; leave blank until the register is set up */, showCounter:false },
+  leaderboard: { optIn:true, top:10 },
+  ask: { faculty:false }
 };

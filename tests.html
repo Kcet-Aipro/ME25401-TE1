@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><title>Assessment and dates | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script></head><body><div id="top"></div><main id="main">
+<h1>Assessment and dates</h1>
+<p class="note">Anna University Regulations 2025, clause 17.3 (theory courses) and the ME25401 syllabus. Dates are tentative until the KCET timetable and assessment calendar are published.</p>
+<h2>How the 100 marks are made</h2>
+<div class="tw"><table><thead><tr><th>Part</th><th>Weight</th><th>What it contains</th></tr></thead><tbody>
+<tr><td>Continuous assessment (CA)</td><td>40 %</td><td>Internal examinations, quizzes, assignments and GATE/ESE question review (split below)</td></tr>
+<tr><td>End-semester examination (ESE)</td><td>60 %</td><td>3-hour paper for 100 marks: Part A multiple-choice (1 mark each), Part B short answers (3 marks each), Part C detailed answers (12 marks each)</td></tr>
+</tbody></table></div>
+<h2>Split of continuous assessment (ME25401 syllabus)</h2>
+<div class="tw"><table><thead><tr><th>Component</th><th>Share of CA</th><th>Out of 40</th><th>On this site</th></tr></thead><tbody>
+<tr><td>Quiz</td><td>10 %</td><td>4</td><td>Practice and game quizzes; class quiz in each unit</td></tr>
+<tr><td>Assignments</td><td>20 %</td><td>8</td><td>One per unit, including the syllabus activities (programs and reports)</td></tr>
+<tr><td>Review of GATE/ESE questions</td><td>20 %</td><td>8</td><td>GATE/ESE-standard objective questions in every unit; review sessions before the examinations</td></tr>
+<tr><td>Internal examinations (IE 1 and IE 2)</td><td>50 %</td><td>20</td><td>IE 1: Units I–III · IE 2: Units IV–VI (tentative)</td></tr>
+</tbody></table></div>
+<p class="note" id="flex">The faculty may adjust the conduct of each component (for example the number of quizzes or how assignment marks are given); any change will be announced in class and shown here. Attendance marks (80–85 %: 1, 86–90 %: 2, 91–95 %: 3, above 95 %: 5) are included in continuous assessment as per Regulations 2025 clause 11.3, in the manner the faculty announces.</p>
+<h2>Attendance</h2><p>At least <b>80 % overall attendance</b> is required (Regulations 2025, clause 11). With a medical certificate submitted within 5 days, a student with at least 70 % may be considered by the Head of the Institution. Each course needs 75 % to write its end-semester examination.</p>
+<p class="ta">குறைந்தது 80 % overall attendance தேவை. Medical certificate 5 நாட்களுக்குள் கொடுக்க வேண்டும்.</p>
+<h2>Windows (tentative, from the Anna University calendar)</h2><ul>
+<li>Classes begin 21 Dec 2026; winter vacation 01–17 Jan 2027; classes resume 18 Jan 2027</li>
+<li>CA-I window (IE 1, Units I–III): 19 Feb to 02 Mar 2027</li>
+<li>CA-II window (IE 2, Units IV–VI): 06 to 20 Apr 2027</li>
+<li>Last working day 30 Apr 2027; end-semester examinations begin May 2027</li></ul>
+<h2>Slip tests and assignments</h2>
+<div class="tw"><table><thead><tr><th>Session</th><th>Date</th><th>What</th></tr></thead><tbody id="tb"></tbody></table></div>
+</main><footer id="foot"></footer>
+<script>document.getElementById('tb').innerHTML=SCHEDULE.filter(function(s){return s.t==='Slip test'||s.asg}).map(function(s){return '<tr><td>S'+s.n+'</td><td>'+CME.fmt(s.d)+'</td><td>'+CME.esc(s.t==='Slip test'?s.topic:s.asg+' (Unit '+s.u+')')+'</td></tr>'}).join('')</script></body></html>
