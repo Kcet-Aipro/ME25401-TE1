@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><title>Unit II: Vapour Power Cycles | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="steam.js"></script><script src="unit2-quiz.js"></script>
+<style>
+:root{--c:#2f7d46;--t:#e6f3ea}
+.toc a{display:inline-block;margin:3px 6px 3px 0}
+.cv{width:100%;max-width:520px;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps li{margin:4px 0}.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.why{font-size:14px;margin:2px 0 8px 6px}.qnum{font-weight:700;color:#6b7280}
+.st td,.st th{padding:4px 8px;text-align:right}.st td:first-child{text-align:left}
+.dn{display:flex;gap:8px;align-items:center;margin-top:8px}
+textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);border-radius:8px;padding:8px}
+@media print{#top,.nav,.noprint,footer{display:none}details.s{break-inside:avoid}}
+</style></head><body><div id="top"></div><main id="main">
+<h1>Unit II: Vapour Power Cycles</h1>
+<p class="lede">Carnot vapour cycle, the Rankine cycle and how to improve it: reheat, regeneration and combined cycles. 10 lectures and a slip test · CO1, CO2, CO3.</p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#anim">🎞️ Cycle animation</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+
+<section class="gc" aria-label="Golden Circle">
+<div class="why"><h3>Why</h3><p>Most of the electricity that reaches your village comes from steam: coal plants at Neyveli and Mettur, and the nuclear plant at Kalpakkam. Every one of them runs on the Rankine cycle, and a one-point gain in its efficiency saves lakhs of tonnes of coal a year.</p><p class="ta">உங்கள் ஊருக்கு வரும் மின்சாரத்தில் பெரும்பகுதி steam-ல் இருந்து வருகிறது: Neyveli, Mettur coal plant-கள், Kalpakkam nuclear plant. எல்லாமே Rankine cycle-ல் ஓடுகின்றன.<span class="pend">Tamil under review</span></p></div>
+<div class="how"><h3>How</h3><p>Water is pumped, boiled, expanded in a turbine and condensed. Fix the turbine inlet state from the steam table, then use s = constant to find every exit state.</p><p class="ta">Water-ஐ pump செய்து, boil செய்து, turbine-ல் expand செய்து, condense செய்கிறோம். Turbine inlet state-ஐ steam table-ல் இருந்து எடுத்து, s = constant மூலம் exit state கண்டுபிடிக்கிறோம்.<span class="pend">Tamil under review</span></p></div>
+<div class="what"><h3>What</h3><p>Carnot vapour cycle, the Rankine cycle, actual cycle losses, reheat, regeneration with open and closed heaters, and the combined gas–steam cycle.</p><p class="ta">Carnot vapour cycle, Rankine cycle, reheat, regeneration (open, closed heater), combined cycle.<span class="pend">Tamil under review</span></p></div>
+</section>
+
+<section class="blk" id="path"><h2>🗺️ Today's path</h2>
+<p class="note">Open your session. Each one runs the same way: <b>sketch first → worked example → you try → reflect</b>. Tick "Done" when you finish.</p>
+<div id="sess"></div></section>
+
+<section class="blk" id="map"><h2>🧠 Concept map</h2>
+<div class="cm">
+<div class="b"><h4>1. Steam as working fluid</h4><ul><li>Phase change: use steam tables, not pv = RT</li><li>Wet steam: h = hf + x hfg, s = sf + x sfg</li><li>SFEE for each component</li></ul></div>
+<div class="b"><h4>2. Carnot vapour (yardstick)</h4><ul><li>η = 1 − TL/TH inside the dome</li><li>Wet compression is impractical</li><li>Work ratio low (0.76)</li></ul></div>
+<div class="b"><h4>3. Rankine (basic)</h4><ul><li>η = [(h3 − h4) − wP]/(h3 − h2)</li><li>SSC = 3600/w_net · work ratio ≈ 1</li><li>Actual: h4a = h3 − ηT(h3 − h4s)</li></ul></div>
+<div class="b"><h4>4. Raise Tm, lower TL</h4><ul><li>η = 1 − TL/Tm</li><li>Higher pb: η up, x down</li><li>Superheat: both up · lower pc: η up, x down</li></ul></div>
+<div class="b"><h4>5. Reheat and regeneration</h4><ul><li>Reheat: drier exhaust, small η gain; p_rh ≈ 0.2–0.25 pb</li><li>Open heater: y = (h3 − h2)/(h6 − h2)</li><li>Closed heater: pumped forward or trapped back</li></ul></div>
+<div class="b"><h4>6. Combined cycle</h4><ul><li>Gas turbine tops, steam cycle bottoms</li><li>η = η1 + η2 − η1η2</li><li>HRSG: pinch point limits steam</li></ul></div>
+</div></section>
+
+<section class="blk" id="anim"><h2>🎞️ Cycle animation</h2>
+<p>Pick a cycle and watch the state move round it on the T–s and h–s diagrams. All states are computed live from IAPWS-IF97 steam properties, the same data as the Q&amp;A bank.</p>
+<p class="gamebar noprint"><select id="acyc" aria-label="Cycle"><option value="dry">Rankine, dry saturated (15 bar → 0.1 bar)</option><option value="sup">Rankine, superheated (60 bar, 500 °C)</option><option value="act">Actual cycle, ηT = 85 %</option><option value="rh">Reheat (150 bar, 550 °C; 40 bar)</option><option value="reg">Open heater (150 bar, 600 °C; 12 bar)</option><option value="car">Carnot vapour (40 bar → 0.1 bar)</option></select><button class="btn alt" id="aplay" type="button">⏸ Pause</button></p>
+<div class="two"><canvas class="cv" id="cts" width="520" height="360" aria-label="T–s diagram"></canvas><canvas class="cv" id="chs" width="520" height="360" aria-label="h–s diagram"></canvas></div>
+<p class="note" id="acap"></p></section>
+
+<section class="blk" id="apply"><h2>🧮 Apply it: Rankine problem generator</h2>
+<p>A new problem every time, with steam properties from IAPWS-IF97. Read your steam table (your values may differ in the last figure), work it with the six steps, enter your answers and check. The full state table opens after you try.</p>
+<div class="card"><p class="gamebar noprint"><select id="gcyc" aria-label="Problem type"><option value="simple">Simple Rankine (ideal)</option><option value="actual">Actual cycle (turbine and pump efficiency)</option><option value="reheat">Reheat cycle</option><option value="regen">One open feed-water heater</option></select><button class="btn" id="gnew" type="button">New problem</button></p>
+<p id="gq"></p>
+<p class="gamebar"><label>η (%) <input type="number" id="ge" step="0.01" style="width:7em"></label><label>w<sub>net</sub> (kJ/kg) <input type="number" id="gw" step="0.1" style="width:7em"></label><label>Exit dryness x <input type="number" id="gx" step="0.001" style="width:6em"></label><button class="btn" id="gchk" type="button">Check</button></p>
+<div id="gres"></div></div></section>
+
+<section class="blk" id="quiz"><h2>🎮 Quiz: GATE/ESE practice (35 questions)</h2>
+<p>Every option has a reason: read why the wrong ones are wrong too. <b>Game mode</b>: 10 random questions, +10 for each right answer, +5 streak bonus from the third right answer in a row.</p>
+<p class="gamebar noprint"><select id="qset" aria-label="Question set"><option value="game">Game: 10 random</option><option value="all">All 35 in order</option></select><button class="btn" id="qgo" type="button">Start</button><span class="pill" id="qbest"></span></p>
+<div id="qbox"></div></section>
+
+<section class="blk" id="rev"><h2>📄 Revision sheet</h2>
+<p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
+<div class="tw"><table><thead><tr><th>Item</th><th>Relation</th></tr></thead><tbody>
+<tr><td>Wet steam</td><td>h = h<sub>f</sub> + x h<sub>fg</sub> · s = s<sub>f</sub> + x s<sub>fg</sub> · x = (s − s<sub>f</sub>)/s<sub>fg</sub></td></tr>
+<tr><td>Pump</td><td>w<sub>P</sub> = v<sub>1</sub>(p<sub>2</sub> − p<sub>1</sub>) (kPa × m³/kg = kJ/kg) · actual w<sub>P</sub>/η<sub>P</sub></td></tr>
+<tr><td>Turbine</td><td>w<sub>T</sub> = h<sub>3</sub> − h<sub>4</sub> · actual h<sub>4a</sub> = h<sub>3</sub> − η<sub>T</sub>(h<sub>3</sub> − h<sub>4s</sub>)</td></tr>
+<tr><td>Rankine</td><td>η = [(h<sub>3</sub> − h<sub>4</sub>) − (h<sub>2</sub> − h<sub>1</sub>)]/(h<sub>3</sub> − h<sub>2</sub>) · SSC = 3600/w<sub>net</sub> · heat rate = 3600/η · work ratio = w<sub>net</sub>/w<sub>T</sub></td></tr>
+<tr><td>Mean temperature</td><td>T<sub>m</sub> = (h<sub>3</sub> − h<sub>2</sub>)/(s<sub>3</sub> − s<sub>2</sub>) · η = 1 − T<sub>L</sub>/T<sub>m</sub></td></tr>
+<tr><td>Reheat</td><td>η = [(h<sub>3</sub> − h<sub>4</sub>) + (h<sub>5</sub> − h<sub>6</sub>) − w<sub>P</sub>]/[(h<sub>3</sub> − h<sub>2</sub>) + (h<sub>5</sub> − h<sub>4</sub>)]</td></tr>
+<tr><td>Open heater</td><td>y = (h<sub>3</sub> − h<sub>2</sub>)/(h<sub>6</sub> − h<sub>2</sub>) · w<sub>T</sub> = (h<sub>5</sub> − h<sub>6</sub>) + (1 − y)(h<sub>6</sub> − h<sub>7</sub>)</td></tr>
+<tr><td>Closed heater</td><td>pumped forward y = (h<sub>8</sub> − h<sub>2</sub>)/[(h<sub>6</sub> − h<sub>3</sub>) + (h<sub>8</sub> − h<sub>2</sub>)] · trapped back y = (h<sub>8</sub> − h<sub>2</sub>)/(h<sub>6</sub> − h<sub>3</sub>)</td></tr>
+<tr><td>Combined cycle</td><td>η = η<sub>G</sub> + η<sub>S</sub> − η<sub>G</sub>η<sub>S</sub> · HRSG: ṁ<sub>g</sub>c<sub>p</sub>(T<sub>4</sub> − T<sub>stack</sub>) = ṁ<sub>s</sub>(h<sub>s</sub> − h<sub>feed</sub>)</td></tr>
+</tbody></table></div>
+<ul class="steps"><li><b>Six steps:</b> Given → units (bar to kPa, °C to K) → sketch plant and T–s → fix turbine inlet from the table → s = constant for every exit → works, heat, η, SSC; check x ≥ 0.88.</li>
+<li><b>Traps:</b> pump work needs kPa · p<sub>sat</sub> tables vs superheat tables · y is per kg at TURBINE inlet · use kelvin in Carnot and T<sub>m</sub>.</li>
+<li><b>Trends:</b> higher p<sub>b</sub>: η up, x down · superheat: both up · lower p<sub>c</sub>: η up, x down · reheat: x up, small η gain · regeneration: T<sub>m</sub> up, η up.</li></ul></section>
+
+<section class="blk" id="drive"><h2>📁 Materials (Google Drive, view only)</h2>
+<p>Q&amp;A bank with step-by-step solutions and the slide deck for Unit II are in the course folder.</p>
+<p><a class="btn" href="https://drive.google.com/drive/folders/1oY0N0SHyzCGiflUBtNnx3BWiQO_Oqu_1" target="_blank" rel="noopener">Open Unit II folder</a><a class="btn alt" href="https://drive.google.com/drive/folders/1G3HR6_UXk8z0funyU9kgcvhMSumCyYgw" target="_blank" rel="noopener">All units</a></p>
+<p class="note">NPTEL (from the syllabus): <a href="https://onlinecourses.nptel.ac.in/noc25_me36/preview" target="_blank" rel="noopener">noc25_me36</a> · <a href="https://onlinecourses.nptel.ac.in/noc24_me03/preview" target="_blank" rel="noopener">noc24_me03</a></p></section>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+/* ---------- Today's path ---------- */
+var UN=2,KEYP='u2s';
+var P={
+14:{b:"A1–A4 · B1–B4, B27 · C1, C8",aim:"Why steam? Read the steam table; the Carnot vapour cycle and why it fails.",ta:"ஏன் steam? Steam table படிப்பது; Carnot vapour cycle ஏன் நடைமுறையில் இல்லை.",st:["Drill: hf, hfg, sf, sfg at 0.1 bar and 40 bar.","Worked: C8, Carnot between 40 and 0.1 bar.","Try: A3 (kelvin!)."],r:"Which steam-table value did you misread first, and why?"},
+15:{b:"A5–A7, A10, A33 · B5, B6, B9 · C2",aim:"Rankine cycle: the four components and the SFEE for each.",ta:"Rankine cycle: நான்கு component-கள், ஒவ்வொன்றுக்கும் SFEE.",st:["Sketch: plant layout and T–s with state numbers.","Worked: pump work from v Δp.","Try: A7 (kPa!)."],r:"Explain why the pump handles liquid, not wet steam."},
+16:{b:"A8, A9, A11, A34 · B7, B8, B10 · C9–C11, C21, C22",aim:"Rankine efficiency, SSC, heat rate and work ratio.",ta:"Rankine efficiency, SSC, heat rate, work ratio.",st:["Worked: C9 state by state.","Half-done: C22, finish from x4.","Blank: C23 on your own."],r:"Which of SSC and heat rate would a plant manager watch, and why?"},
+17:{b:"A12–A14, A32 · B11, B12 · C12, C24",aim:"Carnot versus Rankine; the actual cycle with turbine and pump efficiency.",ta:"Carnot vs Rankine; turbine, pump efficiency உள்ள actual cycle.",st:["Sketch: 4s and 4a on h–s.","Worked: C12 (50 MW plant).","Try: A12, then C24."],r:"Why does friction make the exhaust drier but the cycle worse?"},
+18:{b:"A15–A18 · B13–B15, B28, B30 · C3, C13, C20",aim:"Raising efficiency: mean temperature of heat addition, pressures and superheat.",ta:"Efficiency உயர்த்துவது: Tm, pressure, superheat.",st:["Worked: Tm for C10 (a) and (b).","Compare: C13 table, one change at a time.","Try: A18."],r:"Which change would you pick for a new plant, and what limits it?"},
+19:{b:"A19–A21, A35 · B16, B17 · C4, C14, C15, C25",aim:"Reheat cycle: drier exhaust and the choice of reheat pressure.",ta:"Reheat cycle: உலர்ந்த exhaust, reheat pressure தேர்வு.",st:["Sketch: reheat on T–s with the no-reheat exit dotted.","Worked: C14.","Try: C25 and compare with no reheat."],r:"Why is reheat chosen near 20–25 % of boiler pressure?"},
+20:{b:"A22–A24, A31 · B18, B20, B21 · C5, C16, C26",aim:"Regeneration with one open feed-water heater.",ta:"ஒரு open feed-water heater உடன் regeneration.",st:["Sketch: layout with bleed y and two pumps.","Worked: heater balance in C16.","Try: A24, then C26."],r:"Efficiency rises but steam rate also rises. Explain."},
+21:{b:"A25, A26 · B19, B26 · C6, C17, C18",aim:"Closed heaters: drain pumped forward or trapped back.",ta:"Closed heater: drain pump forward அல்லது trap back.",st:["Sketch: both drain arrangements.","Worked: C17 (a) and (b).","Try: C18 (reheat plus heater)."],r:"Why does throttling the drain cost efficiency?"},
+22:{b:"A27–A30 · B22–B24 · C7, C19",aim:"Combined gas–steam cycle power generation.",ta:"Combined gas–steam cycle மின் உற்பத்தி.",st:["Sketch: GT, HRSG, steam turbine layout.","Worked: C19.","Try: A28."],r:"Why can a combined plant reach 50–60 % when each cycle alone cannot?"},
+23:{b:"Bank Section 7",aim:"Programming activity: Rankine with and without reheat and regeneration; revision.",ta:"Programming activity: reheat, regeneration உடன் Rankine; revision.",st:["Run the bank's Python code (pip install iapws).","Loop over reheat pressure; reproduce C15.","Compare with the Apply-it generator here."],r:"What did the program show that hand working did not?"},
+24:{b:"Part A and Part B",aim:"Slip Test 2: basics, definitions and freehand sketches.",ta:"Slip Test 2: அடிப்படை, definition, sketch.",st:["Revise with the revision sheet below.","Play the quiz in game mode twice.","Practise the exam sketches: plant, T–s, reheat, heater, combined."],r:"After the test: which question will you redo, and how?"}};
+var T=CME.today(),D=CME.done(),h='';
+SCHEDULE.filter(function(s){return CME.unitOf(s.n)===UN}).forEach(function(s){var p=P[s.n];if(!p)return;var k=KEYP+s.n,open=s.d===T;
+h+='<details class="s" id="s'+s.n+'"'+(open?' open':'')+'><summary><span class="chip">S'+s.n+'</span>'+CME.fmt(s.d)+(s.p?' · '+s.p:'')+' — '+CME.esc(s.topic)+(D[k]?' ✅':'')+'</summary><div class="in"><p><b>Aim:</b> '+p.aim+'</p><p class="ta">'+p.ta+'</p><ol class="steps">'+p.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="note">Activity: '+CME.esc(s.act)+(s.asg?' · <b>'+CME.esc(s.asg)+'</b>':'')+'<br>Bank: '+p.b+(s.t==='Lecture'?' · <a href="#quiz">quiz</a>':'')+'</p><p><b>💭 Reflect:</b> '+p.r+'</p><textarea data-k="'+k+'" aria-label="Your reflection"></textarea><label class="dn"><input type="checkbox" data-d="'+k+'"'+(D[k]?' checked':'')+'> Done</label></div></details>'});
+var sb=document.getElementById('sess');sb.innerHTML=h;
+sb.querySelectorAll('textarea').forEach(function(t){var k='te1_r_'+t.dataset.k;t.value=CME.rd(k,'');t.oninput=function(){CME.wr(k,t.value)};t.onchange=function(){CME.actW('refl',UN,t.dataset.k,t.value)}});
+sb.querySelectorAll('[data-d]').forEach(function(c){c.onchange=function(){CME.mark(c.dataset.d,c.checked);if(c.checked)CME.act('done',UN,c.dataset.d)}});
+
+/* ---------- steam cycles (IAPWS-IF97 via steam.js) ---------- */
+var W=window.STEAM;
+function sT(p,s){var S=W.sat(p);if(s<S.sf){var lo=273.16,hi=S.T;for(var k=0;k<50;k++){var m=(lo+hi)/2;if(W.r1(p,m).s<s)lo=m;else hi=m}var r=W.r1(p,(lo+hi)/2);return{T:r.T,h:r.h,s:s}}
+ var z=W.ps(p,s);return{T:z.T,h:z.h,s:s}}
+function line(a,b,n){var o=[];for(var i=0;i<=n;i++){var f=i/n;o.push({s:a.s+(b.s-a.s)*f,T:a.T+(b.T-a.T)*f,h:a.h+(b.h-a.h)*f})}return o}
+function iso(p,s1,s2,n){var o=[];n=n||40;for(var i=0;i<=n;i++)o.push(sT(p,s1+(s2-s1)*i/n));return o}
+/* units: bar and °C in, MPa and K inside. tb = null means dry saturated. */
+function solve(o){var pb=o.pb/10,pc=o.pc/10,eT=o.eT||1,eP=o.eP||1,C=W.sat(pc),h1=C.hf,v1=C.vf,s1=C.sf,inlet=function(p,t){if(t==null){var S=W.sat(p);return{h:S.hg,s:S.sg,T:S.T}}var z=W.pT(p,t+273.15);return{h:z.h,s:z.s,T:z.T}};
+ var A=inlet(pb,o.tb),r={st:[],y:0},wT=0,wP,qs,ex,path=[],p1={s:s1,T:C.T,h:h1};
+ if(o.pbl){var pl=o.pbl/10,L=W.sat(pl),wp1=v1*(pl-pc)*1000,h2=h1+wp1,wp2=L.vf*(pb-pl)*1000,h4=L.hf+wp2,b=W.ps(pl,A.s);ex=W.ps(pc,A.s);
+  var y=(L.hf-h2)/(b.h-h2);wT=(A.h-b.h)+(1-y)*(b.h-ex.h);wP=(1-y)*wp1+wp2;qs=A.h-h4;r.y=y;
+  r.st=[['1 condensate',pc,C.T,h1,s1],['2 after pump 1',pl,null,h2,null],['3 heater exit (sat. liquid)',pl,L.T,L.hf,L.sf],['4 after pump 2',pb,null,h4,null],['5 turbine inlet',pb,A.T,A.h,A.s],['6 bled steam (y = '+y.toFixed(4)+')',pl,b.T,b.h,b.s],['7 exhaust',pc,ex.T,ex.h,ex.s]];
+  path=[].concat([p1],iso(pl,s1,L.sf,10),iso(pb,L.sf,A.s,60),line(sT(pb,A.s),{s:A.s,T:ex.T,h:ex.h},20),iso(pc,A.s,s1,30));r.mark={s:b.s,T:b.T,h:b.h,t:'6 bleed'}}
+ else{wP=v1*(pb-pc)*1000/eP;var h2b=h1+wP;
+  if(o.prh){var pr=o.prh/10,h4s=W.ps(pr,A.s),h4=A.h-eT*(A.h-h4s.h),s4=W.ph(pr,h4),R=inlet(pr,o.trh==null?o.tb:o.trh),e6s=W.ps(pc,R.s),h6=R.h-eT*(R.h-e6s.h);ex=W.ph(pc,h6);
+   wT=(A.h-h4)+(R.h-h6);qs=(A.h-h2b)+(R.h-h4);
+   r.st=[['1 condensate',pc,C.T,h1,s1],['2 pump exit',pb,null,h2b,null],['3 HP inlet',pb,A.T,A.h,A.s],['4 HP exit',pr,s4.T,h4,s4.s],['5 reheated',pr,R.T,R.h,R.s],['6 LP exit',pc,ex.T,h6,ex.s]];
+   path=[].concat([p1],iso(pb,s1,A.s,60),line(sT(pb,A.s),{s:s4.s,T:s4.T,h:h4},12),iso(pr,s4.s,R.s,30),line(sT(pr,R.s),{s:ex.s,T:ex.T,h:h6},20),iso(pc,ex.s,s1,30))}
+  else{var e4s=W.ps(pc,A.s),h4a=A.h-eT*(A.h-e4s.h);ex=W.ph(pc,h4a);wT=A.h-h4a;qs=A.h-h2b;
+   r.st=[['1 condensate',pc,C.T,h1,s1],['2 pump exit',pb,null,h2b,null],['3 turbine inlet',pb,A.T,A.h,A.s],['4 turbine exit'+(eT<1?' (actual)':''),pc,ex.T,h4a,ex.s]];
+   path=[].concat([p1],iso(pb,s1,A.s,60),line(sT(pb,A.s),{s:ex.s,T:ex.T,h:h4a},20),iso(pc,ex.s,s1,30));if(eT<1)r.mark={s:e4s.s,T:e4s.T,h:e4s.h,t:'4s'}}}
+ r.wT=wT;r.wP=wP;r.wnet=wT-wP;r.qs=qs;r.eta=r.wnet/qs*100;r.x=ex.x>=1?1:ex.x;r.ssc=3600/r.wnet;r.path=path;return r}
+function carnot(){var H=W.sat(4),L=W.sat(0.01),x4=(H.sg-L.sf)/L.sfg,x1=(H.sf-L.sf)/L.sfg,a={s:H.sf,T:H.T,h:H.hf},b={s:H.sg,T:H.T,h:H.hg},c={s:H.sg,T:L.T,h:L.hf+x4*L.hfg},d={s:H.sf,T:L.T,h:L.hf+x1*L.hfg};
+ return{path:[].concat(line(d,a,10),line(a,b,40),line(b,c,15),line(c,d,40)),eta:(1-L.T/H.T)*100}}
+var DOME=(function(){var l=[],v=[];for(var t=274;t<=623;t+=8){var p=W.psat(t),S=W.sat(p);l.push({s:S.sf,T:S.T,h:S.hf});v.unshift({s:S.sg,T:S.T,h:S.hg})}return l.concat(v)})();
+window.U2={solve:solve,carnot:carnot};
+
+/* ---------- animation ---------- */
+var CFG={dry:{pb:15,tb:null,pc:0.1},sup:{pb:60,tb:500,pc:0.1},act:{pb:60,tb:500,pc:0.1,eT:.85,eP:.8},rh:{pb:150,tb:550,pc:0.1,prh:40},reg:{pb:150,tb:600,pc:0.1,pbl:12}};
+var CAP={dry:'C9: dry saturated steam at 15 bar. 1–2 pump, 2–3 boiler, 3–4 turbine (vertical), 4–1 condenser. Very wet exhaust.',sup:'Superheated to 500 °C: heat is added at higher temperature, so Tm and η rise and the exhaust is drier.',act:'C12: friction in the turbine moves the exit from 4s to the right (drier, higher entropy); net work falls.',rh:'C14: HP expansion to 40 bar, reheat to 550 °C, LP expansion. The exhaust stays dry enough at high boiler pressure.',reg:'C16: steam bled at 12 bar heats the feed water to its saturation temperature, so the boiler starts from a hotter point.',car:'C8: Carnot vapour cycle inside the dome. Point 1 is a wet mixture: compressing it is the practical difficulty.'};
+var cts=document.getElementById('cts'),chs=document.getElementById('chs'),sel=document.getElementById('acyc'),run=true,fr=0,cur=null;
+function setup(){var k=sel.value;if(k==='car'){var c=carnot();cur={path:c.path,txt:'η = '+c.eta.toFixed(2)+' %'}}else{var r=solve(CFG[k]);cur={path:r.path,mark:r.mark,txt:'η = '+r.eta.toFixed(2)+' % · w_net = '+r.wnet.toFixed(1)+' kJ/kg · exit x = '+(r.x>=1?'superheated':r.x.toFixed(3))+(r.y?' · y = '+r.y.toFixed(4):'')}}
+ fr=0;document.getElementById('acap').textContent=CAP[k]+' '+cur.txt}
+function draw(cv,Y,yl){var ctx=cv.getContext('2d'),Wd=cv.width,H=cv.height;ctx.clearRect(0,0,Wd,H);ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(50,15);ctx.lineTo(50,H-40);ctx.lineTo(Wd-15,H-40);ctx.stroke();ctx.fillStyle='#333';ctx.font='14px sans-serif';ctx.fillText(yl,8,22);ctx.fillText('s',Wd-30,H-15);
+ var all=DOME.concat(cur.path),x0=0,x1=9.5,ys=all.map(Y),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+ var sx=function(s){return 55+(s-x0)/(x1-x0)*(Wd-80)},sy=function(y){return H-45-(y-y0)/(y1-y0)*(H-70)};
+ ctx.setLineDash([5,4]);ctx.strokeStyle='#999';ctx.beginPath();DOME.forEach(function(q,i){i?ctx.lineTo(sx(q.s),sy(Y(q))):ctx.moveTo(sx(q.s),sy(Y(q)))});ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle='#2f7d46';ctx.lineWidth=2.5;ctx.beginPath();cur.path.forEach(function(q,i){i?ctx.lineTo(sx(q.s),sy(Y(q))):ctx.moveTo(sx(q.s),sy(Y(q)))});ctx.stroke();
+ if(cur.mark){ctx.fillStyle='#c98512';ctx.beginPath();ctx.arc(sx(cur.mark.s),sy(Y(cur.mark)),5,0,7);ctx.fill();ctx.fillText(cur.mark.t,sx(cur.mark.s)+7,sy(Y(cur.mark))+4)}
+ var q=cur.path[fr%cur.path.length];ctx.fillStyle='#2f7d46';ctx.beginPath();ctx.arc(sx(q.s),sy(Y(q)),7,0,7);ctx.fill()}
+function frame(){draw(cts,function(q){return q.T},'T');draw(chs,function(q){return q.h},'h');if(run)fr++}
+sel.onchange=setup;document.getElementById('aplay').onclick=function(){run=!run;this.textContent=run?'⏸ Pause':'▶ Play'};
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){run=false;document.getElementById('aplay').textContent='▶ Play'}
+setup();setInterval(frame,60);
+
+/* ---------- Apply it ---------- */
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var G=null;
+document.getElementById('gnew').onclick=function(){var c=document.getElementById('gcyc').value,o,t;
+ if(c==='simple'){o={pb:pick([15,20,28,30,35,40,60]),tb:pick([null,300,350,400,450,500]),pc:pick([0.05,0.08,0.1,0.2])}}
+ else if(c==='actual'){o={pb:pick([40,60,80,100]),tb:pick([450,500,550,600]),pc:pick([0.05,0.1]),eT:pick([.8,.85,.9]),eP:pick([.75,.8,.85])}}
+ else if(c==='reheat'){var pb=pick([35,60,100,120,150]);o={pb:pb,tb:pick([350,450,500,550,600]),pc:0.1,prh:Math.round(pb*pick([.15,.2,.25]))}}
+ else{var pb2=pick([30,60,100,150]);o={pb:pb2,tb:pick([400,450,500,600]),pc:0.1,pbl:pick([3,5,8,12].filter(function(x){return x<pb2/3}))}}
+ if(o.tb!=null&&o.tb<=W.tsat(o.pb/10)-273.15+5)o.tb=null;
+ G={c:c,o:o,a:solve(o)};
+ t='Steam enters the turbine at <b>'+o.pb+' bar</b>, '+(o.tb==null?'<b>dry saturated</b>':'<b>'+o.tb+' °C</b>')+'; the condenser is at <b>'+o.pc+' bar</b>. ';
+ if(c==='actual')t+='Turbine efficiency <b>'+Math.round(o.eT*100)+' %</b>, pump efficiency <b>'+Math.round(o.eP*100)+' %</b>. ';
+ if(c==='reheat')t+='After the HP turbine the steam is reheated at <b>'+o.prh+' bar</b> to <b>'+(o.tb==null?'dry saturated':o.tb+' °C')+'</b>. ';
+ if(c==='regen')t+='Steam is bled at <b>'+o.pbl+' bar</b> to one open feed-water heater; the heater exit is saturated liquid. ';
+ t+='Find the cycle efficiency, the net work per kg of steam'+(c==='regen'?' entering the turbine':'')+' and the dryness at the turbine exhaust'+(c!=='simple'&&c!=='actual'?' (LP exit)':'')+'. Include pump work.';
+ document.getElementById('gq').innerHTML=t;document.getElementById('gres').innerHTML='';['ge','gw','gx'].forEach(function(i){document.getElementById(i).value=''})};
+document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var a=G.a,e=+document.getElementById('ge').value,w=+document.getElementById('gw').value,xv=document.getElementById('gx').value,x=+xv;
+ var okE=Math.abs(e-a.eta)<=0.5,okW=Math.abs(w-a.wnet)<=a.wnet*.015,okX=a.x>=1?(xv===''||x>=1):Math.abs(x-a.x)<=0.01;
+ var f=function(ok,lab,v){return ok?'<span class="ok">✔ '+lab+'</span>':'<span class="no">✘ '+lab+': expected '+v+'</span>'};
+ var t='<p>'+f(okE,'η',a.eta.toFixed(2)+' %')+' · '+f(okW,'w<sub>net</sub>',a.wnet.toFixed(1)+' kJ/kg')+' · '+f(okX,'x',a.x>=1?'superheated (enter 1)':a.x.toFixed(3))+'</p>';
+ t+='<div class="tw"><table class="st"><thead><tr><th>State</th><th>p (bar)</th><th>T (°C)</th><th>h (kJ/kg)</th><th>s (kJ/kg·K)</th></tr></thead><tbody>'+a.st.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(r[1]*10).toFixed(2).replace(/\.?0+$/,'')+'</td><td>'+(r[2]==null?'–':(r[2]-273.15).toFixed(1))+'</td><td>'+r[3].toFixed(2)+'</td><td>'+(r[4]==null?'–':r[4].toFixed(4))+'</td></tr>'}).join('')+'</tbody></table></div>';
+ t+='<p class="note">w<sub>T</sub> = '+a.wT.toFixed(1)+', w<sub>P</sub> = '+a.wP.toFixed(2)+', q<sub>s</sub> = '+a.qs.toFixed(1)+' kJ/kg · SSC = '+a.ssc.toFixed(3)+' kg/kWh. Properties from IAPWS-IF97; your table may differ slightly. Tolerance: η ±0.5 point, w<sub>net</sub> ±1.5 %, x ±0.01.</p>';
+ document.getElementById('gres').innerHTML=t;CME.act('apply',UN,G.c+G.o.pb+G.o.tb+Date.now().toString(36).slice(-3),okE&&okW?2:1)};
+
+/* ---------- Quiz ---------- */
+var Q=window.QUIZ2,box=document.getElementById('qbox'),bestK='te1_q2best';
+function showBest(){var b=CME.rd(bestK,null);document.getElementById('qbest').textContent=b==null?'Best: –':'Best game: '+b}showBest();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+document.getElementById('qgo').onclick=function(){var game=document.getElementById('qset').value==='game',idx=Q.map(function(_,i){return i});if(game)idx=shuffle(idx).slice(0,10);
+ var at=0,score=0,right=0,streak=0,log=[];
+ function show(){if(at>=idx.length)return end();var n=idx[at],q=Q[n];
+  box.innerHTML='<div class="card"><p class="qnum">Question '+(at+1)+' of '+idx.length+' · A'+(n+1)+' · '+q.s+' · '+q.k+(game?' · Score '+score:'')+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+'abcd'[i]+') '+CME.esc(o)+'</button><div class="why" hidden id="w'+i+'"></div>'}).join('')+'<p class="gamebar"><button class="btn" id="qn" type="button" hidden>Next ▶</button></p></div>';
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(box.dataset.lock)return;box.dataset.lock=1;var i=+b.dataset.i,ok=i===q.a;
+   if(ok){right++;streak++;score+=10+(streak>=3?5:0)}else streak=0;log.push({n:n,i:i,ok:ok});
+   box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');var w=document.getElementById('w'+j);w.hidden=false;w.innerHTML=(j===q.a?'✔ ':'✘ ')+CME.esc(q.w[j])});
+   var nb=document.getElementById('qn');nb.hidden=false;nb.focus();nb.onclick=function(){delete box.dataset.lock;at++;show()}}});
+  delete box.dataset.lock}
+ function end(){if(game){var b=CME.rd(bestK,null);if(b==null||score>b)CME.wr(bestK,score);showBest()}CME.act('quiz',UN,(game?'g':'all')+Date.now().toString(36),right);
+  box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
+ show()};
+})();
+</script></body></html>
