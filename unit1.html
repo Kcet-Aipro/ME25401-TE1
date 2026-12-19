@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><title>Unit I: Air Standard Cycles | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="unit1-quiz.js"></script>
+<style>
+:root{--c:#c43d52;--t:#fbe9ec}
+.toc a{display:inline-block;margin:3px 6px 3px 0}
+.cv{width:100%;max-width:520px;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px;touch-action:none}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps li{margin:4px 0}.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.why{font-size:14px;margin:2px 0 8px 6px}.qnum{font-weight:700;color:#6b7280}
+.st td,.st th{padding:4px 8px;text-align:right}.st td:first-child{text-align:left}
+.dn{display:flex;gap:8px;align-items:center;margin-top:8px}
+textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);border-radius:8px;padding:8px}
+@media print{#top,.nav,.noprint,footer{display:none}details.s{break-inside:avoid}}
+</style></head><body><div id="top"></div><main id="main">
+<h1>Unit I: Air Standard Cycles</h1>
+<p class="lede">Carnot, Otto, Diesel and Dual cycles, their comparison, and the Atkinson cycle. 11 lectures and a slip test · CO1, CO2, CO3.</p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#anim">🎞️ Cycle animation</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+
+<section class="gc" aria-label="Golden Circle">
+<div class="why"><h3>Why</h3><p>Your bike, the diesel tractor and the village pump-set all burn fuel, yet they turn very different shares of that heat into work. The air standard cycle explains why, and shows how to do better.</p><p class="ta">Bike, tractor, pump-set — எல்லாமே fuel எரிக்கின்றன; ஆனால் heat-ல் எவ்வளவு work ஆகிறது என்பது வேறுபடுகிறது. ஏன் என்பதை air standard cycle விளக்குகிறது.<span class="pend">Tamil under review</span></p></div>
+<div class="how"><h3>How</h3><p>Replace the real engine by a fixed mass of air in an ideal cycle. Find the temperature at every state point; then heat, work, efficiency and mean effective pressure follow.</p><p class="ta">Real engine-க்கு பதிலாக air-ஐ மட்டும் வைத்து ideal cycle எடுக்கிறோம். ஒவ்வொரு state-லும் temperature கண்டுபிடித்தால் heat, work, efficiency, mep எல்லாம் கிடைக்கும்.<span class="pend">Tamil under review</span></p></div>
+<div class="what"><h3>What</h3><p>Five cycles: Carnot (the yardstick), Otto (petrol), Diesel, Dual (real CI engines) and Atkinson (hybrid cars), and how they compare.</p><p class="ta">ஐந்து cycle-கள்: Carnot, Otto, Diesel, Dual, Atkinson — அவற்றின் ஒப்பீடு.<span class="pend">Tamil under review</span></p></div>
+</section>
+
+<section class="blk" id="path"><h2>🗺️ Today's path</h2>
+<p class="note">Open your session. Each one runs the same way: <b>sketch first → worked example → you try → reflect</b>. Tick "Done" when you finish; it stays on this device.</p>
+<div id="sess"></div></section>
+
+<section class="blk" id="map"><h2>🧠 Concept map</h2>
+<div class="cm">
+<div class="b"><h4>1. Air-standard model</h4><ul><li>Fixed mass of air, ideal gas, γ = 1.4</li><li>Combustion → heat addition; exhaust → heat rejection</li><li>r = 1 + Vs/Vc · pm = W/Vs</li></ul></div>
+<div class="b"><h4>2. Carnot (yardstick)</h4><ul><li>2 isothermal + 2 isentropic</li><li>η = 1 − TL/TH (kelvin!)</li><li>Highest η, but pm tiny → not practical</li></ul></div>
+<div class="b"><h4>3. Otto (SI engine)</h4><ul><li>Heat at constant volume</li><li>η = 1 − 1/r^(γ−1): depends on r only</li><li>r limited to 8–11 by knock</li></ul></div>
+<div class="b"><h4>4. Diesel (CI engine)</h4><ul><li>Heat at constant pressure, ρ = V3/V2</li><li>η falls as ρ rises (more load)</li><li>ρ = 1 + x(r − 1) for cut-off at x of stroke</li></ul></div>
+<div class="b"><h4>5. Dual (real CI engine)</h4><ul><li>Part v = c (α), part p = c (ρ)</li><li>ρ = 1 → Otto · α = 1 → Diesel</li><li>Limited-pressure cycle</li></ul></div>
+<div class="b"><h4>6. Compare and extend</h4><ul><li>Same r, same Qs: Otto > Dual > Diesel</li><li>Same p_max: Diesel > Dual > Otto</li><li>Atkinson: expand to p1 → higher η, lower pm</li></ul></div>
+</div></section>
+
+<section class="blk" id="anim"><h2>🎞️ Cycle animation</h2>
+<p>Pick a cycle and watch the state move round the loop on both diagrams. Shaded p–v area = net work. Drawn to scale for r = 8, 100 kPa, 300 K, q<sub>s</sub> = 1400 kJ/kg (Carnot: 1000 K and 300 K).</p>
+<p class="gamebar noprint"><select id="acyc" aria-label="Cycle"><option value="otto">Otto</option><option value="diesel">Diesel</option><option value="dual">Dual</option><option value="atk">Atkinson</option><option value="carnot">Carnot</option><option value="all">Compare Otto, Dual, Diesel</option></select><button class="btn alt" id="aplay" type="button">⏸ Pause</button></p>
+<div class="two"><canvas class="cv" id="cpv" width="520" height="360" aria-label="p–v diagram"></canvas><canvas class="cv" id="cts" width="520" height="360" aria-label="T–s diagram"></canvas></div>
+<p class="note" id="acap"></p></section>
+
+<section class="blk" id="apply"><h2>🧮 Apply it: problem generator</h2>
+<p>A new problem every time. Work it on paper with the six-step method, enter your answers, then check. The full state table opens after you try.</p>
+<div class="card"><p class="gamebar noprint"><select id="gcyc" aria-label="Cycle for the problem"><option value="otto">Otto</option><option value="diesel">Diesel</option><option value="dual">Dual</option></select><button class="btn" id="gnew" type="button">New problem</button></p>
+<p id="gq"></p>
+<p class="gamebar"><label>η (%) <input type="number" id="ge" step="0.01" style="width:7em"></label><label>p<sub>m</sub> (bar) <input type="number" id="gp" step="0.01" style="width:7em"></label><button class="btn" id="gchk" type="button">Check</button></p>
+<div id="gres"></div></div></section>
+
+<section class="blk" id="quiz"><h2>🎮 Quiz: GATE/ESE practice (36 questions)</h2>
+<p>Every option has a reason: read why the wrong ones are wrong too. <b>Game mode</b>: 10 random questions, +10 for each right answer, +5 streak bonus from the third right answer in a row.</p>
+<p class="gamebar noprint"><select id="qset" aria-label="Question set"><option value="game">Game: 10 random</option><option value="all">All 36 in order</option></select><button class="btn" id="qgo" type="button">Start</button><span class="pill" id="qbest"></span></p>
+<div id="qbox"></div></section>
+
+<section class="blk" id="rev"><h2>📄 Revision sheet</h2>
+<p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
+<div class="tw"><table><thead><tr><th>Cycle</th><th>Heat supplied / rejected (per kg)</th><th>Efficiency</th><th>Remember</th></tr></thead><tbody>
+<tr><td>Carnot</td><td>RT<sub>H</sub> ln(v3/v2) / RT<sub>L</sub> ln(v4/v1)</td><td>1 − T<sub>L</sub>/T<sub>H</sub></td><td>kelvin; pm tiny</td></tr>
+<tr><td>Otto</td><td>c<sub>v</sub>(T3 − T2) / c<sub>v</sub>(T4 − T1)</td><td>1 − 1/r<sup>γ−1</sup></td><td>T4 = αT1; best work at T2 = √(T1T3)</td></tr>
+<tr><td>Diesel</td><td>c<sub>p</sub>(T3 − T2) / c<sub>v</sub>(T4 − T1)</td><td>1 − (1/r<sup>γ−1</sup>)·(ρ<sup>γ</sup> − 1)/[γ(ρ − 1)]</td><td>T4 = ρ<sup>γ</sup>T1; ρ = 1 + x(r − 1)</td></tr>
+<tr><td>Dual</td><td>c<sub>v</sub>(T3 − T2) + c<sub>p</sub>(T4 − T3) / c<sub>v</sub>(T5 − T1)</td><td>1 − (1/r<sup>γ−1</sup>)·(αρ<sup>γ</sup> − 1)/[(α − 1) + γα(ρ − 1)]</td><td>T5 = αρ<sup>γ</sup>T1</td></tr>
+<tr><td>Atkinson</td><td>c<sub>v</sub>(T3 − T2) / c<sub>p</sub>(T4 − T1)</td><td>1 − γ(r<sub>e</sub> − r)/(r<sub>e</sub><sup>γ</sup> − r<sup>γ</sup>)</td><td>expands to p1</td></tr>
+</tbody></table></div>
+<ul class="steps"><li><b>Six steps for every numerical:</b> Given → convert units (K, kPa, m³) → sketch p–v and T–s → T and p at every state → q<sub>s</sub>, q<sub>r</sub>, w → η and p<sub>m</sub> = w/(v1 − v2), then check η with the formula.</li>
+<li><b>Air:</b> c<sub>p</sub> = 1.005, c<sub>v</sub> = 0.718, R = 0.287 kJ/kg·K, γ = 1.4. 1 bar = 100 kPa.</li>
+<li><b>Traps:</b> °C in Carnot · cut-off % is of the stroke · pressure ratio 11 is not r · cp for constant pressure, cv for constant volume.</li>
+<li><b>Compare:</b> same r and Q<sub>s</sub>: Otto > Dual > Diesel · same p<sub>max</sub>: Diesel > Dual > Otto (real engines).</li></ul></section>
+
+<section class="blk" id="drive"><h2>📁 Materials (Google Drive, view only)</h2>
+<p>Q&amp;A bank with step-by-step solutions, slide deck and videos for Unit I are in the course folder. Sign in with your college Google account if asked.</p>
+<p><a class="btn" href="https://drive.google.com/drive/folders/14o_4Ano82XSa81_XCeiiwSZk1VtOmkSs" target="_blank" rel="noopener">Open Unit I folder</a><a class="btn alt" href="https://drive.google.com/drive/folders/1G3HR6_UXk8z0funyU9kgcvhMSumCyYgw" target="_blank" rel="noopener">All units</a></p>
+<p class="note">NPTEL (from the syllabus): <a href="https://onlinecourses.nptel.ac.in/noc25_me36/preview" target="_blank" rel="noopener">noc25_me36</a> · <a href="https://onlinecourses.nptel.ac.in/noc24_me03/preview" target="_blank" rel="noopener">noc24_me03</a></p></section>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+var U=SITE.units[0];
+/* ---------- Today's path ---------- */
+var P={
+2:{b:"A1–A5, A32 · B1–B6, B25",aim:"Why we model an engine with air; read p–v and T–s areas.",ta:"Engine-ஐ air cycle ஆக ஏன் எடுக்கிறோம்; p–v, T–s area என்ன சொல்கிறது.",st:["Sketch: cylinder with TDC, BDC, Vs, Vc.","Worked: bore 100 mm, stroke 120 mm → Vs, r.","Try: Vc = 10 % of Vs → r (A3)."],r:"Which assumption is furthest from a real engine, and why?"},
+3:{b:"A6–A8, A35 · B7, B8, B26 · C1, C19",aim:"Carnot: the best possible efficiency, and why no engine uses it.",ta:"Carnot cycle: அதிகபட்ச efficiency; ஆனால் ஏன் நடைமுறையில் இல்லை.",st:["Sketch: rectangle on T–s, thin loop on p–v.","Worked: 627 °C and 27 °C → η (kelvin!).","Try: C19, pm only 1.9 bar for 150 bar peak."],r:"Explain to a friend why the best cycle is not used."},
+4:{b:"A9–A13, A31 · B9, B10, B12 · C2",aim:"Otto cycle: processes and the efficiency derivation.",ta:"Otto cycle: process-கள், efficiency derivation.",st:["Sketch: Otto on p–v and T–s (4 minutes).","Worked: derive η = 1 − 1/r^(γ−1).","Try: B11, r from 8 to 10."],r:"Why does Otto efficiency not depend on heat supplied?"},
+5:{b:"A14, A26 · B11 · C8–C11",aim:"Otto cycle: mean effective pressure and a full numerical.",ta:"Otto cycle: mep, முழு numerical.",st:["Worked: C8 state by state.","Half-done: C10, finish states 3 and 4.","Blank: C9 on your own, then check."],r:"Which step did you get stuck on, and what unlocked it?"},
+6:{b:"A15–A17, A36 · B13–B15, B29 · C3",aim:"Diesel cycle: cut-off ratio and efficiency.",ta:"Diesel cycle: cut-off ratio, efficiency.",st:["Sketch: horizontal 2–3 on p–v.","Worked: cut-off at 5 % of stroke → ρ.","Try: A16, beware the 1.05 trap."],r:"Write ρ = 1 + x(r − 1) in your own words."},
+7:{b:"A18, A19, A34 · B16 · C12–C15, C27",aim:"Diesel cycle: problems and the effect of cut-off.",ta:"Diesel cycle: problem-கள், cut-off-ன் விளைவு.",st:["Worked: C12 state by state.","Half-done: C14 (a).","Blank: C27."],r:"Why do diesel engines lose efficiency at full load?"},
+8:{b:"A20–A22 · B17, B18 · C4",aim:"Dual cycle: the limited-pressure cycle of real CI engines.",ta:"Dual cycle: real CI engine-ன் limited-pressure cycle.",st:["Sketch: vertical then horizontal heat addition.","Worked: show ρ = 1 gives Otto, α = 1 gives Diesel.","Try: A22, α from p_max."],r:"Where does a real diesel engine sit between Otto and Diesel?"},
+9:{b:"A21 · C16, C17, C24–C26",aim:"Dual cycle: full numericals.",ta:"Dual cycle: முழு numerical-கள்.",st:["Worked: C16.","Half-done: C17 (find T3 first).","Blank: C24."],r:"Which state was hardest to find, and why?"},
+10:{b:"A23–A27, A33 · B19–B21, B27 · C6, C7, C20, C21",aim:"Mean effective pressure; comparing Otto, Diesel and Dual.",ta:"mep; Otto, Diesel, Dual ஒப்பீடு.",st:["Sketch: the four comparison cases on T–s.","Worked: C21 by numbers.","Try: C20, optimum r."],r:"Both 'Otto is better' and 'Diesel is better' are true. Explain."},
+11:{b:"A28–A30 · B23, B24 · C5, C18",aim:"Atkinson cycle: extra expansion, higher efficiency.",ta:"Atkinson cycle: கூடுதல் expansion, அதிக efficiency.",st:["Sketch: expansion beyond V1 to p1.","Worked: C18 vs Otto.","Try: A30."],r:"Why do hybrid cars use Atkinson timing but trucks do not?"},
+12:{b:"Bank Section 7",aim:"Programming activity: Otto, Diesel and Dual analyser with p–v and T–s plots.",ta:"Programming activity: Otto, Diesel, Dual analyser, p–v, T–s plot.",st:["Run the bank's Python code (r = 8, qs = 1400).","Extend: plot η against r for each cycle.","Compare your output with C21."],r:"What did the program show that hand working did not?"},
+13:{b:"Part A and Part B",aim:"Slip Test 1: basics, definitions and freehand sketches.",ta:"Slip Test 1: அடிப்படை, definition, sketch.",st:["Revise with the revision sheet below.","Play the quiz in game mode twice.","Practise the five exam sketches."],r:"After the test: which question will you redo, and how?"}};
+var T=CME.today(),D=CME.done(),h='';
+SCHEDULE.filter(function(s){return CME.unitOf(s.n)===1}).forEach(function(s){var p=P[s.n];if(!p)return;var k='u1s'+s.n,open=s.d===T;
+h+='<details class="s" id="s'+s.n+'"'+(open?' open':'')+'><summary><span class="chip">S'+s.n+'</span>'+CME.fmt(s.d)+(s.p?' · '+s.p:'')+' — '+CME.esc(s.topic)+(D[k]?' ✅':'')+'</summary><div class="in"><p><b>Aim:</b> '+p.aim+'</p><p class="ta">'+p.ta+'<span class="pend">Tamil under review</span></p><ol class="steps">'+p.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="note">Activity: '+CME.esc(s.act)+(s.asg?' · <b>'+CME.esc(s.asg)+'</b>':'')+'<br>Bank: '+p.b+(s.t==='Lecture'?' · <a href="#quiz">quiz</a>':'')+'</p><p><b>💭 Reflect:</b> '+p.r+'</p><textarea data-k="'+k+'" aria-label="Your reflection"></textarea><label class="dn"><input type="checkbox" data-d="'+k+'"'+(D[k]?' checked':'')+'> Done</label></div></details>'});
+var sb=document.getElementById('sess');sb.innerHTML=h;
+sb.querySelectorAll('textarea').forEach(function(t){var k='te1_r_'+t.dataset.k;t.value=CME.rd(k,'');t.oninput=function(){CME.wr(k,t.value)};t.onchange=function(){CME.actW('refl',1,t.dataset.k,t.value)}});
+sb.querySelectorAll('[data-d]').forEach(function(c){c.onchange=function(){CME.mark(c.dataset.d,c.checked);if(c.checked)CME.act('done',1,c.dataset.d)}});
+
+/* ---------- cycle model ---------- */
+var cp=1.005,cv=0.718,R=cp-cv,g=1.4;
+function model(c,r,qs,T1,p1,split){r=r||8;qs=qs||1400;T1=T1||300;p1=p1||100;split=split==null?.5:split;
+ var v1=R*T1/p1,v2=v1/r,p2=p1*Math.pow(r,g),S=[[p1,v1]],K=['s'];S.push([p2,v2]);
+ if(c==='carnot'){var TH=1000,TL=300,k=Math.pow(TH/TL,1/(g-1)),c2=[15000,R*TH/15000],c4=[100,R*TL/100],v1c=c2[1]*k,v3c=c4[1]/k;
+  return{S:[[R*TL/v1c,v1c],c2,[R*TH/v3c,v3c],c4],K:['s','t','s','t']}}
+ if(c==='otto'||c==='atk'){var T3=p2*v2/R+qs/cv;S.push([p2*T3/(p2*v2/R),v2]);K.push('v')}
+ else if(c==='diesel'){var T2=p2*v2/R,T3d=T2+qs/cp;S.push([p2,v2*T3d/T2]);K.push('p')}
+ else{var T2u=p2*v2/R,T3u=T2u+split*qs/cv,p3u=p2*T3u/T2u,T4u=T3u+(1-split)*qs/cp;S.push([p3u,v2]);S.push([p3u,v2*T4u/T3u]);K.push('v','p')}
+ var e=S[S.length-1];
+ if(c==='atk'){var ve=e[1]*Math.pow(e[0]/p1,1/g);S.push([p1,ve]);K.push('s','p')}
+ else{S.push([e[0]*Math.pow(e[1]/v1,g),v1]);K.push('s','v')}
+ return{S:S,K:K}}
+function pts(m){var out=[],n=40;for(var i=0;i<m.S.length;i++){var a=m.S[i],b=m.S[(i+1)%m.S.length],k=m.K[i];for(var j=0;j<n;j++){var f=j/n,p,v;
+ if(k==='s'||k==='t'){v=a[1]*Math.pow(b[1]/a[1],f);p=k==='s'?a[0]*Math.pow(a[1]/v,g):a[0]*a[1]/v}
+ else if(k==='v'){v=a[1];p=a[0]+(b[0]-a[0])*f}else{p=a[0];v=a[1]+(b[1]-a[1])*f}
+ var Tt=p*v/R;out.push({p:p,v:v,T:Tt,i:i})}}
+ var p0=out[0];out.forEach(function(q){q.s=cv*Math.log(q.T/p0.T)+R*Math.log(q.v/p0.v)});return out}
+/* ---------- animation ---------- */
+var COL={otto:'#c43d52',diesel:'#14877c',dual:'#6a4c93',atk:'#c98512',carnot:'#1f3864'},NM={otto:'Otto',diesel:'Diesel',dual:'Dual',atk:'Atkinson',carnot:'Carnot'};
+var cpv=document.getElementById('cpv'),cts=document.getElementById('cts'),sel=document.getElementById('acyc'),run=true,fr=0,data=[];
+var CAP={otto:'1–2 isentropic compression · 2–3 heat at constant volume · 3–4 isentropic expansion · 4–1 heat rejected at constant volume.',diesel:'2–3 heat at constant pressure (cut-off ratio ρ = V3/V2); the rest as Otto.',dual:'2–3 heat at constant volume, 3–4 at constant pressure: real CI engines.',atk:'Expansion goes on to p1 (beyond V1); heat rejected at constant pressure. More work, lower pm.',carnot:'Two isothermals and two isentropics: a rectangle on T–s, a long thin loop on p–v.',all:'Same r and same heat supplied: on T–s the Otto cycle ends heat addition at the lowest entropy and rejects the least heat. Otto > Dual > Diesel.'};
+function setup(){var c=sel.value;data=(c==='all'?['otto','dual','diesel']:[c]).map(function(k){return{k:k,P:pts(model(k))}});fr=0;document.getElementById('acap').textContent=CAP[c]}
+function axes(ctx,W,H,xl,yl){ctx.clearRect(0,0,W,H);ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(50,15);ctx.lineTo(50,H-40);ctx.lineTo(W-15,H-40);ctx.stroke();ctx.fillStyle='#333';ctx.font='14px sans-serif';ctx.fillText(yl,8,22);ctx.fillText(xl,W-60,H-15)}
+function draw(cv2,X,Y,xl,yl,shade){var ctx=cv2.getContext('2d'),W=cv2.width,H=cv2.height;axes(ctx,W,H,xl,yl);
+ var all=[].concat.apply([],data.map(function(d){return d.P})),xs=all.map(X),ys=all.map(Y),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+ var sx=function(x){return 55+(x-x0)/(x1-x0||1)*(W-80)},sy=function(y){return H-45-(y-y0)/(y1-y0||1)*(H-70)};
+ data.forEach(function(d){var c=COL[d.k];ctx.beginPath();d.P.forEach(function(q,i){var x=sx(X(q)),y=sy(Y(q));i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();
+  if(shade&&data.length===1){ctx.fillStyle=c+'22';ctx.fill()}ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.stroke();
+  var st=d.P.filter(function(q,i){return i%40===0});ctx.fillStyle=c;st.forEach(function(q,i){ctx.fillText(String(i+1),sx(X(q))+5,sy(Y(q))-5)});
+  var q=d.P[fr%d.P.length];ctx.beginPath();ctx.arc(sx(X(q)),sy(Y(q)),7,0,7);ctx.fill()});
+ if(data.length>1){data.forEach(function(d,i){ctx.fillStyle=COL[d.k];ctx.fillText(NM[d.k],W-90,30+i*18)})}}
+/* log scale on p–v keeps all states visible */
+function frame(){draw(cpv,function(q){return Math.log(q.v)},function(q){return q.p},'v (log)','p',true);draw(cts,function(q){return q.s},function(q){return q.T},'s','T',false);if(run)fr++;}
+sel.onchange=setup;document.getElementById('aplay').onclick=function(){run=!run;this.textContent=run?'⏸ Pause':'▶ Play'};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){run=false;document.getElementById('aplay').textContent='▶ Play'}
+setup();setInterval(frame,60);
+
+/* ---------- Apply it ---------- */
+function rnd(a,b,s){return Math.round((a+Math.random()*(b-a))/s)*s}
+var G=null;
+function solve(c,r,T1,p1,qs){var m=model(c,r,qs,T1,p1),S=m.S.map(function(x){return{p:x[0],v:x[1],T:x[0]*x[1]/R}}),last=S[S.length-1],qr=cv*(last.T-T1),w=qs-qr,v1=S[0].v,v2=S[1].v;return{S:S,qr:qr,w:w,eta:w/qs*100,pm:w/(v1-v2)/100}}
+document.getElementById('gnew').onclick=function(){var c=document.getElementById('gcyc').value,r=c==='otto'?rnd(6,10,.5):rnd(14,20,1),T1=rnd(290,330,1),p1=rnd(.9,1.1,.01),qs=rnd(c==='otto'?800:1000,c==='otto'?1600:1900,50);
+ G={c:c,r:r,T1:T1,p1:p1,qs:qs,a:solve(c,r,T1,p1*100,qs)};
+ document.getElementById('gq').innerHTML='An air-standard <b>'+NM[c]+'</b> cycle has compression ratio <b>'+r+'</b>. At the start of compression air is at <b>'+p1.toFixed(2)+' bar</b> and <b>'+(T1-273)+' °C</b>. Heat supplied is <b>'+qs+' kJ/kg</b>'+(c==='dual'?', half at constant volume and half at constant pressure':'')+'. Find the air-standard efficiency and the mean effective pressure. Take c<sub>p</sub> = 1.005, c<sub>v</sub> = 0.718 kJ/kg·K, γ = 1.4.';
+ document.getElementById('gres').innerHTML='';document.getElementById('ge').value='';document.getElementById('gp').value=''};
+document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var e=+document.getElementById('ge').value,p=+document.getElementById('gp').value,a=G.a;
+ var okE=Math.abs(e-a.eta)<=Math.max(.5,a.eta*.01),okP=Math.abs(p-a.pm)<=a.pm*.02;
+ var t='<p>'+(okE?'<span class="ok">✔ η right</span>':'<span class="no">✘ η: expected '+a.eta.toFixed(2)+' %</span>')+' · '+(okP?'<span class="ok">✔ p<sub>m</sub> right</span>':'<span class="no">✘ p<sub>m</sub>: expected '+a.pm.toFixed(2)+' bar</span>')+'</p>';
+ t+='<div class="tw"><table class="st"><thead><tr><th>State</th><th>p (kPa)</th><th>T (K)</th><th>v (m³/kg)</th></tr></thead><tbody>'+a.S.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.p.toFixed(1)+'</td><td>'+s.T.toFixed(1)+'</td><td>'+s.v.toFixed(4)+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">q<sub>r</sub> = '+a.qr.toFixed(1)+' kJ/kg · w = '+a.w.toFixed(1)+' kJ/kg · η = w/q<sub>s</sub> · p<sub>m</sub> = w/(v1 − v2). Tolerance ±1 % (η) and ±2 % (p<sub>m</sub>).</p>';
+ document.getElementById('gres').innerHTML=t;CME.act('apply',1,G.c+G.r+G.qs,okE&&okP?2:1)};
+
+/* ---------- Quiz ---------- */
+var Q=window.QUIZ1,box=document.getElementById('qbox'),bestK='te1_q1best';
+function showBest(){var b=CME.rd(bestK,null);document.getElementById('qbest').textContent=b==null?'Best: –':'Best game: '+b}showBest();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+document.getElementById('qgo').onclick=function(){var game=document.getElementById('qset').value==='game',idx=Q.map(function(_,i){return i});if(game)idx=shuffle(idx).slice(0,10);
+ var at=0,score=0,right=0,streak=0,log=[];
+ function show(){if(at>=idx.length)return end();var n=idx[at],q=Q[n];
+  box.innerHTML='<div class="card"><p class="qnum">Question '+(at+1)+' of '+idx.length+' · A'+(n+1)+' · '+q.s+' · '+q.k+(game?' · Score '+score:'')+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+'abcd'[i]+') '+CME.esc(o)+'</button><div class="why" hidden id="w'+i+'"></div>'}).join('')+'<p class="gamebar"><button class="btn" id="qn" type="button" hidden>Next ▶</button></p></div>';
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(box.dataset.lock)return;box.dataset.lock=1;var i=+b.dataset.i,ok=i===q.a;
+   if(ok){right++;streak++;score+=10+(streak>=3?5:0)}else streak=0;log.push({n:n,i:i,ok:ok});
+   box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');var w=document.getElementById('w'+j);w.hidden=false;w.innerHTML=(j===q.a?'✔ ':'✘ ')+CME.esc(q.w[j])});
+   var nb=document.getElementById('qn');nb.hidden=false;nb.focus();nb.onclick=function(){delete box.dataset.lock;at++;show()}}});
+  delete box.dataset.lock}
+ function end(){if(game){var b=CME.rd(bestK,null);if(b==null||score>b)CME.wr(bestK,score);showBest()}CME.act('quiz',1,(game?'g':'all')+Date.now().toString(36),right);
+  box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
+ show()};
+})();
+</script></body></html>

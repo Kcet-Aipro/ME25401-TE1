@@ -12,6 +12,7 @@ B.E. Mechanical Engineering, Semester IV, Anna University **Regulations 2025**, 
 | `tests.html` | R2025 assessment (CA 40 / ESE 60, CA split from the syllabus, attendance rules), windows, slip tests and assignments |
 | `calendar.html` | All 77 sessions with unit filter |
 | `glossary.html` + `glossary.js` | English terms with Thanglish lines (48 terms, Units I–VI) |
+| `unit1.html` + `unit1-quiz.js` | Unit I pack: Today's path (S2–S13), concept map, cycle animation, Apply-it generator, 36-question quiz with a reason for every option, revision sheet, Drive materials |
 | `coming.html` | Shown for a unit until its pack is ready |
 | `schedule.js` | 77-session calendar: AU even-semester dates + KCET timetable periods (Mon P1, Tue P5, Wed P7, Thu P4, Fri P3) + 1 extra class on 23 Dec |
 | `site-config.js` | Units, colours, opening dates, CA split, analytics endpoint |
