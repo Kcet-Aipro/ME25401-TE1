@@ -6,16 +6,18 @@ window.SITE = {
   updated: "19 Dec 2026",
   /* s0 = first session number of the unit in schedule.js */
   units: [
-    {n:1, r:"I",   s0:2,  short:"Air Standard Cycles",  name:"Air Standard Cycles",                     ta:"Air standard cycles (காற்று நியமச் சுழற்சிகள்)",       c:"#c43d52", t:"#fbe9ec", ready:true},
-    {n:2, r:"II",  s0:14, short:"Vapour Power Cycles",  name:"Vapour Power Cycles",                     ta:"Vapour power cycles (நீராவி சக்திச் சுழற்சிகள்)",      c:"#2f7d46", t:"#e6f3ea", ready:false},
+    {n:1, r:"I",   s0:2,  short:"Air Standard Cycles",  name:"Air Standard Cycles",                     ta:"Air standard cycles (காற்றுத் திட்டச் சுழற்சிகள்)",       c:"#c43d52", t:"#fbe9ec", ready:true},
+    {n:2, r:"II",  s0:14, short:"Vapour Power Cycles",  name:"Vapour Power Cycles",                     ta:"Vapour power cycles (நீராவி ஆற்றல் சுழற்சிகள்)",      c:"#2f7d46", t:"#e6f3ea", ready:false},
     {n:3, r:"III", s0:25, short:"IC Engines",           name:"Internal Combustion Engines",             ta:"IC engines (உள் எரி பொறிகள்)",                         c:"#6a4c93", t:"#efe9f6", ready:false},
-    {n:4, r:"IV",  s0:36, short:"Engine Testing",       name:"IC Engine Testing",                       ta:"Engine testing (பொறி சோதனை)",                          c:"#14877c", t:"#e0f3f1", ready:false},
-    {n:5, r:"V",   s0:47, short:"Auxiliary Systems",    name:"IC Engine Auxiliary Systems",             ta:"Auxiliary systems (துணை அமைப்புகள்)",                  c:"#c98512", t:"#fbf0da", ready:false},
+    {n:4, r:"IV",  s0:36, short:"Engine Testing",       name:"IC Engine Testing",                       ta:"Engine testing (பொறிச் சோதனை)",                          c:"#14877c", t:"#e0f3f1", ready:false},
+    {n:5, r:"V",   s0:47, short:"Auxiliary Systems",    name:"IC Engine Auxiliary Systems",             ta:"Auxiliary systems (பொறித் துணை அமைப்புகள்)",                  c:"#c98512", t:"#fbf0da", ready:false},
     {n:6, r:"VI",  s0:58, short:"Gas Turbines and Jets",name:"Gas Turbines and Jet Propulsion",         ta:"Gas turbine, jet propulsion (வாயு டர்பைன், ஜெட் உந்துவிசை)", c:"#8e3b2f", t:"#f6e3df", ready:false}
   ],
   readyDates: {1:"21 Dec 2026", 2:"20 Jan 2027", 3:"2 Feb 2027", 4:"16 Feb 2027", 5:"8 Mar 2027", 6:"22 Mar 2027"},
   /* R2025: CA 40 % + ESE 60 %. Split of CA follows the ME25401 syllabus; the faculty may adjust it (see tests.html). */
-  ca: { quiz:10, assignments:20, gate:20, internal:50, attendanceMarks:"1–5 (R2025 clause 11.3)" },
+  ca: { split:{quiz:10, assignments:20, gate:20, test:50}, assignMin:45, assignMax:50, slipMarks:20, slipPerEntry:3, testCap:100,
+        entries:{ "CA-I":{units:[1,2,3], test:"IAT 1 (100)"}, "CA-II":{units:[4,5,6], test:"best of UT1+UT2 (50+50) or IAT 2 (100)"} },
+        attendanceMarks:"1–5 (R2025 clause 11.3)" },
   analytics: { endpoint: "" /* Apps Script web app URL; leave blank until the register is set up */, showCounter:false },
   leaderboard: { optIn:true, top:10 },
   ask: { faculty:false }
