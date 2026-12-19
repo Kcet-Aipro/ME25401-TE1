@@ -18,7 +18,7 @@ window.SITE = {
   ca: { split:{quiz:10, assignments:20, gate:20, test:50}, assignMin:45, assignMax:50, slipMarks:20, slipPerEntry:3, testCap:100,
         entries:{ "CA-I":{units:[1,2,3], test:"IAT 1 (100)"}, "CA-II":{units:[4,5,6], test:"best of UT1+UT2 (50+50) or IAT 2 (100)"} },
         attendanceMarks:"1–5 (R2025 clause 11.3), added to each entry, entry capped at 100" },
-  analytics: { endpoint: "" /* Apps Script web app URL; leave blank until the register is set up */, showCounter:false },
+  analytics: { endpoint: "https://script.google.com/macros/s/AKfycbwTOcoJLc5WsCgE1RPvJ2jDkwJ0L148HLXKlB3EF7JCw7aXvghRkKmh2OaXGRG6Cg5gOA/exec" /* register web app (Apps Script) */, showCounter:false },
   leaderboard: { optIn:true, top:10 },
   ask: { faculty:false }
 };

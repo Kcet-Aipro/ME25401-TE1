@@ -32,5 +32,17 @@
 <input type="range" id="conf" min="1" max="5" value="3" aria-describedby="co"> <span id="co">3</span> / 5
 <p><label for="pl">Name one engine or machine in your village that turns fuel into work:</label><br><input id="pl" style="width:100%;max-width:480px;padding:8px"></p>
 <p><button class="btn" id="sv">Save on this device</button> <span id="ok" class="note"></span></p></section>
+<section class="blk" id="join"><h2>7. Join the class register</h2>
+<p>Join once on your own phone so that what you do on this site counts for your <b>assignment marks</b> (Part 1 of each CA entry). Only your register number and activity counts are sent; your answers and scores stay on your phone.</p>
+<p class="ta">உங்கள் phone-ல் ஒருமுறை join செய்யுங்கள்; இந்த site-ல் நீங்கள் செய்யும் activity உங்கள் assignment marks-க்கு கணக்கில் வரும்.<span class="pend">Tamil under review</span></p>
+<div class="card" id="jbox"><p class="gamebar"><label>Register number <input type="text" id="jreg" inputmode="numeric" autocomplete="off" style="width:12em"></label><label>Class code <input type="text" id="jcode" autocomplete="off" style="width:9em"></label><button class="btn" id="jgo" type="button">Join</button></p><p id="jmsg" class="note"></p></div>
+<p class="note">No phone or internet? Tell the faculty; your work on paper is entered in the register instead.</p></section>
+<script>(function(){var m=document.getElementById('jmsg'),p=CME.prof();
+function show(){var q=CME.prof();if(q.reg&&CME.rd('te1_auto',0))m.innerHTML='✅ Joined as <b>'+CME.esc(q.reg)+'</b>. Your activity is being counted.'}
+show();if(p.reg)document.getElementById('jreg').value=p.reg;
+document.getElementById('jgo').onclick=function(){var reg=document.getElementById('jreg').value.trim(),code=document.getElementById('jcode').value.trim();
+ if(!reg||!code){m.textContent='Enter both your register number and the class code.';return}
+ m.textContent='Checking…';CME.setProf({reg:reg,nick:'',code:code});
+ CME.api('join',{}).then(function(r){if(r&&r.ok){CME.wr('te1_auto',1);show();CME.actFlush(true)}else{CME.setProf({reg:'',nick:'',code:''});CME.wr('te1_auto',0);m.textContent=CME.apiMsg(r&&r.error)}})};})();</script>
 </main><footer id="foot"></footer>
 <script>var c=document.getElementById('conf');var o=CME.rd('te1_orient',{});if(o.conf){c.value=o.conf;document.getElementById('co').textContent=o.conf}if(o.plant)document.getElementById('pl').value=o.plant;c.oninput=function(){document.getElementById('co').textContent=c.value};document.getElementById('sv').onclick=function(){CME.wr('te1_orient',{conf:+c.value,plant:document.getElementById('pl').value});document.getElementById('ok').textContent='Saved on this device.'}</script></body></html>
