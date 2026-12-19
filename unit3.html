@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><head><title>Unit III: Internal Combustion Engines | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="unit3-quiz.js"></script>
+<style>
+:root{--c:#6a4c93;--t:#efe9f6}
+.toc a{display:inline-block;margin:3px 6px 3px 0}
+.cv{width:100%;max-width:520px;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps li{margin:4px 0}.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.why{font-size:14px;margin:2px 0 8px 6px}.qnum{font-weight:700;color:#6b7280}
+.st td,.st th{padding:4px 8px;text-align:right}.st td:first-child{text-align:left}
+.dn{display:flex;gap:8px;align-items:center;margin-top:8px}
+textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);border-radius:8px;padding:8px}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px}.sl label{display:flex;justify-content:space-between;gap:8px;align-items:center}.sl input[type=range]{flex:1}
+@media print{#top,.nav,.noprint,footer{display:none}details.s{break-inside:avoid}}
+</style></head><body><div id="top"></div><main id="main">
+<h1>Unit III: Internal Combustion Engines</h1>
+<p class="lede">Classification, working and components; valve and port timing; ideal and actual p–V diagrams; two-stroke versus four-stroke and SI versus CI; combustion and knock. 10 lectures and a slip test · CO1, CO3, CO4.</p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#anim">🎞️ Engine animation</a><a class="pill" href="#vtd">🎛️ Valve timing</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+
+<section class="gc" aria-label="Golden Circle">
+<div class="why"><h3>Why</h3><p>The bike you ride to college, the bus, the tractor and the pump-set in the field all have an IC engine. Service centres, dealers and manufacturers around Chennai and Hosur hire engineers who know how these engines breathe, burn and knock.</p><p class="ta">College-க்கு வரும் bike, bus, tractor, pump-set — எல்லாவற்றிலும் IC engine உள்ளது. Engine எப்படி மூச்சு விடுகிறது, எரிகிறது, knock ஆகிறது என்று தெரிந்த engineer-களுக்கு வேலை உண்டு.<span class="pend">Tamil under review</span></p></div>
+<div class="how"><h3>How</h3><p>Follow one cycle crank angle by crank angle: the crank turns 6N degrees every second, a four-stroke cycle takes 720° and a two-stroke cycle 360°. Every timing problem uses these three facts.</p><p class="ta">ஒரு cycle-ஐ crank angle வாரியாகப் பாருங்கள்: crank ஒரு second-ல் 6N degree சுற்றும்; four-stroke-க்கு 720°, two-stroke-க்கு 360°.<span class="pend">Tamil under review</span></p></div>
+<div class="what"><h3>What</h3><p>Engine types and parts, four-stroke and two-stroke working, valve and port timing, ideal and actual p–V diagrams, comparisons, and combustion and knock in SI and CI engines.</p><p class="ta">Engine வகைகள், பாகங்கள், four-stroke, two-stroke, valve/port timing, p–V diagram, SI, CI combustion, knock.<span class="pend">Tamil under review</span></p></div>
+</section>
+
+<section class="blk" id="path"><h2>🗺️ Today's path</h2>
+<p class="note">Open your session. Each one runs the same way: <b>sketch first → worked example → you try → reflect</b>. Tick "Done" when you finish.</p>
+<div id="sess"></div></section>
+
+<section class="blk" id="map"><h2>🧠 Concept map</h2>
+<div class="cm">
+<div class="b"><h4>1. Engine terms</h4><ul><li>Vs = (π/4)D²L · r = (Vc + Vs)/Vc</li><li>Mean piston speed = 2LN/60</li><li>x = r(1 − cos θ) + l − √(l² − r² sin² θ)</li></ul></div>
+<div class="b"><h4>2. Parts and materials</h4><ul><li>Piston: Al alloy · rings: cast iron</li><li>Gudgeon pin, connecting rod, crank</li><li>Camshaft at half crank speed (4S)</li></ul></div>
+<div class="b"><h4>3. Four-stroke and two-stroke</h4><ul><li>4S: 720° per cycle; valves</li><li>2S: 360°; ports; crankcase scavenging</li><li>2S power ≈ 1.5 × 4S in practice</li></ul></div>
+<div class="b"><h4>4. Timing diagrams</h4><ul><li>Crank turns 6N °/s = 6N/1000 °/ms</li><li>Inlet = IVO + 180 + IVC; overlap = IVO + EVC</li><li>Ports: blowdown = EPO − TPO</li></ul></div>
+<div class="b"><h4>5. Actual p–V diagram</h4><ul><li>Time, heat and blowdown losses</li><li>Pumping loop (negative work)</li><li>Actual η ≈ 0.5–0.6 of air-standard</li></ul></div>
+<div class="b"><h4>6. Combustion and knock</h4><ul><li>SI: lag, flame travel, end-gas knock</li><li>CI: delay, rapid, controlled, after-burning</li><li>SI wants a long delay; CI a short one</li></ul></div>
+</div></section>
+
+<section class="blk" id="anim"><h2>🎞️ Engine animation</h2>
+<p>Watch the piston, crank and valves (or ports), with the matching point on the p–V diagram. The stroke name changes as the crank turns.</p>
+<p class="gamebar noprint"><select id="eng" aria-label="Engine"><option value="4">Four-stroke SI engine (valves)</option><option value="2">Two-stroke engine (ports, crankcase scavenged)</option></select><button class="btn alt" id="aplay" type="button">⏸ Pause</button><label>Speed <input type="range" id="aspd" min="1" max="6" value="3" aria-label="Animation speed"></label></p>
+<div class="two"><canvas class="cv" id="ceng" width="520" height="420" aria-label="Engine"></canvas><canvas class="cv" id="cpv3" width="520" height="420" aria-label="p–V diagram"></canvas></div>
+<p class="note" id="acap"></p></section>
+
+<section class="blk" id="vtd"><h2>🎛️ Valve timing diagram: build your own</h2>
+<p>Drag the sliders. The diagram, durations and overlap update at once. Start with C11: IVO 10° bTDC, IVC 40° aBDC, EVO 45° bBDC, EVC 15° aTDC, spark 25° bTDC, 3000 rpm.</p>
+<div class="two"><canvas class="cv" id="cvt" width="460" height="460" aria-label="Valve timing diagram"></canvas>
+<div><div class="sl">
+<label>IVO (° bTDC) <input type="range" id="v_ivo" min="0" max="40" value="10"><b id="o_ivo"></b></label>
+<label>IVC (° aBDC) <input type="range" id="v_ivc" min="0" max="70" value="40"><b id="o_ivc"></b></label>
+<label>EVO (° bBDC) <input type="range" id="v_evo" min="0" max="70" value="45"><b id="o_evo"></b></label>
+<label>EVC (° aTDC) <input type="range" id="v_evc" min="0" max="40" value="15"><b id="o_evc"></b></label>
+<label>Spark (° bTDC) <input type="range" id="v_sp" min="0" max="45" value="25"><b id="o_sp"></b></label>
+<label>Speed (rpm) <input type="range" id="v_n" min="1000" max="6000" step="100" value="3000"><b id="o_n"></b></label>
+</div><div class="res" id="vout" style="margin-top:10px"></div></div></div></section>
+
+<section class="blk" id="apply"><h2>🧮 Apply it: problem generator</h2>
+<p>A new problem every time. Work it on paper, enter your two answers, then check. The full working opens after you try.</p>
+<div class="card"><p class="gamebar noprint"><select id="gcyc" aria-label="Problem type"><option value="terms">Engine terms (C10)</option><option value="valve">Valve timing (C11)</option><option value="port">Port timing (C12)</option><option value="spark">Spark advance (C15)</option><option value="delay">CI ignition delay (C16)</option></select><button class="btn" id="gnew" type="button">New problem</button></p>
+<p id="gq"></p>
+<p class="gamebar"><label><span id="l1">Answer 1</span> <input type="number" id="g1" step="0.01" style="width:7em"></label><label><span id="l2">Answer 2</span> <input type="number" id="g2" step="0.01" style="width:7em"></label><button class="btn" id="gchk" type="button">Check</button></p>
+<div id="gres"></div></div></section>
+
+<section class="blk" id="quiz"><h2>🎮 Quiz: GATE/ESE practice (30 questions)</h2>
+<p>Every option has a reason: read why the wrong ones are wrong too. <b>Game mode</b>: 10 random questions, +10 for each right answer, +5 streak bonus from the third right answer in a row.</p>
+<p class="gamebar noprint"><select id="qset" aria-label="Question set"><option value="game">Game: 10 random</option><option value="all">All 30 in order</option></select><button class="btn" id="qgo" type="button">Start</button><span class="pill" id="qbest"></span></p>
+<div id="qbox"></div></section>
+
+<section class="blk" id="rev"><h2>📄 Revision sheet</h2>
+<p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
+<div class="tw"><table><thead><tr><th>Item</th><th>Relation</th></tr></thead><tbody>
+<tr><td>Swept volume, ratio</td><td>V<sub>s</sub> = (π/4)D²L · r = (V<sub>c</sub> + V<sub>s</sub>)/V<sub>c</sub> · V<sub>c</sub> = V<sub>s</sub>/(r − 1)</td></tr>
+<tr><td>Mean piston speed</td><td>V<sub>p</sub> = 2LN/60 m/s</td></tr>
+<tr><td>Piston position</td><td>x = r(1 − cos θ) + l − √(l² − r² sin² θ), crank radius r = L/2</td></tr>
+<tr><td>Crank speed</td><td>6N °/s = 6N/1000 °/ms · 4S cycle 720°, 2S cycle 360°</td></tr>
+<tr><td>Valve timing</td><td>inlet = IVO + 180 + IVC · exhaust = EVO + 180 + EVC · overlap = IVO + EVC</td></tr>
+<tr><td>Port timing</td><td>exhaust = 2 × EPO(bBDC) · transfer = 2 × TPO(bBDC) · blowdown = EPO − TPO</td></tr>
+<tr><td>Power</td><td>P = p<sub>m</sub>V<sub>s</sub> × cycles per s · 4S: N/120 · 2S: N/60</td></tr>
+<tr><td>Spark advance</td><td>burning angle = (lag + flame time) × 6N/1000 · spark bTDC = burning angle − end aTDC</td></tr>
+<tr><td>CI delay</td><td>delay° = delay(ms) × 6N/1000 · combustion starts at SOI − delay°</td></tr>
+</tbody></table></div>
+<ul class="steps"><li><b>Draw first:</b> the valve timing circle (TDC at top), the port timing diagram, the ideal and actual p–V, the SI p–θ with knock.</li>
+<li><b>SI knock rises with:</b> compression ratio, spark advance, inlet temperature, load. <b>Falls with:</b> octane number, turbulence, retarded spark.</li>
+<li><b>CI knock rises with:</b> long delay, low cetane, cold air, low compression ratio.</li></ul></section>
+
+<section class="blk" id="drive"><h2>📁 Materials (Google Drive, view only)</h2>
+<p>Q&amp;A bank with step-by-step solutions and the slide deck for Unit III.</p>
+<p><a class="btn" href="https://drive.google.com/file/d/1qgzZAlJ-C-Da5Ic-iTiGVauIUjekjMhW/view" target="_blank" rel="noopener">📘 Q&amp;A bank (PDF)</a><a class="btn" href="https://drive.google.com/file/d/1Jt-T9kk6vV1FeiHQnCj0PN_7Ajvi6Kn_/view" target="_blank" rel="noopener">📊 Slide deck</a><a class="btn alt" href="https://drive.google.com/drive/folders/18AGY7RI_egGzfzMLqHrODhkZo4XzBVwn" target="_blank" rel="noopener">Unit III folder</a></p>
+<p class="note">NPTEL (from the syllabus): <a href="https://onlinecourses.nptel.ac.in/noc25_me36/preview" target="_blank" rel="noopener">noc25_me36</a> · <a href="https://onlinecourses.nptel.ac.in/noc24_me03/preview" target="_blank" rel="noopener">noc24_me03</a></p></section>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+/* ---------- Today's path ---------- */
+var UN=3,KEYP='u3s';
+var P={
+25:{b:"A1–A4 · B1–B4 · C1, C10",aim:"Heat engines; how IC engines are classified; engine terms.",ta:"Heat engine-கள்; IC engine வகைப்பாடு; engine சொற்கள்.",st:["Card sort: bike, tractor, ship, car engines by class.","Worked: C10 (a)–(d).","Try: A2, A3."],r:"Classify the engine of your own vehicle on four bases."},
+26:{b:"A5–A7 · B5–B7 · C2",aim:"Components, their materials and functions.",ta:"Engine பாகங்கள், அவற்றின் material, வேலை.",st:["Label a cut-section from memory.","Worked: why the piston is aluminium and the rings cast iron.","Try: A5–A7."],r:"Which part would you check first in a smoky bike engine, and why?"},
+27:{b:"A8–A10 · B8, B9 · C3",aim:"Four-stroke SI and CI engines: working and ideal p–V diagrams.",ta:"Four-stroke SI, CI engine-கள்: வேலை, ideal p–V.",st:["Watch the animation; name each stroke.","Sketch: four strokes on p–V.","Try: A9 (why only air in CI?)."],r:"Explain to a friend why a diesel engine needs no spark plug."},
+28:{b:"A11–A13 · B10, B11 · C4, C14",aim:"Two-stroke engine: working and scavenging.",ta:"Two-stroke engine: வேலை, scavenging.",st:["Watch the two-stroke animation: ports, crankcase.","Worked: C14, 2S vs 4S power.","Try: A12 (scavenging types)."],r:"Why do two-stroke bikes smoke more?"},
+29:{b:"A14–A16 · B12–B14 · C5, C11",aim:"Valve timing diagrams: ideal and actual.",ta:"Valve timing diagram: ideal, actual.",st:["Build C11 with the sliders.","Worked: durations in degrees and ms.","Try: Apply-it, valve timing."],r:"Why does the inlet valve close after BDC?"},
+30:{b:"A17–A19 · B15, B16 · C5, C6, C12, C13",aim:"Port timing; actual p–V diagram and its losses.",ta:"Port timing; actual p–V, losses.",st:["Sketch: symmetric port timing about BDC.","Worked: C12 periods and port heights.","Try: C13 (indicator diagram work)."],r:"Name three losses that round the actual p–V diagram."},
+31:{b:"A20, A21 · B17 · C7",aim:"Comparisons: two-stroke vs four-stroke, SI vs CI.",ta:"ஒப்பீடு: two-stroke vs four-stroke, SI vs CI.",st:["Build the comparison table in pairs.","Worked: quality vs quantity governing.","Try: A20, A21."],r:"Which engine would you choose for a pump-set, and why?"},
+32:{b:"A22–A26 · B18–B21 · C8, C15, C17",aim:"Combustion in SI engines; knock and surface ignition.",ta:"SI engine combustion; knock, surface ignition.",st:["Sketch: p–θ with normal burning and knock.","Worked: C15 spark advance.","Try: A24, A26."],r:"Why does a bike 'pink' on a steep climb with low-octane petrol?"},
+33:{b:"A27–A30 · B22–B30 · C9, C16",aim:"Combustion in CI engines; chambers; diesel knock.",ta:"CI engine combustion; chamber-கள்; diesel knock.",st:["Sketch: four stages on p–θ.","Worked: C16 delay at two speeds.","Try: A28, A30."],r:"Why is a long delay bad for a diesel but good for a petrol engine?"},
+34:{b:"C18 · syllabus activity",aim:"Activity: comparative report on petrol and diesel vehicles; revision.",ta:"Activity: petrol, diesel vehicle ஒப்பீட்டு report; revision.",st:["Collect data for one car in petrol and diesel versions (C18).","Compare price, mileage, power, torque, running cost.","Write the one-page report."],r:"Which version would you buy for 15 000 km a year? Show the numbers."},
+35:{b:"Part A and Part B",aim:"Slip Test 3: basics, definitions and freehand sketches.",ta:"Slip Test 3: அடிப்படை, definition, sketch.",st:["Revise with the revision sheet below.","Play the quiz in game mode twice.","Practise: valve timing, port timing, actual p–V, p–θ sketches."],r:"After the test: which question will you redo, and how?"}};
+var T=CME.today(),D=CME.done(),h='';
+SCHEDULE.filter(function(s){return CME.unitOf(s.n)===UN}).forEach(function(s){var p=P[s.n];if(!p)return;var k=KEYP+s.n,open=s.d===T;
+h+='<details class="s" id="s'+s.n+'"'+(open?' open':'')+'><summary><span class="chip">S'+s.n+'</span>'+CME.fmt(s.d)+(s.p?' · '+s.p:'')+' — '+CME.esc(s.topic)+(D[k]?' ✅':'')+'</summary><div class="in"><p><b>Aim:</b> '+p.aim+'</p><p class="ta">'+p.ta+'</p><ol class="steps">'+p.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="note">Activity: '+CME.esc(s.act)+(s.asg?' · <b>'+CME.esc(s.asg)+'</b>':'')+'<br>Bank: '+p.b+(s.t==='Lecture'?' · <a href="#quiz">quiz</a>':'')+'</p><p><b>💭 Reflect:</b> '+p.r+'</p><textarea data-k="'+k+'" aria-label="Your reflection"></textarea><label class="dn"><input type="checkbox" data-d="'+k+'"'+(D[k]?' checked':'')+'> Done</label></div></details>'});
+var sb=document.getElementById('sess');sb.innerHTML=h;
+sb.querySelectorAll('textarea').forEach(function(t){var k='te1_r_'+t.dataset.k;t.value=CME.rd(k,'');t.oninput=function(){CME.wr(k,t.value)};t.onchange=function(){CME.actW('refl',UN,t.dataset.k,t.value)}});
+sb.querySelectorAll('[data-d]').forEach(function(c){c.onchange=function(){CME.mark(c.dataset.d,c.checked);if(c.checked)CME.act('done',UN,c.dataset.d)}});
+
+/* ---------- engine kinematics ---------- */
+function xpos(th,L,l){var r=L/2,t=th*Math.PI/180;return r*(1-Math.cos(t))+l-Math.sqrt(l*l-r*r*Math.pow(Math.sin(t),2))}
+window.U3={xpos:xpos};
+
+/* ---------- engine animation ---------- */
+var ce=document.getElementById('ceng'),cp=document.getElementById('cpv3'),sel=document.getElementById('eng'),run=true,th=0;
+var Lm=80,lm=150,rr=9,ga=1.3;
+function vol(th){return 1/(rr-1)+xpos(th,Lm,lm)/Lm}
+function p4(t){t=((t%720)+720)%720;var v=vol(t),v2=1/(rr-1),v1=v2+1,p2=Math.pow(rr,ga),p3=p2*3.3;
+ if(t<180)return .9;if(t<360)return .9*Math.pow(v1/v,ga);if(t<540){var pe=p3*Math.pow(v2/v,ga);return t>500?Math.max(1.15,pe-(t-500)/40*(pe-1.15)):pe}return 1.15}
+function p2s(t){t=((t%360)+360)%360;var v=vol(t),v2=1/(rr-1),e=115,v1=vol(245),p2=Math.pow(v1/v2,ga)*1.1,p3=p2*3.0;
+ if(t<e)return p3*Math.pow(v2/v,ga);if(t<=245)return 1.1+(t<130?(p3*Math.pow(v2/vol(e),ga)-1.1)*(130-t)/15:0);return 1.1*Math.pow(v1/v,ga)}
+var ST4=[[0,180,'Suction: inlet valve open, piston moves down'],[180,360,'Compression: both valves closed'],[360,540,'Power (expansion): spark at TDC'],[540,720,'Exhaust: exhaust valve open']];
+function drawEngine(){var ctx=ce.getContext('2d'),W=ce.width,H=ce.height,two=sel.value==='2',cyc=two?360:720,t=th%cyc,cx=W/2,sc=1.2,crY=345,r=Lm/2*sc,l=lm*sc,a=t*Math.PI/180;
+ ctx.clearRect(0,0,W,H);var x=xpos(t,Lm,lm)*sc,pinY=crY-(l+r)+x,top=crY-(l+r)-28,bw=110;
+ ctx.fillStyle='#e8e8ef';ctx.fillRect(cx-bw/2-12,top-14,bw+24,(pinY+60)-top+14);ctx.fillStyle='#fff';ctx.fillRect(cx-bw/2,top,bw,pinY+50-top);
+ var burn=(!two&&t>=360&&t<420)||(two&&(t<40||t>350));ctx.fillStyle=burn?'#ffcf8a':'#eef4ff';ctx.fillRect(cx-bw/2,top,bw,pinY-top);
+ ctx.fillStyle='#8a8fa0';ctx.fillRect(cx-bw/2+3,pinY,bw-6,46);ctx.fillStyle='#555';for(var k=0;k<3;k++)ctx.fillRect(cx-bw/2+3,pinY+6+k*7,bw-6,2);
+ var cxp=cx+r*Math.sin(a),cyp=crY-r*Math.cos(a);ctx.strokeStyle='#444';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(cx,pinY+28);ctx.lineTo(cxp,cyp);ctx.stroke();
+ ctx.lineWidth=2;ctx.strokeStyle='#999';ctx.beginPath();ctx.arc(cx,crY,r+14,0,7);ctx.stroke();ctx.fillStyle='#6a4c93';ctx.beginPath();ctx.arc(cxp,cyp,9,0,7);ctx.fill();ctx.fillStyle='#333';ctx.beginPath();ctx.arc(cx,crY,6,0,7);ctx.fill();
+ ctx.font='bold 15px sans-serif';ctx.fillStyle='#1f3864';
+ if(!two){var iv=t<=200||t>=710,ev=t>=495&&t<=735||t<15,lift=function(o){return o?12:0};
+  [[cx-30,iv,'#2f7d46','IN'],[cx+30,ev,'#c43d52','EX']].forEach(function(v){ctx.fillStyle=v[2];ctx.fillRect(v[0]-4,top-40,8,30+lift(v[1]));ctx.fillRect(v[0]-16,top-10+lift(v[1]),32,6);ctx.fillText(v[3],v[0]-12,top-46)});
+  ctx.fillStyle='#e0a100';ctx.beginPath();ctx.arc(cx,top-4,5,0,7);ctx.fill();
+  var s=ST4.filter(function(q){return t>=q[0]&&t<q[1]})[0];ctx.fillStyle='#1f3864';ctx.fillText(s[2].split(':')[0],12,24);document.getElementById('acap').textContent='Crank angle '+Math.round(t)+'° of 720°. '+s[2]+'.'}
+ else{var ex=t>=115&&t<=245,tr=t>=130&&t<=230,yE=crY-(l+r)+xpos(115,Lm,lm)*sc,yT=crY-(l+r)+xpos(130,Lm,lm)*sc;
+  ctx.fillStyle=ex?'#c43d52':'#f2c4cc';ctx.fillRect(cx+bw/2,yE,12,28);ctx.fillStyle=tr?'#2f7d46':'#cfe7d6';ctx.fillRect(cx-bw/2-12,yT,12,28);ctx.fillStyle='#1f3864';
+  ctx.fillText('EX',cx+bw/2+14,yE+18);ctx.fillText('TR',cx-bw/2-40,yT+18);
+  var ph=t<115?'Power (expansion)':t<130?'Blowdown: exhaust port open':t<=230?'Scavenging: transfer and exhaust ports open':t<=245?'Exhaust port still open (charge loss)':'Compression; fresh charge drawn into crankcase';ctx.fillText(ph.split(':')[0],12,24);
+  document.getElementById('acap').textContent='Crank angle '+Math.round(t)+'° of 360°. '+ph+'. EPO 65° bBDC, TPO 50° bBDC: blowdown 15°.'}}
+function drawPV(){var ctx=cp.getContext('2d'),W=cp.width,H=cp.height,two=sel.value==='2',cyc=two?360:720,f=two?p2s:p4;ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(50,15);ctx.lineTo(50,H-40);ctx.lineTo(W-15,H-40);ctx.stroke();ctx.fillStyle='#333';ctx.font='14px sans-serif';ctx.fillText('p',20,24);ctx.fillText('V',W-30,H-15);ctx.fillText('TDC',52,H-22);ctx.fillText('BDC',W-60,H-22);
+ var vmin=1/(rr-1),vmax=vmin+1,pmax=0;for(var k=0;k<cyc;k++)pmax=Math.max(pmax,f(k));
+ var sx=function(v){return 60+(v-vmin)/(vmax-vmin)*(W-90)},sy=function(p){return H-45-Math.log(p/.7)/Math.log(pmax*1.05/.7)*(H-70)};
+ ctx.strokeStyle='#6a4c93';ctx.lineWidth=2.5;ctx.beginPath();for(k=0;k<=cyc;k+=2){var X=sx(vol(k)),Y=sy(f(k));k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();
+ var t=th%cyc;ctx.fillStyle='#c98512';ctx.beginPath();ctx.arc(sx(vol(t)),sy(f(t)),8,0,7);ctx.fill();ctx.fillStyle='#666';ctx.fillText('(log p scale, so the pumping loop shows)',W-280,32)}
+function frame(){drawEngine();drawPV();if(run)th+=+document.getElementById('aspd').value}
+sel.onchange=function(){th=0};document.getElementById('aplay').onclick=function(){run=!run;this.textContent=run?'⏸ Pause':'▶ Play'};
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){run=false;document.getElementById('aplay').textContent='▶ Play'}
+setInterval(frame,50);
+
+/* ---------- valve timing diagram ---------- */
+var cvt=document.getElementById('cvt'),IDS=['ivo','ivc','evo','evc','sp','n'];
+function vt(){var g=function(i){return +document.getElementById('v_'+i).value},v={};IDS.forEach(function(i){v[i]=g(i);document.getElementById('o_'+i).textContent=v[i]+(i==='n'?'':'°')});
+ var dpm=6*v.n/1000,inl=v.ivo+180+v.ivc,exh=v.evo+180+v.evc,ov=v.ivo+v.evc,comp=180-v.ivc,expn=180-v.evo;
+ document.getElementById('vout').innerHTML='Crank speed '+dpm.toFixed(1)+' °/ms · Inlet open '+inl+'° ('+(inl/dpm).toFixed(2)+' ms) · Exhaust open '+exh+'° ('+(exh/dpm).toFixed(2)+' ms) · Overlap '+ov+'° ('+(ov/dpm).toFixed(2)+' ms) · Effective compression '+comp+'°, expansion '+expn+'° · Cycle '+(720/dpm).toFixed(1)+' ms';
+ var ctx=cvt.getContext('2d'),W=cvt.width,c=W/2;ctx.clearRect(0,0,W,W);
+ /* angle measured clockwise from TDC at the top; arcs drawn on rings of different radius */
+ var ang=function(d){return(d-90)*Math.PI/180},arc=function(R,a0,a1,col,lab){ctx.strokeStyle=col;ctx.lineWidth=14;ctx.beginPath();ctx.arc(c,c,R,ang(a0),ang(a1));ctx.stroke();ctx.fillStyle=col;ctx.font='bold 13px sans-serif';var m=ang((a0+a1)/2);ctx.fillText(lab,c+(R-30)*Math.cos(m)-14,c+(R-30)*Math.sin(m)+4)};
+ ctx.strokeStyle='#ccc';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(c,20);ctx.lineTo(c,W-20);ctx.stroke();ctx.fillStyle='#333';ctx.font='bold 14px sans-serif';ctx.fillText('TDC',c-14,16);ctx.fillText('BDC',c-14,W-6);
+ arc(190,-v.ivo,180+v.ivc,'#2f7d46','IN');
+ arc(160,180+v.ivc,360-v.sp,'#1f3864','COMP');arc(130,360-v.sp,540-v.evo,'#c98512','EXP');arc(100,540-v.evo,720+v.evc,'#c43d52','EX');
+ ctx.fillStyle='rgba(106,76,147,.25)';ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,200,ang(-v.ivo),ang(v.evc));ctx.closePath();ctx.fill();
+ ctx.fillStyle='#e0a100';var s=ang(-v.sp);ctx.beginPath();ctx.arc(c+205*Math.cos(s),c+205*Math.sin(s),7,0,7);ctx.fill();ctx.fillStyle='#333';ctx.font='12px sans-serif';ctx.fillText('spark',c+205*Math.cos(s)-40,c+205*Math.sin(s)-8);
+ ctx.fillText('overlap shaded',c+30,40)}
+IDS.forEach(function(i){document.getElementById('v_'+i).oninput=vt});vt();
+
+/* ---------- Apply it ---------- */
+function rnd(a,b,s){return Math.round((a+Math.random()*(b-a))/s)*s}
+var G=null;
+function gen(c){var o={},A,t;
+ if(c==='terms'){var D=rnd(60,100,5),L=rnd(60,110,5),r=rnd(8,18,.5),N=rnd(1500,4500,100),z=[1,2,4,6][Math.floor(Math.random()*4)];var Vs=Math.PI/4*D*D*L/1000,Vc=Vs/(r-1);
+  t='A '+z+'-cylinder four-stroke engine has bore <b>'+D+' mm</b>, stroke <b>'+L+' mm</b> and compression ratio <b>'+r+'</b>; it runs at <b>'+N+' rpm</b>. Find (1) the clearance volume per cylinder in cm³ and (2) the mean piston speed in m/s.';A=[Vc,2*L/1000*N/60];o={l:['V<sub>c</sub> (cm³)','V<sub>p</sub> (m/s)'],tol:[.01,.01],w:'V<sub>s</sub> = (π/4)D²L = '+Vs.toFixed(2)+' cm³ per cylinder (engine '+(z*Vs).toFixed(1)+' cm³) · V<sub>c</sub> = V<sub>s</sub>/(r − 1) = '+Vc.toFixed(2)+' cm³ · V<sub>p</sub> = 2LN/60 = '+A[1].toFixed(2)+' m/s'}}
+ else if(c==='valve'){var a=rnd(5,25,1),b=rnd(25,60,1),e=rnd(30,60,1),f=rnd(5,25,1),N2=rnd(1500,5000,100),d=6*N2/1000;
+  t='A four-stroke engine at <b>'+N2+' rpm</b> has IVO <b>'+a+'° bTDC</b>, IVC <b>'+b+'° aBDC</b>, EVO <b>'+e+'° bBDC</b>, EVC <b>'+f+'° aTDC</b>. Find (1) the inlet valve open period in ms and (2) the valve overlap in degrees.';A=[(a+180+b)/d,a+f];o={l:['Inlet open (ms)','Overlap (°)'],tol:[.01,.001],w:'Crank speed 6N/1000 = '+d.toFixed(1)+' °/ms · inlet = '+a+' + 180 + '+b+' = '+(a+180+b)+'° = '+A[0].toFixed(2)+' ms · exhaust = '+(e+180+f)+'° · overlap = '+a+' + '+f+' = '+A[1]+'°'}}
+ else if(c==='port'){var E=rnd(50,80,1),T=rnd(35,E-8,1),N3=rnd(2000,6000,100),d3=6*N3/1000;
+  t='A two-stroke engine at <b>'+N3+' rpm</b> has symmetric port timing: exhaust port opens <b>'+E+'° bBDC</b>, transfer port opens <b>'+T+'° bBDC</b>. Find (1) the exhaust port open period in ms and (2) the blowdown period in degrees.';A=[2*E/d3,E-T];o={l:['Exhaust open (ms)','Blowdown (°)'],tol:[.01,.001],w:'Exhaust = 2 × '+E+' = '+2*E+'° · transfer = 2 × '+T+' = '+2*T+'° · at '+d3.toFixed(1)+' °/ms the exhaust is open '+A[0].toFixed(2)+' ms · blowdown = '+E+' − '+T+' = '+A[1]+'°'}}
+ else if(c==='spark'){var fp=rnd(50,90,5),lag=rnd(.6,1.2,.1),N4=rnd(1500,5000,100),uf=rnd(15,60,1),end=rnd(5,15,1),d4=6*N4/1000,ang=(lag+fp/uf)*d4;
+  t='In an SI engine at <b>'+N4+' rpm</b> the flame travels <b>'+fp+' mm</b> at <b>'+uf+' m/s</b>; the ignition lag is <b>'+lag.toFixed(1)+' ms</b>. Combustion must end <b>'+end+'° aTDC</b>. Find (1) the total burning angle in degrees and (2) the spark timing in ° bTDC.';A=[ang,ang-end];o={l:['Burning angle (°)','Spark (° bTDC)'],tol:[.01,.02],w:'Crank speed '+d4.toFixed(1)+' °/ms · flame time = '+fp+'/'+uf+' = '+(fp/uf).toFixed(3)+' ms · total time = '+(lag+fp/uf).toFixed(3)+' ms → '+ang.toFixed(1)+'° · spark = '+ang.toFixed(1)+' − '+end+' = '+A[1].toFixed(1)+'° bTDC'}}
+ else{var soi=rnd(10,25,1),dl=rnd(.8,2,.1),N5=rnd(1000,3500,100),dur=rnd(20,35,1),d5=6*N5/1000,dd=dl*d5;
+  t='A CI engine at <b>'+N5+' rpm</b> starts injection <b>'+soi+'° bTDC</b>; injection lasts <b>'+dur+'°</b> at a uniform rate and the ignition delay is <b>'+dl.toFixed(1)+' ms</b>. Find (1) the delay in degrees and (2) the percentage of the fuel injected before combustion starts.';A=[dd,Math.min(100,dd/dur*100)];o={l:['Delay (°)','Fuel in delay (%)'],tol:[.01,.02],w:'Crank speed '+d5.toFixed(1)+' °/ms · delay = '+dl.toFixed(1)+' × '+d5.toFixed(1)+' = '+dd.toFixed(1)+'° · combustion starts at '+(soi-dd>=0?(soi-dd).toFixed(1)+'° bTDC':(dd-soi).toFixed(1)+'° aTDC')+' · fuel injected in delay = '+A[1].toFixed(1)+' %'+(A[1]>=60?' → high knock risk':'')}}
+ return{c:c,t:t,A:A,o:o}}
+document.getElementById('gnew').onclick=function(){G=gen(document.getElementById('gcyc').value);document.getElementById('gq').innerHTML=G.t;document.getElementById('l1').innerHTML=G.o.l[0];document.getElementById('l2').innerHTML=G.o.l[1];document.getElementById('gres').innerHTML='';document.getElementById('g1').value='';document.getElementById('g2').value=''};
+document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+document.getElementById('g1').value,+document.getElementById('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.o.tol[i]*Math.abs(G.A[i]),.05)});
+ document.getElementById('gres').innerHTML='<p>'+ok.map(function(k,i){return k?'<span class="ok">✔ '+G.o.l[i]+'</span>':'<span class="no">✘ '+G.o.l[i]+': expected '+G.A[i].toFixed(2)+'</span>'}).join(' · ')+'</p><p class="note">'+G.o.w+'</p>';
+ CME.act('apply',UN,G.c+Date.now().toString(36).slice(-4),ok[0]&&ok[1]?2:1)};
+window.U3.gen=gen;
+
+/* ---------- Quiz ---------- */
+var Q=window.QUIZ3,box=document.getElementById('qbox'),bestK='te1_q3best';
+function showBest(){var b=CME.rd(bestK,null);document.getElementById('qbest').textContent=b==null?'Best: –':'Best game: '+b}showBest();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+document.getElementById('qgo').onclick=function(){var game=document.getElementById('qset').value==='game',idx=Q.map(function(_,i){return i});if(game)idx=shuffle(idx).slice(0,10);
+ var at=0,score=0,right=0,streak=0,log=[];
+ function show(){if(at>=idx.length)return end();var n=idx[at],q=Q[n];
+  box.innerHTML='<div class="card"><p class="qnum">Question '+(at+1)+' of '+idx.length+' · A'+(n+1)+' · '+q.s+' · '+q.k+(game?' · Score '+score:'')+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+'abcd'[i]+') '+CME.esc(o)+'</button><div class="why" hidden id="w'+i+'"></div>'}).join('')+'<p class="gamebar"><button class="btn" id="qn" type="button" hidden>Next ▶</button></p></div>';
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(box.dataset.lock)return;box.dataset.lock=1;var i=+b.dataset.i,ok=i===q.a;
+   if(ok){right++;streak++;score+=10+(streak>=3?5:0)}else streak=0;log.push({n:n,i:i,ok:ok});
+   box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');var w=document.getElementById('w'+j);w.hidden=false;w.innerHTML=(j===q.a?'✔ ':'✘ ')+CME.esc(q.w[j])});
+   var nb=document.getElementById('qn');nb.hidden=false;nb.focus();nb.onclick=function(){delete box.dataset.lock;at++;show()}}});
+  delete box.dataset.lock}
+ function end(){if(game){var b=CME.rd(bestK,null);if(b==null||score>b)CME.wr(bestK,score);showBest()}CME.act('quiz',UN,(game?'g':'all')+Date.now().toString(36),right);
+  box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
+ show()};
+})();
+</script></body></html>
