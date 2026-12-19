@@ -17,7 +17,7 @@ window.SITE = {
   /* R2025: CA 40 % + ESE 60 %. Split of CA follows the ME25401 syllabus; the faculty may adjust it (see tests.html). */
   ca: { split:{quiz:10, assignments:20, gate:20, test:50}, assignMin:45, assignMax:50, slipMarks:20, slipPerEntry:3, testCap:100,
         entries:{ "CA-I":{units:[1,2,3], test:"IAT 1 (100)"}, "CA-II":{units:[4,5,6], test:"best of UT1+UT2 (50+50) or IAT 2 (100)"} },
-        attendanceMarks:"1–5 (R2025 clause 11.3)" },
+        attendanceMarks:"1–5 (R2025 clause 11.3), added to each entry, entry capped at 100" },
   analytics: { endpoint: "" /* Apps Script web app URL; leave blank until the register is set up */, showCounter:false },
   leaderboard: { optIn:true, top:10 },
   ask: { faculty:false }
