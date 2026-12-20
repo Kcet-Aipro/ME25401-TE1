@@ -157,7 +157,7 @@ document.getElementById('qgo').onclick=function(){var game=document.getElementBy
  function show(){if(at>=idx.length)return end();var n=idx[at],q=Q[n];
   box.innerHTML='<div class="card"><p class="qnum">Question '+(at+1)+' of '+idx.length+' · A'+(n+1)+' · '+q.s+' · '+q.k+(game?' · Score '+score:'')+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+'abcd'[i]+') '+CME.esc(o)+'</button><div class="why" hidden id="w'+i+'"></div>'}).join('')+'<p class="gamebar"><button class="btn" id="qn" type="button" hidden>Next ▶</button></p></div>';
   box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(box.dataset.lock)return;box.dataset.lock=1;var i=+b.dataset.i,ok=i===q.a;
-   if(ok){right++;streak++;score+=10+(streak>=3?5:0)}else streak=0;log.push({n:n,i:i,ok:ok});
+   if(ok){right++;streak++;score+=10+(streak>=3?5:0)}else streak=0;log.push({n:n,i:i,ok:ok});CME.qlog(1,n,ok);
    box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');var w=document.getElementById('w'+j);w.hidden=false;w.innerHTML=(j===q.a?'✔ ':'✘ ')+CME.esc(q.w[j])});
    var nb=document.getElementById('qn');nb.hidden=false;nb.focus();nb.onclick=function(){delete box.dataset.lock;at++;show()}}});
   delete box.dataset.lock}

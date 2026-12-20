@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><title>Mock test | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="unit1-quiz.js"></script><script src="unit2-quiz.js"></script><script src="unit3-quiz.js"></script><script src="unit4-quiz.js"></script><script src="unit5-quiz.js"></script><script src="unit6-quiz.js"></script></head><body><div id="top"></div><main id="main">
+<h1>Mock test and unit drill</h1>
+<p class="lede">Exam conditions: one minute per question, no reasons until you finish. Then see your score by unit, course outcome and Bloom level, with every reason. Wrong answers go to <a href="progress.html#mist">My mistakes</a>.</p>
+<p class="ta">Exam மாதிரி: ஒரு கேள்விக்கு ஒரு நிமிடம். முடித்த பிறகு unit, CO வாரியாக மதிப்பெண் பாருங்கள். தவறியவை My mistakes-க்குப் போகும்.<span class="pend">Tamil under review</span></p>
+<section class="blk" id="setup"><h2>⚙️ Set up</h2>
+<div class="card"><p class="gamebar"><label>Type <select id="mt"><option value="all">All-units mock</option><option value="unit">Unit drill</option></select></label>
+<label id="ulab" hidden>Unit <select id="mu"></select></label>
+<label>Questions <select id="mn"><option>10</option><option selected>20</option><option>30</option></select></label>
+<span class="pill" id="mtime"></span><button class="btn" id="mstart" type="button">Start</button></p>
+<p class="note" id="mnote"></p></div></section>
+<section class="blk" id="test" hidden><h2>📝 <span id="mtitle"></span> <span class="pill" id="clock">00:00</span></h2><div id="qpane"></div>
+<p class="gamebar"><button class="btn alt" id="prev" type="button">◀ Back</button><button class="btn alt" id="nxt" type="button">Next ▶</button><button class="btn" id="fin" type="button">Finish and see score</button></p><div id="dots" class="gamebar"></div></section>
+<section class="blk" id="result" hidden><h2>📊 Your result</h2><div id="rbox"></div></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},RM=['','I','II','III','IV','V','VI'],open=SITE.units.filter(function(u){return u.ready}).map(function(u){return u.n});
+open.forEach(function(n){$('mu').insertAdjacentHTML('beforeend','<option value="'+n+'">Unit '+RM[n]+'</option>')});
+function upd(){var u=$('mt').value==='unit';$('ulab').hidden=!u;$('mtime').textContent='⏱ '+$('mn').value+' min';
+ $('mnote').textContent=u?'Questions from one unit only.':'Questions shared equally among the units open so far: '+open.map(function(n){return RM[n]}).join(', ')+'.'}
+['mt','mn','mu'].forEach(function(i){$(i).onchange=upd});upd();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var P=[],ans=[],at=0,tick=null,left=0,mode='';
+$('mstart').onclick=function(){var N=+$('mn').value,units=$('mt').value==='unit'?[+$('mu').value]:open.slice();mode=$('mt').value;P=[];
+ var per=Math.floor(N/units.length),extra=N-per*units.length;
+ shuffle(units.slice()).forEach(function(u,ix){var take=per+(ix<extra?1:0),idx=shuffle(CME.QZ(u).map(function(_,i){return i})).slice(0,take);idx.forEach(function(n){P.push({u:u,n:n})})});
+ P=shuffle(P);ans=P.map(function(){return null});at=0;left=N*60;
+ $('mtitle').textContent=mode==='unit'?'Unit '+RM[units[0]]+' drill':'All-units mock';$('setup').hidden=true;$('result').hidden=true;$('test').hidden=false;
+ clearInterval(tick);tick=setInterval(function(){left--;clock();if(left<=0)finish(true)},1000);clock();show();window.scrollTo(0,$('test').offsetTop-60)};
+function clock(){var m=Math.floor(Math.max(0,left)/60),s=Math.max(0,left)%60;$('clock').textContent='⏱ '+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;$('clock').style.background=left<60?'#fde2e2':''}
+function show(){var p=P[at],q=CME.QZ(p.u)[p.n];
+ $('qpane').innerHTML='<div class="card"><p class="qnum">Question '+(at+1)+' of '+P.length+' · Unit '+RM[p.u]+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt'+(ans[at]===i?' sel':'')+'" type="button" data-i="'+i+'" aria-pressed="'+(ans[at]===i)+'"'+(ans[at]===i?' style="outline:3px solid var(--navy)"':'')+'>'+'abcd'[i]+') '+CME.esc(o)+'</button>'}).join('')+'</div>';
+ $('qpane').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){ans[at]=+b.dataset.i;if(at<P.length-1){at++;}show()}});
+ $('prev').disabled=at===0;$('nxt').disabled=at===P.length-1;
+ $('dots').innerHTML=P.map(function(_,i){return '<button type="button" class="pill" data-g="'+i+'" style="border:0;cursor:pointer;'+(i===at?'outline:2px solid var(--navy);':'')+(ans[i]!=null?'background:#d7efe1':'')+'">'+(i+1)+'</button>'}).join('');
+ $('dots').querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){at=+b.dataset.g;show()}})}
+$('prev').onclick=function(){if(at>0){at--;show()}};$('nxt').onclick=function(){if(at<P.length-1){at++;show()}};
+$('fin').onclick=function(){var blank=ans.filter(function(a){return a==null}).length;if(blank&&!confirm(blank+' question(s) not answered. Finish anyway?'))return;finish(false)};
+function finish(timeUp){clearInterval(tick);$('test').hidden=true;$('result').hidden=false;$('setup').hidden=false;
+ var right=0,by={u:{},co:{},k:{}},add=function(g,key,ok){var o=by[g][key]=by[g][key]||[0,0];o[1]++;if(ok)o[0]++};
+ P.forEach(function(p,i){var q=CME.QZ(p.u)[p.n],ok=ans[i]===q.a;if(ok)right++;CME.qlog(p.u,p.n,ok);add('u','Unit '+RM[p.u],ok);add('k',q.k,ok);CME.coOf(p.u,q.s).forEach(function(c){add('co',c,ok)})});
+ var pc=Math.round(right/P.length*100),tbl=function(g,t){var ks=Object.keys(by[g]).sort();return ks.length?'<div class="card"><h3>'+t+'</h3><table class="st">'+ks.map(function(k){var o=by[g][k],p=Math.round(o[0]/o[1]*100);return '<tr><td>'+k+'</td><td>'+o[0]+' / '+o[1]+'</td><td><div style="width:110px;height:8px;background:#e6ebf5;border-radius:4px"><div style="width:'+p+'%;height:8px;border-radius:4px;background:'+(p>=60?'var(--ok)':'var(--bad)')+'"></div></div></td></tr>'}).join('')+'</table></div>':''};
+ var hi=P.reduce(function(m,p){return Math.max(m,p.u)},0);CME.act('mock',hi,mode+P.length+Date.now().toString(36),1);
+ $('rbox').innerHTML='<div class="res">'+(timeUp?'⏱ Time up. ':'')+'You got <b>'+right+' of '+P.length+'</b> ('+pc+' %). '+(pc>=80?'Excellent: try 30 questions next time.':pc>=60?'Good: retry your mistakes to push past 80 %.':'Keep going: retry your mistakes, then take another drill.')+'</div><div class="two">'+tbl('u','By unit')+tbl('co','By course outcome')+tbl('k','By Bloom level')+'</div><p><a class="btn" href="progress.html#mist">🔁 Retry my mistakes</a></p><h3>Answers with reasons</h3><ol>'+P.map(function(p,i){var q=CME.QZ(p.u)[p.n],ok=ans[i]===q.a;
+  return '<li><b>Unit '+RM[p.u]+' · A'+(p.n+1)+'</b> '+CME.esc(q.q)+'<br>'+(ok?'<span class="ok">✔ ':'<span class="no">✘ '+(ans[i]==null?'not answered':'you chose '+'abcd'[ans[i]])+' · right: ')+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</span><div class="why">'+CME.esc(q.w[q.a])+(ok||ans[i]==null?'':' · Your choice: '+CME.esc(q.w[ans[i]]))+'</div></li>'}).join('')+'</ol>';
+ window.scrollTo(0,$('result').offsetTop-60)}
+})();
+</script>
+</main><footer id="foot"></footer></body></html>

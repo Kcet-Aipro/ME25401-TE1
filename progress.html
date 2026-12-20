@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><title>My progress | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="unit1-quiz.js"></script><script src="unit2-quiz.js"></script><script src="unit3-quiz.js"></script><script src="unit4-quiz.js"></script><script src="unit5-quiz.js"></script><script src="unit6-quiz.js"></script></head><body><div id="top"></div><main id="main">
+<h1>My progress</h1>
+<p class="lede">Your learning record for ME25401, unit by unit. It is kept on this phone or computer only; your faculty sees just the activity count you choose to send.</p>
+<p class="toc noprint"><a class="pill" href="#sum">📊 Summary</a><a class="pill" href="#units">📚 Unit by unit</a><a class="pill" href="#mist">🔁 My mistakes</a><a class="pill" href="#next">🎯 What next</a></p>
+<p class="ta">இது உங்கள் phone-ல் மட்டும் சேமிக்கப்படுகிறது. ஒவ்வொரு unit-லும் நீங்கள் எவ்வளவு முடித்தீர்கள் என்று பாருங்கள்; தவறிய கேள்விகளை மீண்டும் முயற்சி செய்யுங்கள்.<span class="pend">Tamil under review</span></p>
+<section class="blk" id="sum"><h2>📊 Summary</h2><div class="strip" id="strip"></div></section>
+<section class="blk" id="units"><h2>📚 Unit by unit</h2><div class="tw"><table class="st" id="ut"></table></div><p class="note">Sessions = lecture sessions ticked Done · Reflections = written answers of 20 words or more · Problems = Apply-it problems checked · Best = best game score (out of about 150).</p></section>
+<section class="blk" id="mist"><h2>🔁 My mistakes</h2><p>Every quiz question you got wrong is saved here. Answer it right <b>twice in a row</b> and it leaves the list.</p>
+<p class="gamebar noprint"><select id="mu" aria-label="Unit"><option value="0">All units</option></select><button class="btn" id="mgo" type="button">Retry my mistakes</button><span class="pill" id="mcount"></span></p>
+<div id="mbox"></div><div id="mlist"></div></section>
+<section class="blk" id="next"><h2>🎯 What next</h2><ul id="todo"></ul></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},RM=['','I','II','III','IV','V','VI'],D=CME.done(),A=CME.rd('te1_actd',{}),M=CME.rd('te1_mist',{}),T=CME.today();
+var U=SITE.units.map(function(u){var L=SCHEDULE.filter(function(s){return s.u===u.r&&s.t==='Lecture'}),past=L.filter(function(s){return s.d<=T}),
+ done=L.filter(function(s){return D['u'+u.n+'s'+s.n]||D[s.n]}).length,
+ refl=L.filter(function(s){return String(CME.rd('te1_r_u'+u.n+'s'+s.n,'')).trim().split(/\s+/).length>=20}).length,
+ cnt=function(t){return Object.keys(A).filter(function(k){var p=k.split('|');return p[0]===t&&+p[1]===u.n}).length};
+ return{u:u,L:L,past:past.length,done:done,refl:refl,apply:cnt('apply'),quiz:cnt('quiz'),best:CME.rd('te1_q'+u.n+'best',null),mist:Object.keys(M).filter(function(k){return M[k].u===u.n}).length}});
+var tot=function(f){return U.reduce(function(a,x){return a+x[f]},0)},days=CME.rd('te1_days',[]).length;
+$('strip').innerHTML=[['✅',tot('done')+' / '+tot('past'),'sessions done (so far)'],['✍️',tot('refl'),'reflections written'],['🧮',tot('apply'),'problems checked'],['🎮',tot('quiz'),'quizzes finished'],['🔁',Object.keys(M).length,'mistakes to retry'],['📅',days,'days you studied']].map(function(c){return '<div class="card"><div style="font-size:26px">'+c[0]+' <b>'+c[1]+'</b></div><div class="note">'+c[2]+'</div></div>'}).join('');
+$('ut').innerHTML='<thead><tr><th>Unit</th><th>Sessions</th><th>Reflections</th><th>Problems</th><th>Quizzes</th><th>Best</th><th>Mistakes</th></tr></thead><tbody>'+U.map(function(x){var open=x.u.ready,pc=x.L.length?Math.round(x.done/x.L.length*100):0;
+ return '<tr><td>'+(open?'<a href="unit'+x.u.n+'.html">Unit '+x.u.r+'</a>':'Unit '+x.u.r+' <span class="note">(later)</span>')+'<div style="height:6px;background:#e6ebf5;border-radius:3px;margin-top:4px"><div style="height:6px;width:'+pc+'%;background:var(--ok);border-radius:3px"></div></div></td><td>'+x.done+' / '+x.L.length+'</td><td>'+x.refl+'</td><td>'+x.apply+'</td><td>'+x.quiz+'</td><td>'+(x.best==null?'–':x.best)+'</td><td>'+(x.mist?'<a href="#mist" data-mu="'+x.u.n+'">'+x.mist+'</a>':'0')+'</td></tr>'}).join('')+'</tbody>';
+/* mistakes */
+SITE.units.forEach(function(u){$('mu').insertAdjacentHTML('beforeend','<option value="'+u.n+'">Unit '+u.r+'</option>')});
+function list(){M=CME.rd('te1_mist',{});var u=+$('mu').value,K=Object.keys(M).filter(function(k){return !u||M[k].u===u}).sort(function(a,b){return M[b].w-M[a].w});$('mcount').textContent=K.length+' to retry';
+ $('mlist').innerHTML=K.length?'<ol>'+K.map(function(k){var e=M[k],q=CME.QZ(e.u)[e.n];return q?'<li><b>Unit '+RM[e.u]+' · A'+(e.n+1)+'</b> '+CME.esc(q.q)+' <span class="note">(wrong '+e.w+'×'+(e.r?', right once since':'')+')</span></li>':''}).join('')+'</ol>':'<p class="ok">🎉 No mistakes waiting. Play a quiz or take a <a href="mock.html">mock test</a>.</p>';return K}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-mu]');if(a){$('mu').value=a.dataset.mu;list()}});
+$('mu').onchange=list;var K0=list();
+$('mgo').onclick=function(){var K=list();if(!K.length)return;K=K.slice(0,10);var at=0,right=0,box=$('mbox');
+ function show(){if(at>=K.length){box.innerHTML='<div class="res">Retry done: '+right+' of '+K.length+' right. Questions right twice in a row have left your list.</div>';list();return}
+  var e=CME.rd('te1_mist',{})[K[at]]||M[K[at]],q=CME.QZ(e.u)[e.n];
+  box.innerHTML='<div class="card"><p class="qnum">Retry '+(at+1)+' of '+K.length+' · Unit '+RM[e.u]+' · A'+(e.n+1)+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+'abcd'[i]+') '+CME.esc(o)+'</button><div class="why" hidden id="mw'+i+'"></div>'}).join('')+'<p class="gamebar"><button class="btn" id="mn" type="button" hidden>Next ▶</button></p></div>';
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,ok=i===q.a;if(ok)right++;CME.qlog(e.u,e.n,ok);
+   box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');var w=$('mw'+j);w.hidden=false;w.innerHTML=(j===q.a?'✔ ':'✘ ')+CME.esc(q.w[j])});
+   var nb=$('mn');nb.hidden=false;nb.focus();nb.onclick=function(){at++;show()}}})}
+ show()};
+/* what next */
+var td=[];U.forEach(function(x){if(!x.u.ready)return;var miss=x.past-x.done;if(miss>0)td.push('Unit '+x.u.r+': '+miss+' past session'+(miss>1?'s':'')+' not ticked Done. <a href="unit'+x.u.n+'.html#path">Open today\'s path</a>');if(x.past&&x.best==null)td.push('Unit '+x.u.r+': play the quiz once in game mode. <a href="unit'+x.u.n+'.html#quiz">Quiz</a>');if(x.past&&!x.apply)td.push('Unit '+x.u.r+': check at least one Apply-it problem. <a href="unit'+x.u.n+'.html#apply">Apply it</a>')});
+if(K0.length)td.unshift('Retry your '+K0.length+' saved mistake'+(K0.length>1?'s':'')+' above.');
+td.push('Before a test: take a <a href="mock.html">unit drill or the all-units mock</a>.');
+$('todo').innerHTML=td.slice(0,8).map(function(t){return '<li>'+t+'</li>'}).join('');
+})();
+</script>
+</main><footer id="foot"></footer></body></html>
