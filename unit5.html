@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head><title>Unit V: IC Engine Auxiliary Systems | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="unit5-quiz.js"></script>
+<style>
+:root{--c:#14877c;--t:#e3f4f2}
+.toc a{display:inline-block;margin:3px 6px 3px 0}
+.cv{width:100%;max-width:520px;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps li{margin:4px 0}.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.why{font-size:14px;margin:2px 0 8px 6px}.qnum{font-weight:700;color:#6b7280}
+.st td,.st th{padding:4px 8px;text-align:right}.st td:first-child{text-align:left}
+.dn{display:flex;gap:8px;align-items:center;margin-top:8px}
+textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);border-radius:8px;padding:8px}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px}.sl label{display:flex;justify-content:space-between;gap:8px;align-items:center}.sl input[type=range]{flex:1}
+@media print{#top,.nav,.noprint,footer{display:none}details.s{break-inside:avoid}}
+</style></head><body><div id="top"></div><main id="main">
+<h1>Unit V: IC Engine Auxiliary Systems</h1>
+<p class="lede">Carburettor; diesel fuel injection; electronic injection (MPFI, GDI, CRDI); ignition; lubrication; cooling; supercharging and turbocharging. 9 lectures, a case study and a slip test · CO3, CO4.</p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#carb">⛽ Carburettor simulator</a><a class="pill" href="#boost">🌀 Boost simulator</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+
+<section class="gc" aria-label="Golden Circle">
+<div class="why"><h3>Why</h3><p>A modern car engine is half mechanics and half electronics. When a CRDI diesel loses power or an MPFI petrol engine shows a check-engine light, the service engineer who understands fuel, ignition, cooling and boost systems finds the fault in minutes.</p><p class="ta">இன்றைய engine பாதி mechanical, பாதி electronics. CRDI diesel power குறைந்தாலோ, MPFI-ல் check-engine light எரிந்தாலோ, இந்த system-கள் தெரிந்த engineer உடனே fault கண்டுபிடிப்பார்.<span class="pend">Tamil under review</span></p></div>
+<div class="how"><h3>How</h3><p>Every auxiliary system serves one of four needs: the right mixture (fuel system), the right moment (ignition), the right temperature (cooling, lubrication) and more air (boost). Learn each by its need, then its parts.</p><p class="ta">ஒவ்வொரு system-ம் நான்கில் ஒன்றுக்காக: சரியான mixture, சரியான நேரம், சரியான temperature, அதிக air. முதலில் தேவை, பிறகு பாகங்கள்.<span class="pend">Tamil under review</span></p></div>
+<div class="what"><h3>What</h3><p>Mixture needs and the carburettor; jerk pump and nozzles; EFI sensors and ECU; MPFI, GDI and CRDI; battery, magneto and electronic ignition; lubrication; cooling; supercharging, turbocharging and intercooling.</p><p class="ta">Carburettor, fuel injection, MPFI, GDI, CRDI, ignition, lubrication, cooling, supercharging, turbocharging.<span class="pend">Tamil under review</span></p></div>
+</section>
+
+<section class="blk" id="path"><h2>🗺️ Today's path</h2>
+<p class="note">Open your session. Each one runs the same way: <b>sketch first → worked example → you try → reflect</b>. Tick "Done" when you finish.</p>
+<div id="sess"></div></section>
+
+<section class="blk" id="map"><h2>🧠 Concept map</h2>
+<div class="cm">
+<div class="b"><h4>1. Mixture</h4><ul><li>Stoichiometric 14.7:1; rich at idle and full load</li><li>Venturi depression draws fuel</li><li>Simple carburettor richens with flow</li></ul></div>
+<div class="b"><h4>2. Diesel injection</h4><ul><li>Jerk pump, distributor, common rail</li><li>V = C<sub>v</sub>√(2Δp/ρ<sub>f</sub>)</li><li>Pintle (IDI), multi-hole (DI)</li></ul></div>
+<div class="b"><h4>3. Electronic injection</h4><ul><li>ECU sets pulse width; λ sensor closes the loop</li><li>MPFI: port, 3–5 bar · GDI: cylinder</li><li>CRDI: rail at 1600–2500 bar, pilot injection</li></ul></div>
+<div class="b"><h4>4. Ignition</h4><ul><li>Points open → flux collapse → 15–30 kV</li><li>Magneto: no battery</li><li>Centrifugal and vacuum advance</li></ul></div>
+<div class="b"><h4>5. Lubrication and cooling</h4><ul><li>Petroil, splash, full pressure, dry sump</li><li>Thermostat, pressure cap, thermosyphon</li><li>Q = ṁ c ΔT for coolant, air, oil</li></ul></div>
+<div class="b"><h4>6. Boost</h4><ul><li>More air mass per cycle → more power</li><li>Turbo: exhaust driven · supercharger: crank driven</li><li>Intercooler raises density, cuts knock</li></ul></div>
+</div></section>
+
+<section class="blk" id="carb"><h2>⛽ Carburettor simulator: why compensation is needed</h2>
+<p>The carburettor of C11 (throat 26.32 mm, jet 1.52 mm) with no compensating devices. Open the throttle (more air flow, lower throat pressure) and watch the A/F it delivers.</p>
+<div class="card"><div class="sl"><label>Throat pressure (kPa) <input type="range" id="c_p2" min="89" max="101" step="0.1" value="96"><b id="o_p2"></b></label></div>
+<div class="two"><canvas class="cv" id="ccarb" width="520" height="320" aria-label="A/F against air flow"></canvas><div class="res" id="carbout"></div></div></div></section>
+
+<section class="blk" id="boost"><h2>🌀 Boost simulator: supercharging and intercooling</h2>
+<p>The 2.0 L engine of C16 (50 kW naturally aspirated at 3000 rpm, 1.0 bar, 300 K, η<sub>v</sub> 85 %). Raise the boost, change the compressor efficiency and switch the intercooler on or off. Power is taken as proportional to air mass.</p>
+<div class="card"><div class="sl">
+<label>Boost pressure (bar) <input type="range" id="s_p2" min="1" max="2.2" step="0.05" value="1.6"><b id="o_sp2"></b></label>
+<label>Compressor η (%) <input type="range" id="s_ec" min="50" max="85" step="1" value="70"><b id="o_sec"></b></label>
+<label>Intercooler exit (K) <input type="range" id="s_tic" min="300" max="360" step="5" value="320"><b id="o_stic"></b></label>
+<label>Intercooler <input type="checkbox" id="s_ic" checked></label></div>
+<div class="two"><canvas class="cv" id="cboost" width="520" height="300" aria-label="Power bars"></canvas><div class="res" id="boostout"></div></div></div></section>
+
+<section class="blk" id="apply"><h2>🧮 Apply it: problem generator</h2>
+<p>A new problem every time. Work it on paper, enter your two answers, then check. The full working opens after you try.</p>
+<div class="card"><p class="gamebar noprint"><select id="gcyc" aria-label="Problem type"><option value="carb">Carburettor sizing (C11)</option><option value="inj">Diesel injector holes (C13)</option><option value="mpfi">MPFI pulse width (C14)</option><option value="cool">Coolant and oil flow (C15)</option><option value="sup">Supercharging gain (C16)</option></select><button class="btn" id="gnew" type="button">New problem</button></p>
+<p id="gq"></p>
+<p class="gamebar"><label><span id="l1">Answer 1</span> <input type="number" id="g1" step="0.001" style="width:7em"></label><label><span id="l2">Answer 2</span> <input type="number" id="g2" step="0.01" style="width:7em"></label><button class="btn" id="gchk" type="button">Check</button></p>
+<div id="gres"></div></div></section>
+
+<section class="blk" id="quiz"><h2>🎮 Quiz: GATE/ESE practice (30 questions)</h2>
+<p>Every option has a reason: read why the wrong ones are wrong too. <b>Game mode</b>: 10 random questions, +10 for each right answer, +5 streak bonus from the third right answer in a row.</p>
+<p class="gamebar noprint"><select id="qset" aria-label="Question set"><option value="game">Game: 10 random</option><option value="all">All 30 in order</option></select><button class="btn" id="qgo" type="button">Start</button><span class="pill" id="qbest"></span></p>
+<div id="qbox"></div></section>
+
+<section class="blk" id="rev"><h2>📄 Revision sheet</h2>
+<p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
+<div class="tw"><table><thead><tr><th>Item</th><th>Relation</th></tr></thead><tbody>
+<tr><td>Carburettor air</td><td>ṁ<sub>a</sub> = η<sub>v</sub>ρ<sub>1</sub>V<sub>d</sub>N/120 · T<sub>2</sub> = T<sub>1</sub>(p<sub>2</sub>/p<sub>1</sub>)<sup>0.2857</sup> · C<sub>2</sub> = √(2c<sub>p</sub>(T<sub>1</sub> − T<sub>2</sub>)) · A<sub>2</sub> = ṁ<sub>a</sub>/(C<sub>da</sub>ρ<sub>2</sub>C<sub>2</sub>)</td></tr>
+<tr><td>Carburettor fuel</td><td>A<sub>j</sub> = ṁ<sub>f</sub>/(C<sub>df</sub>√(2ρ<sub>f</sub>(Δp − gzρ<sub>f</sub>)))</td></tr>
+<tr><td>Injector</td><td>V = C<sub>v</sub>√(2Δp/ρ<sub>f</sub>) · t = θ/(6N) · A = V<sub>inj</sub>/(tV) · d = √(4A/(πn<sub>holes</sub>))</td></tr>
+<tr><td>MPFI</td><td>m<sub>a</sub> = ρη<sub>v</sub>V<sub>d</sub>/z · pulse width = fuel volume ÷ injector rate · duty = pulse ÷ (120/N)</td></tr>
+<tr><td>Cooling and oil</td><td>ṁ<sub>w</sub> = Q<sub>w</sub>/(c<sub>w</sub>ΔT) · ṁ<sub>air</sub> = Q<sub>w</sub>/(c<sub>p</sub>ΔT<sub>air</sub>) · ṁ<sub>oil</sub> = Q<sub>oil</sub>/(c<sub>oil</sub>ΔT)</td></tr>
+<tr><td>Supercharging</td><td>T<sub>2</sub> = T<sub>1</sub> + T<sub>1</sub>[(p<sub>2</sub>/p<sub>1</sub>)<sup>0.2857</sup> − 1]/η<sub>c</sub> · BP ∝ ρ · W<sub>c</sub> = ṁc<sub>p</sub>(T<sub>2</sub> − T<sub>1</sub>)</td></tr>
+<tr><td>Ignition</td><td>sparks/s = zN/120 · dwell time = dwell° ÷ cam °/s · i = (V/R)(1 − e<sup>−tR/L</sup>)</td></tr>
+</tbody></table></div>
+<ul class="steps"><li><b>Sketch list:</b> simple carburettor, jerk pump and injector, EFI block diagram, MPFI vs GDI vs CRDI, battery ignition circuit, full-pressure lubrication, cooling circuit with thermostat, turbocharger with intercooler.</li></ul></section>
+
+<section class="blk" id="drive"><h2>📁 Materials (Google Drive, view only)</h2>
+<p>Q&amp;A bank, slide deck, the case-study template for S56 and two short videos.</p>
+<p><a class="btn" href="https://drive.google.com/file/d/1g5I5QuBPwfmF6LIL4mr6IJhtm5Qbk_0O/view" target="_blank" rel="noopener">📘 Q&amp;A bank (PDF)</a><a class="btn" href="https://drive.google.com/file/d/1vl0ay3I67Hy0hbYP8Wf0dQ0Uuf1tD7yF/view" target="_blank" rel="noopener">📊 Slide deck</a><a class="btn" href="https://drive.google.com/file/d/1z_7jJdqGdbjUUdY7MQjuBxm67JaSuCCh/view" target="_blank" rel="noopener">📝 Case-study template</a></p>
+<p><a class="btn alt" href="https://drive.google.com/file/d/1ijGhvrCmNn3WtnV9hBhZkoeOB3UUSn9Q/view" target="_blank" rel="noopener">🎬 Video: Diesel common rail injection</a><a class="btn alt" href="https://drive.google.com/file/d/1EBDJfrDyK1PvSswyjc1qQBQ9PGFlSJed/view" target="_blank" rel="noopener">🎬 Video: Fuel injection system</a><a class="btn alt" href="https://drive.google.com/drive/folders/1t7TRNVAaMO6urP9CeNiIm7b67_CaI7YK" target="_blank" rel="noopener">Unit V folder</a></p>
+<p class="note">NPTEL (from the syllabus): <a href="https://onlinecourses.nptel.ac.in/noc25_me36/preview" target="_blank" rel="noopener">noc25_me36</a> · <a href="https://onlinecourses.nptel.ac.in/noc24_me03/preview" target="_blank" rel="noopener">noc24_me03</a></p></section>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+/* ---------- Today's path ---------- */
+var UN=5,KEYP='u5s';
+var P={
+47:{b:"A1–A4 · B1–B3 · C1, C11, C12",aim:"Mixture requirements; the simple carburettor.",ta:"Mixture தேவைகள்; simple carburettor.",st:["Sketch: simple carburettor with float, venturi, jet.","Worked: C11 throat and jet sizes.","Try: the carburettor simulator; explain the curve."],r:"Why does a simple carburettor run rich at high flow?"},
+48:{b:"A5–A8 · B4–B6 · C2, C13",aim:"CI fuel injection system; fuel injector and nozzles.",ta:"CI fuel injection system; injector, nozzle.",st:["Sketch: jerk pump plunger with helix.","Worked: C13 hole diameter.","Try: A8 spray velocity."],r:"Why must the injector holes be so small?"},
+49:{b:"A9–A11 · B7, B8 · C3, C14",aim:"Electronic fuel injection; sensors and ECU.",ta:"Electronic fuel injection; sensor-கள், ECU.",st:["Build the EFI block diagram: sensors → ECU → injectors.","Worked: C14 pulse width.","Try: Apply-it, MPFI pulse width."],r:"Which sensor failure would leave the engine unable to start, and why?"},
+50:{b:"A12–A14 · B9, B10 · C4, C5",aim:"Multipoint fuel injection (MPFI) and gasoline direct injection (GDI).",ta:"MPFI, GDI.",st:["Make the MPFI vs GDI table in pairs.","Worked: stratified vs homogeneous GDI.","Try: A13, A14."],r:"Why do GDI cars need particulate filters but MPFI cars do not?"},
+51:{b:"A15, A16 · B11, B12 · C6",aim:"Common rail direct injection (CRDI).",ta:"Common rail direct injection (CRDI).",st:["Watch the CRDI video (Materials).","Sketch: pump, rail, injectors, ECU.","Try: A15, A16."],r:"How does pilot injection make a diesel quieter?"},
+52:{b:"A17–A20 · B13–B15 · C7, C17",aim:"Ignition systems: battery, magneto, electronic; spark advance.",ta:"Ignition system: battery, magneto, electronic; spark advance.",st:["Sketch: battery ignition circuit.","Worked: C17 dwell and coil current.","Try: A17–A20."],r:"Why does a magneto give a weak spark at starting?"},
+53:{b:"A21–A23 · B16–B18 · C8, C15",aim:"Lubrication systems.",ta:"Lubrication system-கள்.",st:["Sketch: full-pressure lubrication path.","Worked: C15 oil flow.","Try: A21–A23."],r:"What happens to a two-stroke engine run on petrol without oil?"},
+54:{b:"A24–A26 · B19, B20 · C9, C15",aim:"Cooling systems.",ta:"Cooling system-கள்.",st:["Sketch: cooling circuit with thermostat and pressure cap.","Worked: C15 coolant and radiator-air flow.","Try: Apply-it, coolant and oil flow."],r:"Why should you never open a hot radiator cap?"},
+55:{b:"A27–A30 · B21–B24, B30 · C10, C16",aim:"Supercharging and turbocharging.",ta:"Supercharging, turbocharging.",st:["Use the boost simulator: 1.6 bar with and without intercooler.","Worked: C16.","Try: Apply-it, supercharging gain."],r:"Why do most diesel cars use a turbocharger and not a supercharger?"},
+56:{b:"Case-study template",aim:"Activity: case study on MPFI, GDI and CRDI; revision.",ta:"Activity: MPFI, GDI, CRDI case study; revision.",st:["Open the case-study template (Materials).","Pick one vehicle; fill the system, sensors and data.","Present in 3 minutes to your group."],r:"What surprised you most in your vehicle's system?"},
+57:{b:"Part A and Part B",aim:"Slip Test 5: basics, definitions and freehand sketches.",ta:"Slip Test 5: அடிப்படை, definition, sketch.",st:["Revise with the revision sheet below.","Play the quiz in game mode twice.","Practise the eight sketches in the revision sheet."],r:"After the test: which question will you redo, and how?"}};
+var T=CME.today(),DN=CME.done(),h='';
+SCHEDULE.filter(function(s){return CME.unitOf(s.n)===UN}).forEach(function(s){var p=P[s.n];if(!p)return;var k=KEYP+s.n,open=s.d===T;
+h+='<details class="s" id="s'+s.n+'"'+(open?' open':'')+'><summary><span class="chip">S'+s.n+'</span>'+CME.fmt(s.d)+(s.p?' · '+s.p:'')+' — '+CME.esc(s.topic)+(DN[k]?' ✅':'')+'</summary><div class="in"><p><b>Aim:</b> '+p.aim+'</p><p class="ta">'+p.ta+'</p><ol class="steps">'+p.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="note">Activity: '+CME.esc(s.act)+(s.asg?' · <b>'+CME.esc(s.asg)+'</b>':'')+'<br>Bank: '+p.b+(s.t==='Lecture'?' · <a href="#quiz">quiz</a>':'')+'</p><p><b>💭 Reflect:</b> '+p.r+'</p><textarea data-k="'+k+'" aria-label="Your reflection"></textarea><label class="dn"><input type="checkbox" data-d="'+k+'"'+(DN[k]?' checked':'')+'> Done</label></div></details>'});
+var sb=document.getElementById('sess');sb.innerHTML=h;
+sb.querySelectorAll('textarea').forEach(function(t){var k='te1_r_'+t.dataset.k;t.value=CME.rd(k,'');t.oninput=function(){CME.wr(k,t.value)};t.onchange=function(){CME.actW('refl',UN,t.dataset.k,t.value)}});
+sb.querySelectorAll('[data-d]').forEach(function(c){c.onchange=function(){CME.mark(c.dataset.d,c.checked);if(c.checked)CME.act('done',UN,c.dataset.d)}});
+
+/* ---------- solvers ---------- */
+var cp=1.005,Rg=0.287,g=1.4,k=(g-1)/g;
+function carbFlow(p1,T1,p2,A2,Aj,Cda,Cdf,rf,z){var T2=T1*Math.pow(p2/p1,k),C2=Math.sqrt(2*cp*1000*(T1-T2)),r1=p1/(Rg*T1),r2=r1*Math.pow(p2/p1,1/g),ma=Cda*A2*r2*C2,dp=(p1-p2)*1000,h=9.81*z/1000*rf,mf=dp>h?Cdf*Aj*Math.sqrt(2*rf*(dp-h)):0;return{T2:T2,C2:C2,r1:r1,r2:r2,ma:ma,mf:mf,af:mf>0?ma/mf:Infinity}}
+function carb(o){var r1=o.p1/(Rg*o.T1),ma=o.ev*r1*o.Vd/1000*o.N/120,mf=ma/o.AF,T2=o.T1*Math.pow(o.p2/o.p1,k),C2=Math.sqrt(2*cp*1000*(o.T1-T2)),r2=r1*Math.pow(o.p2/o.p1,1/g),A2=ma/(o.Cda*r2*C2),dp=(o.p1-o.p2)*1000,h=9.81*o.z/1000*o.rf,Aj=mf/(o.Cdf*Math.sqrt(2*o.rf*(dp-h)));
+ return{r1:r1,ma:ma,mf:mf,T2:T2,C2:C2,r2:r2,A2:A2,d2:Math.sqrt(4*A2/Math.PI)*1000,Aj:Aj,dj:Math.sqrt(4*Aj/Math.PI)*1000,dp:dp,h:h}}
+function inj(o){var mfh=o.bsfc*o.P,cps=o.N/120,minj=mfh/3600/cps/o.z,vinj=minj/o.rf,t=o.th/(6*o.N),V=o.Cv*Math.sqrt(2*(o.pi-o.pc)*1e5/o.rf),A=vinj/(t*V);return{mfh:mfh,minj:minj,vinj:vinj,t:t,V:V,A:A,d:Math.sqrt(4*A/(Math.PI*o.holes))*1000}}
+function mpfi(o){var ma=o.rho*o.ev*o.Vd/1000/o.z,mf=ma/o.AF,vol=mf*1000/(o.rf/1000),pw=vol/(o.q/60)*1000,cyc=120/o.N*1000;return{ma:ma,mf:mf,vol:vol,pw:pw,cyc:cyc,duty:pw/cyc*100}}
+function cool(o){var Q=o.BP/o.ebt,Qw=o.fc*Q,mw=Qw/(4.187*o.dTw),ma=Qw/(1.005*o.dTa),Qo=o.fo*o.FP,mo=Qo/(2.1*o.dTo);return{Q:Q,Qw:Qw,mw:mw,ma:ma,Qo:Qo,mo:mo,lpm:mo/880*1000*60}}
+function sup(o){var r0=o.p1*100/(Rg*o.T1),T2s=o.T1*Math.pow(o.p2/o.p1,k),T2=o.T1+(T2s-o.T1)/o.ec,rs=o.p2*100/(Rg*T2),ri=o.p2*100/(Rg*o.Tic),sw=o.Vd/1000*o.N/120,m0=o.ev*r0*sw,ms=o.ev*rs*sw,mi=o.ev*ri*sw,bs=o.BP*rs/r0,bi=o.BP*ri/r0,ws=ms*cp*(T2-o.T1),wi=mi*cp*(T2-o.T1);
+ return{T2:T2,r0:r0,rs:rs,ri:ri,m0:m0,ms:ms,mi:mi,bs:bs,bi:bi,ws:ws,wi:wi,ns:bs-ws,ni:bi-wi}}
+window.U5={carb:carb,carbFlow:carbFlow,inj:inj,mpfi:mpfi,cool:cool,sup:sup};
+
+/* ---------- carburettor simulator ---------- */
+var C11={Vd:1.6,N:4000,ev:.8,AF:15,p1:101.3,T1:300,p2:96,Cda:.85,Cdf:.66,rf:740,z:5},S11=carb(C11);
+function carbSim(){var p2=+document.getElementById('c_p2').value;document.getElementById('o_p2').textContent=p2.toFixed(1);var f=function(p){return carbFlow(101.3,300,p,S11.A2,S11.Aj,.85,.66,740,5)},r=f(p2);
+ document.getElementById('carbout').innerHTML='Depression Δp = '+((101.3-p2)*1000).toFixed(0)+' Pa · air '+(r.ma*1000).toFixed(2)+' g/s · fuel '+(r.mf*1000).toFixed(3)+' g/s · <b>A/F = '+(isFinite(r.af)?r.af.toFixed(2):'no fuel (nozzle starved)')+'</b>'+(isFinite(r.af)?(r.af<14.8?' → richer than designed':r.af>15.2?' → leaner than designed':' → near the design value 15'):'');
+ var c=document.getElementById('ccarb'),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(50,15);ctx.lineTo(50,H-40);ctx.lineTo(W-15,H-40);ctx.stroke();ctx.fillStyle='#333';ctx.font='13px sans-serif';ctx.fillText('A/F',12,24);ctx.fillText('air flow (g/s)',W-100,H-15);
+ var pts=[];for(var p=100.9;p>=89;p-=.1){var q=f(p);if(isFinite(q.af))pts.push([q.ma*1000,q.af])}
+ var sx=function(x){return 55+x/80*(W-80)},sy=function(y){return H-45-(y-14)/(17-14)*(H-70)};
+ ctx.setLineDash([5,4]);ctx.strokeStyle='#999';ctx.beginPath();ctx.moveTo(sx(0),sy(15));ctx.lineTo(sx(80),sy(15));ctx.stroke();ctx.setLineDash([]);ctx.fillText('design A/F 15',sx(52),sy(15)-6);
+ ctx.strokeStyle='#14877c';ctx.lineWidth=2.5;ctx.beginPath();pts.forEach(function(q,i){var X=sx(q[0]),Y=sy(Math.min(17,q[1]));i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
+ if(isFinite(r.af)){ctx.fillStyle='#c98512';ctx.beginPath();ctx.arc(sx(r.ma*1000),sy(Math.min(17,r.af)),7,0,7);ctx.fill()}
+ [14,15,16,17].forEach(function(y){ctx.fillStyle='#333';ctx.fillText(y,28,sy(y)+4)})}
+document.getElementById('c_p2').oninput=carbSim;carbSim();
+
+/* ---------- boost simulator ---------- */
+function boostSim(){var p2=+document.getElementById('s_p2').value,ec=+document.getElementById('s_ec').value/100,tic=+document.getElementById('s_tic').value,ic=document.getElementById('s_ic').checked;
+ document.getElementById('o_sp2').textContent=p2.toFixed(2);document.getElementById('o_sec').textContent=Math.round(ec*100);document.getElementById('o_stic').textContent=tic;
+ var r=sup({Vd:2,N:3000,ev:.85,BP:50,p1:1,T1:300,p2:p2,ec:ec,Tic:Math.min(tic,300+(300*(Math.pow(p2,k)-1))/ec)}),bp=ic?r.bi:r.bs,w=ic?r.wi:r.ws,net=bp-w;
+ document.getElementById('boostout').innerHTML='Compressor exit '+r.T2.toFixed(1)+' K · air density '+(ic?r.ri:r.rs).toFixed(3)+' kg/m³ (NA '+r.r0.toFixed(3)+') · air '+((ic?r.mi:r.ms)*1000).toFixed(1)+' g/s · BP '+bp.toFixed(1)+' kW · compressor '+w.toFixed(2)+' kW · <b>net '+net.toFixed(1)+' kW ('+(net>=50?'+':'')+((net/50-1)*100).toFixed(1)+' %)</b>';
+ var c=document.getElementById('cboost'),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);var bars=[['NA',50,'#999'],['BP',bp,'#14877c'],['Compressor',w,'#c43d52'],['Net',net,'#1f3864']],mx=Math.max(100,bp*1.15);
+ bars.forEach(function(b,i){var x=40+i*120,h=b[1]/mx*(H-70);ctx.fillStyle=b[2];ctx.fillRect(x,H-40-h,80,h);ctx.fillStyle='#333';ctx.font='13px sans-serif';ctx.fillText(b[0],x,H-20);ctx.fillText(b[1].toFixed(1)+' kW',x,H-46-h)})}
+['s_p2','s_ec','s_tic','s_ic'].forEach(function(i){document.getElementById(i).oninput=boostSim;document.getElementById(i).onchange=boostSim});boostSim();
+
+/* ---------- Apply it ---------- */
+function rnd(a,b,s){return Math.round((a+Math.random()*(b-a))/s)*s}
+var G=null;
+function gen(c){var o,a,t,l,w,A,tol;
+ if(c==='carb'){o={Vd:rnd(1,2,.1),N:rnd(3000,5500,100),ev:rnd(.75,.85,.01),AF:rnd(13.5,15.5,.5),p1:101.3,T1:rnd(295,310,1),p2:rnd(94,98,.5),Cda:.85,Cdf:.66,rf:740,z:5};a=carb(o);
+  t='A four-cylinder four-stroke petrol engine of <b>'+o.Vd.toFixed(1)+' L</b> runs at <b>'+o.N+' rpm</b> with η<sub>v</sub> <b>'+Math.round(o.ev*100)+' %</b> and A/F <b>'+o.AF+'</b>. Air at 1.013 bar, <b>'+(o.T1-273)+' °C</b>; throat pressure <b>'+o.p2+' kPa</b>. C<sub>da</sub> 0.85, C<sub>df</sub> 0.66, fuel 740 kg/m³, nozzle 5 mm above float level. Find (1) the throat diameter and (2) the jet diameter, both in mm.';
+  l=['Throat d (mm)','Jet d (mm)'];A=[a.d2,a.dj];tol=[.01,.015];
+  w='ρ<sub>1</sub> = '+a.r1.toFixed(4)+' kg/m³ · ṁ<sub>a</sub> = '+(a.ma*1000).toFixed(2)+' g/s, ṁ<sub>f</sub> = '+(a.mf*1000).toFixed(3)+' g/s · T<sub>2</sub> = '+a.T2.toFixed(2)+' K, C<sub>2</sub> = '+a.C2.toFixed(2)+' m/s, ρ<sub>2</sub> = '+a.r2.toFixed(4)+' · A<sub>2</sub> = '+(a.A2*1e4).toFixed(3)+' cm² → d<sub>2</sub> = '+a.d2.toFixed(2)+' mm · Δp − gzρ<sub>f</sub> = '+(a.dp-a.h).toFixed(1)+' Pa · A<sub>j</sub> = '+(a.Aj*1e6).toFixed(3)+' mm² → d<sub>j</sub> = '+a.dj.toFixed(3)+' mm'}
+ else if(c==='inj'){o={P:rnd(30,120,5),N:rnd(1800,3200,100),bsfc:rnd(.22,.28,.01),z:4,th:rnd(15,25,1),pi:rnd(180,300,10),pc:rnd(35,60,5),rf:850,Cv:.9,holes:rnd(3,6,1)};a=inj(o);
+  t='A four-cylinder four-stroke diesel engine develops <b>'+o.P+' kW</b> at <b>'+o.N+' rpm</b> with bsfc <b>'+o.bsfc.toFixed(2)+' kg/kWh</b>. Injection lasts <b>'+o.th+'°</b>; injection pressure <b>'+o.pi+' bar</b>, cylinder pressure <b>'+o.pc+' bar</b>; fuel 850 kg/m³; C<sub>v</sub> 0.90; <b>'+o.holes+'</b> holes per nozzle. Find (1) the spray velocity in m/s and (2) the hole diameter in mm.';
+  l=['Spray V (m/s)','Hole d (mm)'];A=[a.V,a.d];tol=[.01,.015];
+  w='ṁ<sub>f</sub> = '+a.mfh.toFixed(2)+' kg/h · per injection '+(a.minj*1e6).toFixed(3)+' mg = '+(a.vinj*1e9).toFixed(2)+' mm³ · t = θ/(6N) = '+(a.t*1000).toFixed(4)+' ms · V = '+a.V.toFixed(2)+' m/s · total area '+(a.A*1e6).toFixed(4)+' mm² → d = '+a.d.toFixed(3)+' mm'}
+ else if(c==='mpfi'){o={Vd:rnd(1,1.8,.1),z:4,N:rnd(2500,6000,100),ev:rnd(.8,.9,.01),rho:1.18,AF:14.7,q:rnd(150,250,10),rf:740};a=mpfi(o);
+  t='A four-cylinder four-stroke <b>'+o.Vd.toFixed(1)+' L</b> MPFI engine runs at <b>'+o.N+' rpm</b> with η<sub>v</sub> <b>'+Math.round(o.ev*100)+' %</b>, air density 1.18 kg/m³ and A/F 14.7. Each injector delivers <b>'+o.q+' cc/min</b> of petrol (740 kg/m³); sequential injection once per cycle. Find (1) the pulse width in ms and (2) the duty cycle in %.';
+  l=['Pulse width (ms)','Duty (%)'];A=[a.pw,a.duty];tol=[.01,.01];
+  w='Air per cylinder per cycle '+(a.ma*1000).toFixed(4)+' g · fuel '+(a.mf*1e6).toFixed(2)+' mg = '+a.vol.toFixed(4)+' cc · injector '+(o.q/60).toFixed(2)+' cc/s → pulse '+a.pw.toFixed(2)+' ms · cycle time 120/N = '+a.cyc.toFixed(1)+' ms → duty '+a.duty.toFixed(1)+' %'}
+ else if(c==='cool'){o={BP:rnd(30,120,5),ebt:rnd(.28,.36,.01),fc:rnd(.25,.33,.01),dTw:rnd(6,12,1),dTa:rnd(20,30,1),FP:rnd(5,15,1),fo:rnd(.3,.5,.05),dTo:rnd(10,20,1)};a=cool(o);
+  t='An engine delivers <b>'+o.BP+' kW</b> at η<sub>bt</sub> <b>'+Math.round(o.ebt*100)+' %</b>; <b>'+Math.round(o.fc*100)+' %</b> of fuel energy goes to the coolant, whose temperature rises <b>'+o.dTw+' K</b>; radiator air is heated <b>'+o.dTa+' K</b>. Friction power <b>'+o.FP+' kW</b>, of which <b>'+Math.round(o.fo*100)+' %</b> goes to the oil (rise <b>'+o.dTo+' K</b>, c = 2.1 kJ/kg·K, 880 kg/m³). Find (1) the coolant flow in kg/s and (2) the oil flow in L/min.';
+  l=['Coolant (kg/s)','Oil (L/min)'];A=[a.mw,a.lpm];tol=[.01,.015];
+  w='Fuel energy '+a.Q.toFixed(2)+' kW · Q<sub>w</sub> = '+a.Qw.toFixed(2)+' kW → ṁ<sub>w</sub> = '+a.mw.toFixed(3)+' kg/s · radiator air '+a.ma.toFixed(3)+' kg/s · Q<sub>oil</sub> = '+a.Qo.toFixed(2)+' kW → '+a.mo.toFixed(4)+' kg/s = '+a.lpm.toFixed(2)+' L/min'}
+ else{o={Vd:rnd(1.2,3,.1),N:rnd(2500,4500,100),ev:.85,BP:rnd(30,90,5),p1:1,T1:300,p2:rnd(1.3,2,.1),ec:rnd(.65,.8,.01),Tic:rnd(310,330,5)};a=sup(o);
+  t='A naturally aspirated four-stroke <b>'+o.Vd.toFixed(1)+' L</b> engine gives <b>'+o.BP+' kW</b> at <b>'+o.N+' rpm</b> (1.0 bar, 300 K, η<sub>v</sub> 85 %). A mechanical supercharger delivers <b>'+o.p2.toFixed(1)+' bar</b> at isentropic efficiency <b>'+Math.round(o.ec*100)+' %</b>. Taking BP ∝ air mass, find the net power (1) without and (2) with an intercooler that cools the air to <b>'+o.Tic+' K</b>.';
+  l=['Net, no IC (kW)','Net, with IC (kW)'];A=[a.ns,a.ni];tol=[.01,.01];
+  w='T<sub>2</sub> = '+a.T2.toFixed(2)+' K · densities NA '+a.r0.toFixed(4)+', supercharged '+a.rs.toFixed(4)+', intercooled '+a.ri.toFixed(4)+' kg/m³ · BP '+a.bs.toFixed(2)+' / '+a.bi.toFixed(2)+' kW · compressor '+a.ws.toFixed(2)+' / '+a.wi.toFixed(2)+' kW · net '+a.ns.toFixed(2)+' / '+a.ni.toFixed(2)+' kW'}
+ return{c:c,t:t,A:A,l:l,w:w,tol:tol}}
+document.getElementById('gnew').onclick=function(){G=gen(document.getElementById('gcyc').value);document.getElementById('gq').innerHTML=G.t;document.getElementById('l1').innerHTML=G.l[0];document.getElementById('l2').innerHTML=G.l[1];document.getElementById('gres').innerHTML='';document.getElementById('g1').value='';document.getElementById('g2').value=''};
+document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+document.getElementById('g1').value,+document.getElementById('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.tol[i]*Math.abs(G.A[i]),.005)});
+ document.getElementById('gres').innerHTML='<p>'+ok.map(function(k,i){return k?'<span class="ok">✔ '+G.l[i]+'</span>':'<span class="no">✘ '+G.l[i]+': expected '+G.A[i].toFixed(3)+'</span>'}).join(' · ')+'</p><p class="note">'+G.w+'</p>';
+ CME.act('apply',UN,G.c+Date.now().toString(36).slice(-4),ok[0]&&ok[1]?2:1)};
+
+/* ---------- Quiz ---------- */
+var Q=window.QUIZ5,box=document.getElementById('qbox'),bestK='te1_q5best';
+function showBest(){var b=CME.rd(bestK,null);document.getElementById('qbest').textContent=b==null?'Best: –':'Best game: '+b}showBest();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+document.getElementById('qgo').onclick=function(){var game=document.getElementById('qset').value==='game',idx=Q.map(function(_,i){return i});if(game)idx=shuffle(idx).slice(0,10);
+ var at=0,score=0,right=0,streak=0,log=[];
+ function show(){if(at>=idx.length)return end();var n=idx[at],q=Q[n];
+  box.innerHTML='<div class="card"><p class="qnum">Question '+(at+1)+' of '+idx.length+' · A'+(n+1)+' · '+q.s+' · '+q.k+(game?' · Score '+score:'')+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+'abcd'[i]+') '+CME.esc(o)+'</button><div class="why" hidden id="w'+i+'"></div>'}).join('')+'<p class="gamebar"><button class="btn" id="qn" type="button" hidden>Next ▶</button></p></div>';
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(box.dataset.lock)return;box.dataset.lock=1;var i=+b.dataset.i,ok=i===q.a;
+   if(ok){right++;streak++;score+=10+(streak>=3?5:0)}else streak=0;log.push({n:n,i:i,ok:ok});
+   box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');var w=document.getElementById('w'+j);w.hidden=false;w.innerHTML=(j===q.a?'✔ ':'✘ ')+CME.esc(q.w[j])});
+   var nb=document.getElementById('qn');nb.hidden=false;nb.focus();nb.onclick=function(){delete box.dataset.lock;at++;show()}}});
+  delete box.dataset.lock}
+ function end(){if(game){var b=CME.rd(bestK,null);if(b==null||score>b)CME.wr(bestK,score);showBest()}CME.act('quiz',UN,(game?'g':'all')+Date.now().toString(36),right);
+  box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
+ show()};
+})();
+</script></body></html>
