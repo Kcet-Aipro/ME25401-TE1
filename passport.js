@@ -12,7 +12,7 @@ function run(){var box=document.getElementById('passbox');if(!box)return;
    lad=keys.filter(function(x){return x.t==='ladder'&&inW(w,dOf(x))}).length,
    mock=keys.filter(function(x){return x.t==='mock'&&inW(w,dOf(x))}).length,
    app=keys.filter(function(x){return(x.t==='apply'||x.t==='mission')&&uW(w,x.u)}).length,
-   team=keys.filter(function(x){return(x.t==='boss'||x.t==='challenge')&&inW(w,dOf(x))}).length;
+   team=keys.filter(function(x){return(x.t==='boss'&&uW(w,x.u))||(x.t==='challenge'&&inW(w,dOf(x)))}).length;
   return[['🗓️ Habit','Active days on the site',hab,C.habit,'Open the site on '+C.habit+' different days'],
    ['📘 Learn','Sessions ticked Done, with reflection',learn,C.learn,C.learn+' sessions Done in this window\'s units'],
    ['🪜 Practise','Exam Ladder days finished (a mock counts in full)',mock?C.practise:lad,C.practise,'Finish the daily rung on '+C.practise+' days, or take one mock test'],
