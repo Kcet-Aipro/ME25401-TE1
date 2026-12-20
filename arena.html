@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><title>Team arena | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script></head><body><div id="top"></div><main id="main">
+<h1>Team arena</h1>
+<p class="lede">Earn badges for good study habits and help your team climb. Points come from taking part, never from marks: every session, reflection, problem, quiz and mock counts.</p>
+<p class="ta">நல்ல படிப்புப் பழக்கத்துக்கு badge பெறுங்கள்; உங்கள் team மேலே வர உதவுங்கள். Mark அல்ல, பங்கேற்பே points.<span class="pend">Tamil under review</span></p>
+<p class="toc noprint"><a class="pill" href="#me">🙋 Me and my team</a><a class="pill" href="#badges">🏅 My badges</a><a class="pill" href="#teams">🏆 Team board</a><a class="pill" href="#top">⭐ Top 10</a><a class="pill" href="#up">📈 Most improved</a><a class="pill" href="#rules">📜 Rules</a></p>
+<section class="blk" id="me"><h2>🙋 Me and my team</h2><div id="mebox"><p class="note">Loading…</p></div></section>
+<section class="blk" id="badges"><h2>🏅 My badges <span class="note" id="bc"></span></h2><div class="strip" id="bg"></div><p class="note">Badges are worked out on this phone or computer from what you have done here.</p></section>
+<section class="blk" id="teams"><h2>🏆 Team board</h2><div id="tb"><p class="note">Loading…</p></div></section>
+<section class="blk" id="top"><h2>⭐ Top 10 participants</h2><div id="tt"></div></section>
+<section class="blk" id="up"><h2>📈 Most improved this week</h2><div id="ti"></div></section>
+<section class="blk" id="rules"><h2>📜 Rules</h2><ul class="steps">
+<li><b>Team points</b> = the average number of activities per member, so every member matters. Members who have done nothing count as zero.</li>
+<li><b>+10 % bonus</b> for a team when <i>every</i> member did at least one activity in the last 7 days.</li>
+<li><b>Most improved</b> = activities this week minus last week.</li>
+<li>Boards show only team name and the last 3 digits of the register number. Marks never appear here.</li>
+<li>Boards refresh every 5 minutes. Your faculty may change teams in the class register.</li></ul>
+<p class="ta">Team points = ஒவ்வொரு member-ன் activity சராசரி. எல்லோரும் இந்த வாரம் பங்கேற்றால் 10 % bonus.<span class="pend">Tamil under review</span></p></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},RM=['','I','II','III','IV','V','VI'],A=CME.rd('te1_actd',{}),D=CME.done(),T=CME.today();
+/* badges */
+var cnt=function(t,u){return Object.keys(A).filter(function(k){var p=k.split('|');return p[0]===t&&(u==null||+p[1]===u)}).length};
+var days=CME.rd('te1_days',[]).slice().sort(),streak=0,run=0,prev=null;days.forEach(function(d){var t=new Date(d+'T00:00:00').getTime();run=prev&&t-prev===864e5?run+1:1;prev=t;if(run>streak)streak=run});
+var refl=Object.keys(localStorage).filter(function(k){return /^te1_r_u\ds\d+$/.test(k)&&CME.words(CME.rd(k,''))>=20}).length;
+var bestG=Math.max.apply(0,[1,2,3,4,5,6].map(function(u){return CME.rd('te1_q'+u+'best',0)||0}));
+var fin=SITE.units.filter(function(u){var L=SCHEDULE.filter(function(s){return s.u===u.r&&s.t==='Lecture'});return L.length&&L.every(function(s){return D['u'+u.n+'s'+s.n]})}).map(function(u){return u.r});
+var B=[['🌱','First steps','Joined the class register',!!(CME.prof().reg&&CME.rd('te1_auto',0))],
+['🔥','5-day streak','Studied 5 days in a row ('+streak+' best)',streak>=5],
+['📚','Unit finisher','All lecture sessions done in a unit'+(fin.length?': '+fin.join(', '):''),fin.length>0],
+['🏁','Course finisher','All six units finished',fin.length>=6],
+['✍️','Reflective writer','10 reflections of 20+ words ('+refl+')',refl>=10],
+['🧮','Problem solver','15 Apply-it problems checked ('+cnt('apply')+')',cnt('apply')>=15],
+['🎮','Quiz champion','A game score of 120 or more (best '+bestG+')',bestG>=120],
+['🔁','Mistake crusher','10 saved mistakes cleared ('+CME.rd('te1_mclr',0)+')',CME.rd('te1_mclr',0)>=10],
+['⏱️','Mock master','80 % or more in a mock of 10+ questions (best '+CME.rd('te1_mockbest',0)+' %)',CME.rd('te1_mockbest',0)>=80],
+['🤖','AI-wise','Wrote a counted AI Coach reflection',cnt('coachr')>0]];
+var got=B.filter(function(b){return b[3]}).length;$('bc').textContent='('+got+' of '+B.length+')';
+$('bg').innerHTML=B.map(function(b){return '<div class="card" style="'+(b[3]?'':'opacity:.45;filter:grayscale(1)')+'"><div style="font-size:30px">'+b[0]+'</div><b>'+b[1]+'</b><div class="note">'+b[2]+'</div>'+(b[3]?'<span class="ok">✔ earned</span>':'')+'</div>'}).join('');
+/* boards */
+var ep=SITE.analytics&&SITE.analytics.endpoint,P=CME.prof();
+function bar(v,mx,col){return '<div style="height:10px;background:#e6ebf5;border-radius:5px;min-width:90px"><div style="height:10px;width:'+(mx?Math.round(v/mx*100):0)+'%;background:'+col+';border-radius:5px"></div></div>'}
+function off(msg){['tb','tt','ti'].forEach(function(i){$(i).innerHTML='<p class="note">'+msg+'</p>'})}
+if(!ep){off('The class board is not switched on yet.');$('mebox').innerHTML='<p class="note">Board not available.</p>';return}
+var url=ep+'?action=board'+(P.reg&&P.code?'&reg='+encodeURIComponent(P.reg)+'&code='+encodeURIComponent(P.code):'');
+fetch(url).then(function(r){return r.json()}).then(function(d){
+ if(!d||!d.teams){off('The team board opens once your faculty updates the class register.');$('mebox').innerHTML='<p class="note">Team board coming soon.</p>';return}
+ var me=d.me;$('mebox').innerHTML=me?'<div class="strip">'+[['👥',me.team||'No team yet','your team'],['🏆',me.teamRank?('#'+me.teamRank+' of '+d.teams.length):'–','team rank'],['🙋',me.rank?('#'+me.rank+' of '+me.of):'–','your rank'],['✅',me.n,'activities counted']].map(function(c){return '<div class="card"><div style="font-size:24px">'+c[0]+' <b>'+CME.esc(String(c[1]))+'</b></div><div class="note">'+c[2]+'</div></div>'}).join('')+'</div>':'<p>Join the class register to see your team and rank: <a href="orientation.html#join">Orientation, step 7</a>.</p>';
+ var mx=d.teams.length?d.teams[0].pts:0;
+ $('tb').innerHTML=d.teams.length?'<div class="tw"><table class="st"><thead><tr><th>#</th><th>Team</th><th>Points</th><th></th><th>Active this week</th></tr></thead><tbody>'+d.teams.map(function(t,i){var mine=me&&me.team===t.team;return '<tr'+(mine?' style="background:#fff6d6;font-weight:700"':'')+'><td>'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</td><td>'+CME.esc(t.team)+(mine?' (you)':'')+'</td><td>'+t.pts+(t.bonus?' <span class="pill">+10 %</span>':'')+'</td><td>'+bar(t.pts,mx,'var(--c,#1f3864)')+'</td><td>'+t.active+' / '+t.size+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="note">Teams have not been made yet.</p>';
+ var tm=d.top.length?d.top[0].n:0;$('tt').innerHTML=d.top.length?'<ol>'+d.top.map(function(x){return '<li><b>'+CME.esc(x.who)+'</b> · '+x.n+' activities '+bar(x.n,tm,'#14877c')+'</li>'}).join('')+'</ol>':'<p class="note">No activity logged yet. Be the first!</p>';
+ $('ti').innerHTML=d.improved.length?'<ol>'+d.improved.map(function(x){return '<li><b>'+CME.esc(x.who)+'</b> · +'+x.up+' over last week</li>'}).join('')+'</ol>':'<p class="note">Nobody has beaten last week yet. This could be you.</p>';
+ $('tb').insertAdjacentHTML('beforeend','<p class="note">Updated '+new Date(d.at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'</p>');
+}).catch(function(){off('Could not reach the class board. Check your internet and reload.');$('mebox').innerHTML='<p class="note">Offline.</p>'});
+})();
+</script>
+</main><footer id="foot"></footer></body></html>
