@@ -74,6 +74,18 @@ CME.use=function(){if(!CME.rd('te1_auto',0))return;var p=CME.prof();if(!p.reg||!
 CME.qlog=function(u,n,ok){var m=CME.rd('te1_mist',{}),k=u+':'+n,e=m[k];if(!ok){m[k]={u:u,n:n,w:(e?e.w:0)+1,r:0,t:CME.today()}}else if(e){e.r++;if(e.r>=2){delete m[k];CME.wr('te1_mclr',CME.rd('te1_mclr',0)+1)}}CME.wr('te1_mist',m)};
 CME.QZ=function(u){return window['QUIZ'+u]||[]};
 CME.coOf=function(u,s){var L=SCHEDULE.filter(function(x){return x.u===RM[u]&&x.t==='Lecture'}),i=+String(s||'').replace(/\D/g,'')-1,x=L[i];return x?(x.co.match(/CO\d/g)||[]):[]};
+
+/* Session videos: 🎬 Watch block in each session card and a Videos section on unit pages. */
+CME.vids=function(){var m=/^unit(\d)\.html$/.exec(cur);if(!m||!document.getElementById('sess'))return;var un=+m[1];
+ var sc=document.createElement('script');sc.src='videos.js';sc.onload=function(){var V=window.VID||{},LB={core:'▶️ Must watch',opt:'➕ Optional',drive:'🎞️ Clip'};
+  function li(x){var u=x.u||(x.d?'https://drive.google.com/file/d/'+x.d+'/view':'');if(!u)return '';return '<li><a href="'+u+'" target="_blank" rel="noopener">'+CME.esc(x.t.replace(/^S\d+ /,''))+'</a> <span class="note">· '+LB[x.k]+' · '+x.src+(x.m?' · '+x.m:'')+(x.lang==='Tamil'?' · <b>தமிழ்</b>':'')+'</span></li>'}
+  var rows=[];SCHEDULE.filter(function(s){return CME.unitOf(s.n)===un}).forEach(function(s){var L=(V[s.n]||[]).map(li).filter(Boolean);if(!L.length)return;
+   rows.push('<details class="s"><summary><span class="chip">S'+s.n+'</span>'+CME.esc(s.topic)+' <span class="note">('+L.length+')</span></summary><ul>'+L.join('')+'</ul></details>');
+   var box=document.querySelector('#s'+s.n+' .in');if(box)box.insertAdjacentHTML('beforeend','<div class="note" style="margin-top:8px"><b>🎬 Watch</b><ul style="margin:4px 0">'+L.join('')+'</ul></div>')});
+  if(!rows.length)return;var anchor=document.getElementById('drive');if(!anchor)return;
+  anchor.insertAdjacentHTML('beforebegin','<section class="blk" id="vids"><h2>🎬 Videos</h2><p>Must-watch lectures are from NPTEL (IIT Guwahati, IIT Madras): free, no login. Clips are short animations chosen by your faculty; <b>தமிழ்</b> marks Tamil videos.</p>'+rows.join('')+'</section>');
+  var tc=document.querySelector('.toc'),dl=tc&&tc.querySelector('a[href="#drive"]');if(dl)dl.insertAdjacentHTML('beforebegin','<a class="pill" href="#vids">🎬 Videos</a>');
+  if(CME.tabsRefresh)CME.tabsRefresh()};document.body.appendChild(sc)};
 var VIS={1:'anim',2:'anim',3:'anim',4:'bed',5:'carb',6:'brayton'};
 function sec(id){return S.units.map(function(u){return 'unit'+u.n+'.html#'+(id==='vis'?VIS[u.n]:id)})}
 var G=[['Home','index.html'],
@@ -97,9 +109,11 @@ document.addEventListener('DOMContentLoaded',function(){
   if(un){var sl=document.createElement('select');sl.className='tsel';sl.setAttribute('aria-label','Go to another unit');sl.innerHTML=S.units.map(function(u){return '<option value="'+u.n+'"'+(u.n==un[1]?' selected':'')+(u.ready?'':' disabled')+'>Unit '+u.r+(u.ready?'':' (later)')+'</option>'}).join('');sl.onchange=function(){var h=location.hash,same=/^#(path|map|apply|quiz|rev|drive)$/.test(h);location.href='unit'+sl.value+'.html'+(same?h:'')};tc.insertBefore(sl,tc.firstChild)}
   var L=[].slice.call(tc.querySelectorAll('a[href^="#"]')),T=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
   L.forEach(function(a){a.addEventListener('click',function(){history.replaceState(null,'',a.getAttribute('href'))})});
+  CME.tabsRefresh=function(){L=[].slice.call(tc.querySelectorAll('a[href^="#"]'));T=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});L.forEach(function(a){a.onclick=function(){history.replaceState(null,'',a.getAttribute('href'))}});spy()};
   function top(){var h=nv&&getComputedStyle(nv).position==='sticky'?nv.offsetHeight:0;tc.style.top=h+'px';document.documentElement.style.setProperty('--hdr',(h+tc.offsetHeight+8)+'px')}top();window.addEventListener('resize',top);
   function spy(){var y=tc.getBoundingClientRect().bottom+120,on=-1;T.forEach(function(t,i){if(t&&t.getBoundingClientRect().top<=y)on=i});L.forEach(function(a,i){if(i===on){if(a.getAttribute('aria-current')!=='true'){a.setAttribute('aria-current','true');if(tc.scrollWidth>tc.clientWidth)tc.scrollTo({left:a.offsetLeft-40,behavior:'smooth'})}}else a.removeAttribute('aria-current')})}
   window.addEventListener('scroll',spy,{passive:true});spy()})();
+ CME.vids();
  var f=document.getElementById('foot');if(f)f.innerHTML='ME25401 Thermal Engineering – I (R2025) · Department of Mechanical Engineering, KCET Cuddalore · Cohort '+S.cohort+' · Updated '+S.updated+'<br>Your progress and scores stay on this device unless you choose to join the leaderboard.'
 });
 })();
