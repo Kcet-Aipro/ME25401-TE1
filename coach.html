@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><title>AI Coach | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script></head><body><div id="top"></div><main id="main">
+<h1>AI Coach</h1>
+<p class="lede">Use an AI chat (Claude, ChatGPT, Gemini) as a patient tutor that explains, quizzes and checks your steps, never as a machine that does your work.</p>
+<p class="ta">AI-ஐ உங்கள் homework செய்யும் இயந்திரமாக அல்ல, பொறுமையான tutor-ஆகப் பயன்படுத்துங்கள்: விளக்கம் கேளுங்கள், quiz கேளுங்கள், உங்கள் steps-ஐச் சரிபார்க்கச் சொல்லுங்கள்.<span class="pend">Tamil under review</span></p>
+<p class="toc noprint"><a class="pill" href="#rules">🛡️ Five rules</a><a class="pill" href="#build">🧩 Build your prompt</a><a class="pill" href="#cmp">⚖️ Weak vs strong</a><a class="pill" href="#after">✍️ After the chat</a></p>
+<section class="blk" id="rules"><h2>🛡️ Five rules for using AI</h2>
+<ol class="steps">
+<li><b>Learn, don't copy.</b> Never submit AI text as your assignment, reflection or case study. Your faculty reads your own words.</li>
+<li><b>Try first.</b> Attempt the problem yourself, then ask the AI to check <i>your</i> steps.</li>
+<li><b>Check every number.</b> AI makes arithmetic and steam-table mistakes. Compare with the Q&amp;A bank or the Apply-it working on this site.</li>
+<li><b>Ask for the syllabus level.</b> Say "B.E. Mechanical, Anna University R2025, ME25401". Ignore methods your syllabus does not use.</li>
+<li><b>Keep it private.</b> Never type your register number, phone number, passwords or exam questions into an AI chat.</li></ol></section>
+<section class="blk" id="build"><h2>🧩 Build your prompt</h2>
+<div class="card"><p class="gamebar"><label>Unit <select id="pu"></select></label><label>Topic <select id="pt" style="max-width:100%"></select></label></p>
+<p class="gamebar"><label>I want the AI to <select id="pk">
+<option value="explain">explain it simply, in English and Thanglish</option>
+<option value="analogy">give a daily-life analogy</option>
+<option value="steps">check my steps on a problem</option>
+<option value="quiz">quiz me, one question at a time</option>
+<option value="viva">take my viva, like an examiner</option>
+<option value="sketch">tell me how to draw and label the sketch</option>
+<option value="career">show where this is used in industry and jobs</option></select></label></p>
+<p class="gamebar"><label><input type="checkbox" id="pf"> I am a first-time learner: go slow, small steps</label></p>
+<div id="pmine" hidden><label>Paste your own working (numbers and steps):<textarea id="pw" placeholder="e.g. T2 = 300 × 9^0.2857 = 562 K; wc = 1.005(562 − 300) = 263 kJ/kg …"></textarea></label></div>
+<label>Your prompt (edit if you like):<textarea id="pout" style="min-height:170px"></textarea></label>
+<p class="gamebar noprint"><button class="btn" id="pcopy" type="button">📋 Copy prompt</button><a class="btn alt" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a><a class="btn alt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn alt" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a></p></div></section>
+<section class="blk" id="cmp"><h2>⚖️ A weak prompt and a strong prompt</h2>
+<div class="two"><div class="card"><h3 class="no">✘ Weak</h3><p>"Brayton cycle"</p><p class="note">No level, no goal, no format. You get a long textbook page you will not read.</p></div>
+<div class="card"><h3 class="ok">✔ Strong</h3><p>"I am a B.E. Mechanical student (Anna University R2025, ME25401). Explain the ideal Brayton cycle in 5 short points in simple English, then the same in Thanglish. Use one daily-life analogy. End with 3 quick questions to check me, one at a time."</p><p class="note">Level + task + format + a check. That is what the builder above writes for you.</p></div></div></section>
+<section class="blk" id="after"><h2>✍️ After the chat</h2>
+<p>In your own words: what did you learn, and what did you check against the bank? Write at least 20 words. It is saved on this device and counts as one activity in the class register.</p>
+<textarea id="refl" placeholder="Today I asked the AI to … I learnt that … I checked … against the bank and found …"></textarea>
+<p class="gamebar"><button class="btn" id="rsave" type="button">Save reflection</button><span class="pill" id="rmsg"></span></p></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},RM=['','I','II','III','IV','V','VI'];
+SITE.units.forEach(function(u){$('pu').insertAdjacentHTML('beforeend','<option value="'+u.n+'"'+(u.ready?'':' disabled')+'>Unit '+u.r+' '+u.short+'</option>')});
+var cu=SITE.units.filter(function(u){return u.ready}).pop();if(cu)$('pu').value=cu.n;
+function topics(){var u=SITE.units[+$('pu').value-1],L=SCHEDULE.filter(function(s){return s.u===u.r&&s.t==='Lecture'});
+ $('pt').innerHTML=L.map(function(s){return '<option value="'+CME.esc(s.topic)+'">S'+s.n+' · '+CME.esc(s.topic.length>70?s.topic.slice(0,68)+'…':s.topic)+'</option>'}).join('');build()}
+var TASK={explain:'Explain "{T}" in 5 short numbered points in simple English. Then repeat the same points in Thanglish (Tamil sentences with English technical terms). Give a Tamil glossary of 5 key terms.',
+ analogy:'Give me one daily-life analogy (village, kitchen, bus, farm or two-wheeler) that explains "{T}". Then show clearly where the analogy breaks down.',
+ steps:'I solved a problem on "{T}". Check my working below step by step. Do NOT give me the full solution; point to the first wrong step and give a hint so I can correct it myself.\n\nMy working:\n{W}',
+ quiz:'Quiz me on "{T}" with 5 multiple-choice questions at GATE level, ONE at a time. Wait for my answer, then tell me if I am right and why each wrong option is wrong, before the next question.',
+ viva:'Act as an Anna University viva examiner on "{T}". Ask me one question at a time, starting easy and getting harder. After each answer, give a mark out of 5 and one line on how to improve.',
+ sketch:'Tell me how to draw the exam sketch for "{T}" step by step: what to draw first, which parts to label, and the 3 mistakes students make most often.',
+ career:'Where is "{T}" used in real industry in India (power, automobile, aviation, process plants)? Name 3 job roles that use it and what a fresher in that role does with it.'};
+function build(){var k=$('pk').value,u=+$('pu').value;$('pmine').hidden=k!=='steps';
+ var s='I am a B.E. Mechanical student (Anna University, Regulations 2025, course ME25401 Thermal Engineering – I, Unit '+RM[u]+': '+SITE.units[u-1].short+').'+($('pf').checked?' I am a first-generation learner and English is my second language, so please use short sentences and small steps.':'')+'\n\n'+TASK[k].replace('{T}',$('pt').value).replace('{W}',$('pw').value||'(paste your steps here)')+'\n\nUse cp = 1.005 kJ/kg·K and γ = 1.4 unless the topic needs steam tables. Keep it within the ME25401 syllabus.';
+ $('pout').value=s}
+['pu'].forEach(function(i){$(i).onchange=topics});['pt','pk','pf'].forEach(function(i){$(i).onchange=build});$('pw').oninput=build;topics();
+$('pcopy').onclick=function(){var t=$('pout');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){CME.toast('Prompt copied. Paste it into the AI chat.')},function(){document.execCommand('copy');CME.toast('Prompt copied.')})};
+$('refl').value=CME.rd('te1_coach_r','');
+$('rsave').onclick=function(){var v=$('refl').value,w=CME.words(v);CME.wr('te1_coach_r',v);if(w<20){$('rmsg').textContent='Saved. Write '+(20-w)+' more words for it to count.';return}CME.actW('coachr',+$('pu').value,CME.today(),v);$('rmsg').textContent='✅ Saved and counted ('+w+' words).'};
+})();
+</script>
+</main><footer id="foot"></footer></body></html>

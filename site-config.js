@@ -15,6 +15,8 @@ window.SITE = {
   ],
   readyDates: {1:"21 Dec 2026", 2:"20 Jan 2027", 3:"2 Feb 2027", 4:"16 Feb 2027", 5:"8 Mar 2027", 6:"22 Mar 2027"},
   /* A unit opens by itself on its date (ISO) once its pack is uploaded (packReady). */
+  /* Exam dates for the Last-24-hours countdown. Type a date as "YYYY-MM-DD"; leave "" to show "date to be announced". Slip tests come from the calendar. */
+  exams: [{name:"IAT 1", units:"I–III", d:""}, {name:"Unit Test 1", units:"IV–V", d:""}, {name:"Unit Test 2", units:"VI", d:""}, {name:"IAT 2", units:"IV–VI", d:""}, {name:"End-semester examination", units:"I–VI", d:""}],
   openOn: {2:"2027-01-20", 3:"2027-02-02", 4:"2027-02-16", 5:"2027-03-08", 6:"2027-03-22"}, packReady: {2:true, 3:true, 4:true, 5:true, 6:true},
   /* R2025: CA 40 % + ESE 60 %. Split of CA follows the ME25401 syllabus; the faculty may adjust it (see tests.html). */
   ca: { split:{quiz:10, assignments:20, gate:20, test:50}, assignMin:45, assignMax:50, slipMarks:20, slipPerEntry:3, testCap:100,

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><title>The last 24 hours | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="unit1-quiz.js"></script><script src="unit2-quiz.js"></script><script src="unit3-quiz.js"></script><script src="unit4-quiz.js"></script><script src="unit5-quiz.js"></script><script src="unit6-quiz.js"></script></head><body><div id="top"></div><main id="main">
+<h1>The last 24 hours</h1>
+<p class="lede">A calm, planned night before any ME25401 test: what is next, where you are weak, what to revise and how to use your time in the hall.</p>
+<p class="ta">தேர்வுக்கு முந்தைய இரவு: பதற்றம் வேண்டாம். அடுத்த test எது, எங்கே பலவீனம், எதை revise செய்வது, hall-ல் நேரத்தை எப்படிப் பிரிப்பது என்று இங்கே பாருங்கள்.<span class="pend">Tamil under review</span></p>
+<p class="toc noprint"><a class="pill" href="#next">⏳ Next test</a><a class="pill" href="#weak">🎯 My weak spots</a><a class="pill" href="#plan">🕑 2-hour plan</a><a class="pill" href="#check">✅ Unit checklist</a><a class="pill" href="#hall">🏫 In the hall</a></p>
+<section class="blk" id="next"><h2>⏳ Next test</h2><div id="nt"></div><div class="tw"><table class="st" id="et"></table></div><p class="note">Slip test dates come from the session calendar. Other dates appear here once your faculty announces them.</p></section>
+<section class="blk" id="weak"><h2>🎯 My weak spots tonight</h2><div id="wk"></div></section>
+<section class="blk" id="plan"><h2>🕑 Tonight: a 2-hour plan</h2>
+<ol class="steps">
+<li><b>0:00–0:20 · Concept maps.</b> Open the concept map of each unit in the test. Say each box aloud in your own words.</li>
+<li><b>0:20–0:50 · Sketches.</b> Draw every sketch in the checklist below from memory; check against the revision sheet. Label each part.</li>
+<li><b>0:50–1:20 · Formulas and one problem per unit.</b> Write the formula column of each revision sheet on one page. Solve one Apply-it problem per unit.</li>
+<li><b>1:20–1:40 · Retry my mistakes</b> (<a href="progress.html#mist">open</a>), then one 10-question <a href="mock.html">unit drill</a>.</li>
+<li><b>1:40–2:00 · Pack and sleep.</b> Bag ready (below). Sleep 7 hours: memory is fixed while you sleep.</li></ol>
+<p class="ta">20 நிமிடம் concept map, 30 நிமிடம் sketch, 30 நிமிடம் formula மற்றும் ஒரு problem, 20 நிமிடம் mistakes, கடைசி 20 நிமிடம் bag தயார் செய்து தூங்குங்கள்.<span class="pend">Tamil under review</span></p>
+<p><b>Bag:</b> hall ticket and ID card · two blue/black pens, pencil, eraser, scale · non-programmable scientific calculator (charged / spare cell) · steam tables and Mollier chart only if the paper permits · water bottle · watch.</p></section>
+<section class="blk" id="check"><h2>✅ Unit checklist</h2><p class="gamebar noprint"><select id="cu" aria-label="Unit"></select><span class="pill" id="cp"></span></p><div id="cl"></div></section>
+<section class="blk" id="hall"><h2>🏫 In the exam hall</h2>
+<ul class="steps">
+<li><b>First 5 minutes:</b> read the whole paper; tick the questions you know best. Start Part C with your strongest question while your mind is fresh.</li>
+<li><b>Time budget:</b> about 1.6 minutes per mark, keeping the last 10–15 minutes to check. A 12-mark Part C answer ≈ 20 minutes; a 3-mark Part B answer ≈ 5 minutes; a 1-mark Part A question ≈ 1 minute.</li>
+<li><b>Numericals:</b> draw the diagram with numbered states first, write the given data with units, the formula, then the numbers. Box the answer with its unit. Method marks come even if the last figure is wrong.</li>
+<li><b>Descriptive answers:</b> sketch first, then 4–6 points with headings, then one application. A neat labelled sketch is worth more than a page of text.</li>
+<li><b>Stuck?</b> Write what you know (definitions, formula, sketch) and move on. Never leave a question blank.</li></ul>
+<p class="ta">முதல் 5 நிமிடம் முழு paper-ஐப் படியுங்கள். ஒரு mark-க்கு சுமார் 1.6 நிமிடம். Numerical-க்கு முதலில் diagram, பிறகு formula, கடைசியில் unit-உடன் answer.<span class="pend">Tamil under review</span></p></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=CME.today(),RM=['','I','II','III','IV','V','VI'];
+var days=function(d){return Math.round((new Date(d+'T00:00:00')-new Date(T+'T00:00:00'))/864e5)};
+var E=SCHEDULE.filter(function(s){return /Slip Test/i.test(s.topic)}).map(function(s){var m=/Slip Test (\d)/i.exec(s.topic);return{name:'Slip Test '+(m?m[1]:''),units:m?RM[+m[1]]:'',d:s.d,p:s.p}}).concat((SITE.exams||[]).map(function(e){return{name:e.name,units:e.units,d:e.d,p:''}}));
+var up=E.filter(function(e){return e.d&&e.d>=T}).sort(function(a,b){return a.d<b.d?-1:1});
+var n=up[0];$('nt').innerHTML=n?'<div class="res"><b>'+n.name+'</b> (Unit '+n.units+') · '+CME.fmt(n.d)+(n.p?' · '+n.p:'')+' · <b>'+(days(n.d)===0?'today':days(n.d)===1?'tomorrow':'in '+days(n.d)+' days')+'</b></div>':'<p class="note">No dated test ahead.</p>';
+$('et').innerHTML='<thead><tr><th>Test</th><th>Units</th><th>Date</th></tr></thead><tbody>'+E.sort(function(a,b){return (a.d||'9')<(b.d||'9')?-1:1}).map(function(e){return '<tr'+(e.d&&e.d<T?' style="opacity:.5"':'')+'><td>'+e.name+'</td><td>'+e.units+'</td><td>'+(e.d?CME.fmt(e.d):'<i>date to be announced</i>')+'</td></tr>'}).join('')+'</tbody>';
+/* weak spots from My mistakes */
+var M=CME.rd('te1_mist',{}),bu={},bc={};Object.keys(M).forEach(function(k){var e=M[k],q=CME.QZ(e.u)[e.n];if(!q)return;bu[e.u]=(bu[e.u]||0)+e.w;CME.coOf(e.u,q.s).forEach(function(c){bc[c]=(bc[c]||0)+e.w})});
+var su=Object.keys(bu).sort(function(a,b){return bu[b]-bu[a]}),sc=Object.keys(bc).sort(function(a,b){return bc[b]-bc[a]});
+$('wk').innerHTML=su.length?'<p>Most missed: '+su.slice(0,3).map(function(u){return '<a class="pill" href="unit'+u+'.html#rev">Unit '+RM[u]+' · '+bu[u]+'</a>'}).join('')+'</p><p>By course outcome: '+sc.slice(0,4).map(function(c){return '<span class="pill">'+c+' · '+bc[c]+'</span>'}).join('')+'</p><p><a class="btn" href="progress.html#mist">🔁 Retry these mistakes now</a></p>':'<p class="note">No saved mistakes yet. Take a 10-question <a href="mock.html">drill</a> first; your weak spots will show here.</p>';
+/* checklists */
+var C={1:{s:['p–v and T–s of Otto, Diesel, Dual, Atkinson','Carnot on p–v and T–s','Otto vs Diesel at same r and same p<sub>max</sub>'],f:['η<sub>Otto</sub> = 1 − 1/r<sup>γ−1</sup>','η<sub>Diesel</sub> with cut-off ratio ρ','Dual cycle with α and ρ','mep = w<sub>net</sub>/(v<sub>1</sub> − v<sub>2</sub>)']},
+2:{s:['Rankine on T–s and h–s with wet and superheated exit','Reheat cycle layout and T–s','Regenerative (open heater) layout and T–s'],f:['η = (w<sub>T</sub> − w<sub>P</sub>)/q<sub>s</sub>','w<sub>P</sub> = v<sub>f</sub>(p<sub>1</sub> − p<sub>2</sub>)','x from s<sub>3</sub> = s<sub>f</sub> + x s<sub>fg</sub>','SSC = 3600/w<sub>net</sub>']},
+3:{s:['Four-stroke SI engine, four strokes','Two-stroke engine with ports','Valve timing diagram (4S) and port timing (2S)','Theoretical vs actual p–V'],f:['Swept volume = πD²L/4','Mean piston speed = 2LN/60','Valve-open time = angle/(6N)']},
+4:{s:['Test bed layout: dynamometer, burette, air box','Morse test table','Willans line','Heat balance sheet'],f:['BP = 2πNT/60000','IP = p<sub>mi</sub>LAnk/60000','η<sub>m</sub> = BP/IP, η<sub>bt</sub> = BP/(ṁ<sub>f</sub>CV)','bsfc = ṁ<sub>f</sub>/BP']},
+5:{s:['Simple carburettor','Jerk pump and injector','EFI block diagram; MPFI vs GDI vs CRDI','Battery ignition circuit','Full-pressure lubrication; cooling with thermostat','Turbocharger with intercooler'],f:['Carburettor throat and jet areas','V = C<sub>v</sub>√(2Δp/ρ)','Pulse width and duty cycle','Q = ṁcΔT for coolant and oil']},
+6:{s:['Open and closed gas turbine plants','Brayton p–v and T–s','Regenerative, intercooled and reheat T–s','Turbojet with stations; turboprop; turbofan'],f:['η = 1 − 1/x, x = r<sub>p</sub><sup>0.2857</sup>','Maximum work: x = √t','x<sub>opt</sub> = √(tη<sub>C</sub>η<sub>T</sub>)','F = ṁ[(1 + f)u<sub>j</sub> − u], η<sub>p</sub> = 2u/(u + u<sub>j</sub>)']}};
+var K=CME.rd('te1_l24',{});SITE.units.forEach(function(u){$('cu').insertAdjacentHTML('beforeend','<option value="'+u.n+'"'+(u.ready?'':' disabled')+'>Unit '+u.r+' '+u.short+'</option>')});
+var nu=n&&/^[IVX]+/.exec(n.units);if(nu){var x=RM.indexOf(nu[0]);if(x>0&&SITE.units[x-1].ready)$('cu').value=x}
+function cl(){var u=+$('cu').value,c=C[u],items=[].concat(c.s.map(function(t){return['✏️ Sketch',t]}),c.f.map(function(t){return['🧮 Formula',t]})),dn=0;
+ $('cl').innerHTML='<ul style="list-style:none;padding:0">'+items.map(function(it,i){var k=u+'.'+i,on=!!K[k];if(on)dn++;return '<li style="margin:6px 0"><label><input type="checkbox" data-c="'+k+'"'+(on?' checked':'')+'> <b>'+it[0]+':</b> '+it[1]+'</label></li>'}).join('')+'</ul><p><a href="unit'+u+'.html#rev">Open the Unit '+RM[u]+' revision sheet</a></p>';
+ $('cp').textContent=dn+' / '+items.length+' ready';
+ $('cl').querySelectorAll('[data-c]').forEach(function(b){b.onchange=function(){if(b.checked)K[b.dataset.c]=1;else delete K[b.dataset.c];CME.wr('te1_l24',K);cl()}})}
+$('cu').onchange=cl;cl();
+})();
+</script>
+</main><footer id="foot"></footer></body></html>
