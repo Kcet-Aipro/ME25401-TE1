@@ -24,5 +24,5 @@ window.SITE = {
   leaderboard: { optIn:true, top:10 },
   ask: { faculty:false }
 };
-/* Open a unit on its date: ?today=YYYY-MM-DD on any page previews a date. */
-(function(S){var q=new URLSearchParams(location.search).get("today"),d=new Date(),p=function(n){return(n<10?"0":"")+n},t=q||d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());S.units.forEach(function(u){if(!u.ready&&S.packReady[u.n]&&S.openOn[u.n]&&t>=S.openOn[u.n])u.ready=true})})(window.SITE);
+/* Open a unit on its date, or at once in Self-learning mode once its pack is uploaded. ?today=YYYY-MM-DD previews a date. */
+(function(S){var q=new URLSearchParams(location.search).get("today"),d=new Date(),p=function(n){return(n<10?"0":"")+n},t=q||d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());var self=false;try{self=JSON.parse(localStorage.getItem("te1_mode"))==="self"}catch(e){}S.units.forEach(function(u){if(!u.ready&&S.packReady[u.n]&&(self||(S.openOn[u.n]&&t>=S.openOn[u.n])))u.ready=true})})(window.SITE);
