@@ -71,3 +71,7 @@ main section[id]{scroll-margin-top:var(--hdr,110px)}
 .fc a.soon{opacity:.4;border-style:dashed}
 @media(max-width:640px){.fam{flex-wrap:wrap}.fc{flex-wrap:wrap}}
 @media print{.toc.tabs{display:none}}
+
+/* Phone fit (20 Dec 2026 audit): long dropdowns wrap inside the screen; the Listen and Tamil toggles meet the 40 px tap size. */
+.gamebar>label{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%;min-width:0}.gamebar select{min-width:0;max-width:100%;text-overflow:ellipsis}
+.tatog{min-height:40px}
