@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><title>Unit IV: Engine Testing and Performance | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="unit4-quiz.js"></script>
+<style>
+:root{--c:#c98512;--t:#fbf1e0}
+.toc a{display:inline-block;margin:3px 6px 3px 0}
+.cv{width:100%;max-width:520px;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps li{margin:4px 0}.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.why{font-size:14px;margin:2px 0 8px 6px}.qnum{font-weight:700;color:#6b7280}
+.st td,.st th{padding:4px 8px;text-align:right}.st td:first-child{text-align:left}
+.dn{display:flex;gap:8px;align-items:center;margin-top:8px}
+textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);border-radius:8px;padding:8px}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px}.sl label{display:flex;justify-content:space-between;gap:8px;align-items:center}.sl input[type=range]{flex:1}
+.dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:10px 0}.dial{border:1px solid var(--rule);border-radius:10px;padding:8px;text-align:center;background:#fff}.dial b{display:block;font-size:20px}.dial span{font-size:13px;color:#555}
+@media print{#top,.nav,.noprint,footer{display:none}details.s{break-inside:avoid}}
+</style></head><body><div id="top"></div><main id="main">
+<h1>Unit IV: IC Engine Testing and Performance</h1>
+<p class="lede">Performance parameters; measuring brake power, indicated power, fuel and air; friction power by Willans line, motoring, retardation and Morse test; heat balance; performance characteristics. 9 lectures, a spreadsheet activity and a slip test · CO2, CO3, CO4.</p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#bed">🔧 Virtual test bed</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+
+<section class="gc" aria-label="Golden Circle">
+<div class="why"><h3>Why</h3><p>When a company claims "40 km per litre" or a pump-set "5 HP", someone has tested the engine to prove it. Test engineers in R&amp;D labs, service centres and certification agencies earn their living with exactly these measurements.</p><p class="ta">"40 km per litre", "5 HP" என்று சொல்லும் ஒவ்வொரு claim-க்கும் பின்னால் engine test உள்ளது. R&amp;D lab, service centre-களில் test engineer-கள் இதையே செய்கிறார்கள்.<span class="pend">Tamil under review</span></p></div>
+<div class="how"><h3>How</h3><p>Measure four things on the test bed: torque (dynamometer), speed, fuel rate (burette) and air rate (air box). Every other quantity is worked out from these.</p><p class="ta">Test bed-ல் நான்கு அளவுகள்: torque, speed, fuel rate, air rate. மற்ற அனைத்தும் இவற்றிலிருந்தே கணக்கிடப்படுகின்றன.<span class="pend">Tamil under review</span></p></div>
+<div class="what"><h3>What</h3><p>BP, IP and FP; efficiencies, sfc and mep; dynamometers; fuel and air measurement; Willans line, motoring, retardation and Morse test; heat balance; performance curves; emission and smoke measurement.</p><p class="ta">BP, IP, FP; efficiency, sfc, mep; dynamometer; Willans line, Morse test; heat balance; performance curve-கள்.<span class="pend">Tamil under review</span></p></div>
+</section>
+
+<section class="blk" id="path"><h2>🗺️ Today's path</h2>
+<p class="note">Open your session. Each one runs the same way: <b>sketch first → worked example → you try → reflect</b>. Tick "Done" when you finish.</p>
+<div id="sess"></div></section>
+
+<section class="blk" id="map"><h2>🧠 Concept map</h2>
+<div class="cm">
+<div class="b"><h4>1. Powers</h4><ul><li>BP = 2πNT/60 000 kW</li><li>IP = p<sub>mi</sub> L A n k/1000 (n = N/120 for 4S)</li><li>FP = IP − BP · η<sub>m</sub> = BP/IP</li></ul></div>
+<div class="b"><h4>2. Efficiencies and sfc</h4><ul><li>η<sub>bt</sub> = BP/(ṁ<sub>f</sub> CV) = η<sub>m</sub> η<sub>it</sub></li><li>bsfc = ṁ<sub>f</sub>/BP = 3600/(η<sub>bt</sub> CV)</li><li>η<sub>v</sub> = V<sub>air</sub>/(V<sub>s</sub> n)</li></ul></div>
+<div class="b"><h4>3. Measurement</h4><ul><li>Rope brake T = (W − S)(D + d)/2</li><li>imep = (a/l) × spring constant</li><li>Burette (fuel), air box and orifice (air)</li></ul></div>
+<div class="b"><h4>4. Friction power</h4><ul><li>Willans line (CI, constant speed)</li><li>Motoring, retardation</li><li>Morse: IP<sub>k</sub> = BP − BP<sub>k</sub></li></ul></div>
+<div class="b"><h4>5. Heat balance</h4><ul><li>Fuel = BP + cooling water + exhaust + unaccounted</li><li>Q<sub>cw</sub> = ṁ<sub>w</sub>c<sub>w</sub>ΔT</li><li>Q<sub>ex</sub> = (ṁ<sub>a</sub> + ṁ<sub>f</sub>)c<sub>pg</sub>(T<sub>ex</sub> − T<sub>room</sub>)</li></ul></div>
+<div class="b"><h4>6. Characteristics</h4><ul><li>Constant speed: bsfc lowest near full load</li><li>Full throttle: torque peaks at medium speed</li><li>Emissions: NDIR, FID, smokemeter</li></ul></div>
+</div></section>
+
+<section class="blk" id="bed"><h2>🔧 Virtual test bed</h2>
+<p>A single-cylinder four-stroke diesel engine (bore 200 mm, stroke 300 mm) on a rope brake (drum 1.20 m, rope 20 mm), as in C9. Set the dead load and speed, read the dials, then press <b>Take reading</b>. The curves build up as you take readings at different loads.</p>
+<div class="card"><div class="sl">
+<label>Dead load W (N) <input type="range" id="b_w" min="70" max="900" step="10" value="650"><b id="o_w"></b></label>
+<label>Speed N (rpm) <input type="range" id="b_n" min="250" max="400" step="10" value="320"><b id="o_n"></b></label>
+</div><p class="note">Spring balance S = 70 N. Calorific value 42 000 kJ/kg.</p>
+<div class="dials" id="dials"></div>
+<p class="gamebar noprint"><button class="btn" id="b_take" type="button">📋 Take reading</button><button class="btn alt" id="b_clr" type="button">Clear readings</button></p>
+<div class="two"><canvas class="cv" id="cbed" width="520" height="340" aria-label="Performance curves"></canvas><div class="tw"><table class="st" id="btab"><thead><tr><th>#</th><th>N</th><th>BP kW</th><th>bsfc</th><th>η<sub>bt</sub> %</th><th>η<sub>m</sub> %</th></tr></thead><tbody></tbody></table></div></div></div></section>
+
+<section class="blk" id="apply"><h2>🧮 Apply it: problem generator</h2>
+<p>A new problem every time. Work it on paper, enter your two answers, then check. The full working opens after you try.</p>
+<div class="card"><p class="gamebar noprint"><select id="gcyc" aria-label="Problem type"><option value="full">Full performance test (C9)</option><option value="morse">Morse test (C11)</option><option value="heat">Heat balance (C12)</option><option value="willans">Willans line (C13)</option></select><button class="btn" id="gnew" type="button">New problem</button></p>
+<div id="gq"></div>
+<p class="gamebar"><label><span id="l1">Answer 1</span> <input type="number" id="g1" step="0.01" style="width:7em"></label><label><span id="l2">Answer 2</span> <input type="number" id="g2" step="0.01" style="width:7em"></label><button class="btn" id="gchk" type="button">Check</button></p>
+<div id="gres"></div></div></section>
+
+<section class="blk" id="quiz"><h2>🎮 Quiz: GATE/ESE practice (30 questions)</h2>
+<p>Every option has a reason: read why the wrong ones are wrong too. <b>Game mode</b>: 10 random questions, +10 for each right answer, +5 streak bonus from the third right answer in a row.</p>
+<p class="gamebar noprint"><select id="qset" aria-label="Question set"><option value="game">Game: 10 random</option><option value="all">All 30 in order</option></select><button class="btn" id="qgo" type="button">Start</button><span class="pill" id="qbest"></span></p>
+<div id="qbox"></div></section>
+
+<section class="blk" id="rev"><h2>📄 Revision sheet</h2>
+<p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
+<div class="tw"><table><thead><tr><th>Item</th><th>Relation</th></tr></thead><tbody>
+<tr><td>Brake power</td><td>BP = 2πNT/60 000 kW · rope brake T = (W − S)(D + d)/2</td></tr>
+<tr><td>Indicated power</td><td>IP = p<sub>mi</sub> L A n k/1000 kW (p in Pa) · n = N/120 (4S), N/60 (2S) · imep = (a/l) × k<sub>s</sub></td></tr>
+<tr><td>Friction</td><td>FP = IP − BP · η<sub>m</sub> = BP/IP · Morse: IP = Σ(BP − BP<sub>k</sub>)</td></tr>
+<tr><td>Thermal</td><td>η<sub>bt</sub> = BP/(ṁ<sub>f</sub>CV) · η<sub>it</sub> = IP/(ṁ<sub>f</sub>CV) · η<sub>bt</sub> = η<sub>m</sub>η<sub>it</sub> · η<sub>rel</sub> = η<sub>it</sub>/η<sub>air std</sub></td></tr>
+<tr><td>sfc and mep</td><td>bsfc = ṁ<sub>f</sub>(kg/h)/BP · bmep = BP × 1000/(L A n k)</td></tr>
+<tr><td>Air</td><td>η<sub>v</sub> = (ṁ<sub>a</sub>/ρ<sub>a</sub>)/(V<sub>s</sub>n k) · A/F = ṁ<sub>a</sub>/ṁ<sub>f</sub></td></tr>
+<tr><td>Heat balance</td><td>Q<sub>fuel</sub> = BP + ṁ<sub>w</sub>c<sub>w</sub>ΔT + (ṁ<sub>a</sub> + ṁ<sub>f</sub>)c<sub>pg</sub>(T<sub>ex</sub> − T<sub>r</sub>) + unaccounted</td></tr>
+<tr><td>Willans line</td><td>fit ṁ<sub>f</sub> = c + m·BP at low loads · FP = c/m · retardation T<sub>f</sub> = T<sub>L</sub>t<sub>2</sub>/(t<sub>1</sub> − t<sub>2</sub>)</td></tr>
+</tbody></table></div>
+<ul class="steps"><li><b>Test sheet order:</b> torque → BP → imep → IP → FP, η<sub>m</sub> → fuel energy → η<sub>bt</sub>, η<sub>it</sub> → bsfc → bmep, then check η<sub>bt</sub> = η<sub>m</sub>η<sub>it</sub>.</li>
+<li><b>Traps:</b> rope brake radius includes the rope · bar to Pa (× 10⁵) · kg/h to kg/s (÷ 3600) · n = N/120 for four-stroke.</li></ul></section>
+
+<section class="blk" id="drive"><h2>📁 Materials (Google Drive, view only)</h2>
+<p>Q&amp;A bank with step-by-step solutions, slide deck, and the Engine Performance Calculator (Excel) for the S45 activity.</p>
+<p><a class="btn" href="https://drive.google.com/file/d/1DwS7l-fAgkZ6z11415WIx--VNyr9B2ak/view" target="_blank" rel="noopener">📘 Q&amp;A bank (PDF)</a><a class="btn" href="https://drive.google.com/file/d/1i-rYdnqSbNeHw98dHSbem-j8zMbfJL-a/view" target="_blank" rel="noopener">📊 Slide deck</a><a class="btn" href="https://drive.google.com/file/d/1VvE41HoJnnl6LBQRFZR2I35Fw7asV4af/view" target="_blank" rel="noopener">🧮 Performance calculator</a><a class="btn alt" href="https://drive.google.com/drive/folders/1XWc3P30uG2x3_m1EhESW9gwnvkndjyCd" target="_blank" rel="noopener">Unit IV folder</a></p>
+<p class="note">NPTEL (from the syllabus): <a href="https://onlinecourses.nptel.ac.in/noc25_me36/preview" target="_blank" rel="noopener">noc25_me36</a> · <a href="https://onlinecourses.nptel.ac.in/noc24_me03/preview" target="_blank" rel="noopener">noc24_me03</a></p></section>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+/* ---------- Today's path ---------- */
+var UN=4,KEYP='u4s';
+var P={
+36:{b:"A1–A5 · B1–B4 · C1",aim:"Why we test engines; BP, IP, FP and mean effective pressure.",ta:"Engine-ஐ ஏன் test செய்கிறோம்; BP, IP, FP, mep.",st:["Read a real engine data card: what each number means.","Worked: A2, BP from torque.","Try: A4, why ηm is zero at no load."],r:"Which number on a bike's data card would you check first, and why?"},
+37:{b:"A6–A9 · B5–B7 · C1, C10",aim:"Efficiencies, specific fuel consumption, air–fuel ratio, volumetric efficiency.",ta:"Efficiency-கள், sfc, air–fuel ratio, volumetric efficiency.",st:["Build the formula ladder: BP → IP → efficiencies → sfc.","Worked: A7, bsfc from η_bt.","Try: A19, volumetric efficiency."],r:"Why is bsfc more useful than km per litre for comparing engines?"},
+38:{b:"A10–A13 · B8–B10 · C2, C9",aim:"Measurement of brake power: dynamometers.",ta:"Brake power அளவீடு: dynamometer-கள்.",st:["Sketch: rope brake, hydraulic, eddy-current, swinging-field.","Worked: A10, rope-brake torque.","Try: the virtual test bed at three loads."],r:"Which dynamometer would you buy for a college lab, and why?"},
+39:{b:"A14–A17 · B11–B13 · C3, C4, C10",aim:"Indicated power and speed; fuel and air flow measurement.",ta:"Indicated power, speed; fuel, air flow அளவீடு.",st:["Sketch: burette and air box with orifice.","Worked: A14 imep, A17 burette.","Try: C10 (air-box data)."],r:"Why must the air box be so large compared with the cylinder?"},
+40:{b:"A18, A19 · B14, B25 · C9, C10, C17, C18",aim:"Performance calculations: a full test sheet.",ta:"Performance கணக்கீடு: முழு test sheet.",st:["Worked: C9 step by step.","Half-done: C17.","Blank: Apply-it, full performance test."],r:"Which step in the test sheet do you check twice, and why?"},
+41:{b:"A20–A22 · B15–B17 · C5, C13, C16",aim:"Friction power: Willans line, motoring, retardation.",ta:"Friction power: Willans line, motoring, retardation.",st:["Build the Willans line from C13 data on graph paper.","Worked: retardation formula from J dω/dt.","Try: Apply-it, Willans line."],r:"Why does the Willans line work for a diesel but not for a petrol engine?"},
+42:{b:"A23, A24 · B18, B19 · C5, C11, C21",aim:"Morse test for multi-cylinder engines.",ta:"Multi-cylinder engine-க்கு Morse test.",st:["Sketch: cut-out sequence and speed restoration.","Worked: C11.","Try: Apply-it, Morse test."],r:"What error creeps in if the speed is not restored exactly?"},
+43:{b:"A25–A27 · B20–B22 · C6, C12, C20",aim:"Heat balance test.",ta:"Heat balance test.",st:["Sketch: the energy flow (Sankey) of an engine.","Worked: C12 sheet per minute and in percent.","Try: Apply-it, heat balance."],r:"Where does the friction power finally go?"},
+44:{b:"A28–A30 · B23, B24 · C7, C8, C14, C15",aim:"Performance characteristics; emission and smoke measurement.",ta:"Performance characteristic-கள்; emission, smoke அளவீடு.",st:["Read C14 and C15 curves: where is bsfc lowest?","Take five readings on the virtual test bed and compare.","Try: A28, A29."],r:"At what load would you run a pump-set for the least fuel per kWh?"},
+45:{b:"Bank Section 7",aim:"Activity: spreadsheet engine performance calculator; revision.",ta:"Activity: Excel engine performance calculator; revision.",st:["Open the Performance Calculator (Drive) and enter C9 data.","Change the load in five steps; plot bsfc and η_bt.","Compare with the virtual test bed curves."],r:"What did the spreadsheet show you that hand working did not?"},
+46:{b:"Part A and Part B",aim:"Slip Test 4: basics, definitions and freehand sketches.",ta:"Slip Test 4: அடிப்படை, definition, sketch.",st:["Revise with the revision sheet below.","Play the quiz in game mode twice.","Practise sketches: dynamometers, burette, air box, Willans line, heat balance."],r:"After the test: which question will you redo, and how?"}};
+var T=CME.today(),DN=CME.done(),h='';
+SCHEDULE.filter(function(s){return CME.unitOf(s.n)===UN}).forEach(function(s){var p=P[s.n];if(!p)return;var k=KEYP+s.n,open=s.d===T;
+h+='<details class="s" id="s'+s.n+'"'+(open?' open':'')+'><summary><span class="chip">S'+s.n+'</span>'+CME.fmt(s.d)+(s.p?' · '+s.p:'')+' — '+CME.esc(s.topic)+(DN[k]?' ✅':'')+'</summary><div class="in"><p><b>Aim:</b> '+p.aim+'</p><p class="ta">'+p.ta+'</p><ol class="steps">'+p.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="note">Activity: '+CME.esc(s.act)+(s.asg?' · <b>'+CME.esc(s.asg)+'</b>':'')+'<br>Bank: '+p.b+(s.t==='Lecture'?' · <a href="#quiz">quiz</a>':'')+'</p><p><b>💭 Reflect:</b> '+p.r+'</p><textarea data-k="'+k+'" aria-label="Your reflection"></textarea><label class="dn"><input type="checkbox" data-d="'+k+'"'+(DN[k]?' checked':'')+'> Done</label></div></details>'});
+var sb=document.getElementById('sess');sb.innerHTML=h;
+sb.querySelectorAll('textarea').forEach(function(t){var k='te1_r_'+t.dataset.k;t.value=CME.rd(k,'');t.oninput=function(){CME.wr(k,t.value)};t.onchange=function(){CME.actW('refl',UN,t.dataset.k,t.value)}});
+sb.querySelectorAll('[data-d]').forEach(function(c){c.onchange=function(){CME.mark(c.dataset.d,c.checked);if(c.checked)CME.act('done',UN,c.dataset.d)}});
+
+/* ---------- virtual test bed ---------- */
+var D=0.2,L=0.3,A=Math.PI/4*D*D,Rd=(1.2+0.02)/2,S=70,CV=42000,rows=[];
+function eng(W,N){var T=(W-S)*Rd,bp=2*Math.PI*N*T/60000,fp=3.224*(0.55*N/320+0.45*Math.pow(N/320,2)),ip=bp+fp,bpmax=2*Math.PI*N*(900-S)*Rd/60000,eit=0.41-0.05*Math.pow(bp/bpmax,3),mf=ip/eit/CV*3600;
+ return{T:T,bp:bp,fp:fp,ip:ip,mf:mf,em:bp/ip*100,ebt:bp/(mf/3600*CV)*100,bsfc:bp>0?mf/bp:Infinity,imep:ip*1000/(L*A*N/120)/1e5,bmep:bp*1000/(L*A*N/120)/1e5}}
+function dial(lab,v,u){return '<div class="dial"><span>'+lab+'</span><b>'+v+'</b><span>'+u+'</span></div>'}
+function bed(){var W=+document.getElementById('b_w').value,N=+document.getElementById('b_n').value;document.getElementById('o_w').textContent=W;document.getElementById('o_n').textContent=N;var e=eng(W,N);
+ document.getElementById('dials').innerHTML=dial('Torque',e.T.toFixed(1),'N·m')+dial('BP',e.bp.toFixed(2),'kW')+dial('IP',e.ip.toFixed(2),'kW')+dial('FP',e.fp.toFixed(2),'kW')+dial('Fuel',e.mf.toFixed(2),'kg/h')+dial('η<sub>m</sub>',e.em.toFixed(1),'%')+dial('η<sub>bt</sub>',e.ebt.toFixed(1),'%')+dial('bsfc',isFinite(e.bsfc)?e.bsfc.toFixed(3):'∞','kg/kWh')+dial('bmep',e.bmep.toFixed(2),'bar');return e}
+function plot(){var c=document.getElementById('cbed'),ctx=c.getContext('2d'),Wd=c.width,H=c.height;ctx.clearRect(0,0,Wd,H);ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(50,15);ctx.lineTo(50,H-40);ctx.lineTo(Wd-15,H-40);ctx.stroke();ctx.fillStyle='#333';ctx.font='13px sans-serif';ctx.fillText('BP (kW)',Wd-70,H-15);
+ var r=rows.filter(function(x){return x.bp>0}).sort(function(a,b){return a.bp-b.bp});if(!r.length){ctx.fillText('Take readings at 4–6 loads to draw the curves.',70,H/2);return}
+ var xm=Math.max.apply(0,r.map(function(x){return x.bp}))*1.1,sx=function(v){return 55+v/xm*(Wd-80)},sy=function(v,m){return H-45-v/m*(H-70)};
+ [['η_bt (%)','ebt',50,'#2f7d46'],['η_m (%)','em',100,'#1f3864'],['bsfc ×100','bsfc',100,'#c43d52']].forEach(function(s,k){ctx.strokeStyle=s[3];ctx.fillStyle=s[3];ctx.lineWidth=2;ctx.beginPath();r.forEach(function(x,i){var v=s[1]==='bsfc'?Math.min(x.bsfc*100,100):x[s[1]],X=sx(x.bp),Y=sy(v,s[2]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();r.forEach(function(x){var v=s[1]==='bsfc'?Math.min(x.bsfc*100,100):x[s[1]];ctx.beginPath();ctx.arc(sx(x.bp),sy(v,s[2]),4,0,7);ctx.fill()});ctx.fillText(s[0]+(s[1]==='ebt'?' (scale 0–50)':' (scale 0–100)'),60,22+k*16)})}
+function table(){document.querySelector('#btab tbody').innerHTML=rows.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+x.N+'</td><td>'+x.bp.toFixed(2)+'</td><td>'+(isFinite(x.bsfc)?x.bsfc.toFixed(3):'∞')+'</td><td>'+x.ebt.toFixed(1)+'</td><td>'+x.em.toFixed(1)+'</td></tr>'}).join('')}
+['b_w','b_n'].forEach(function(i){document.getElementById(i).oninput=bed});
+document.getElementById('b_take').onclick=function(){var e=bed();e.N=+document.getElementById('b_n').value;rows.push(e);table();plot();if(rows.length===5)CME.act('sim',UN,'bed5',1)};
+document.getElementById('b_clr').onclick=function(){rows=[];table();plot()};bed();plot();
+window.U4={eng:eng};
+
+/* ---------- Apply it ---------- */
+function rnd(a,b,s){return Math.round((a+Math.random()*(b-a))/s)*s}
+function fit(x,y){var n=x.length,sx=0,sy=0,sxy=0,sxx=0;for(var i=0;i<n;i++){sx+=x[i];sy+=y[i];sxy+=x[i]*y[i];sxx+=x[i]*x[i]}var m=(n*sxy-sx*sy)/(n*sxx-sx*sx);return{m:m,c:(sy-m*sx)/n}}
+function solveFull(o){var T=(o.W-o.S)*(o.Dd+o.d)/2,bp=2*Math.PI*o.N*T/60000,imep=o.a/o.l*o.k,Ar=Math.PI/4*o.D*o.D,ip=imep*1e5*o.L*Ar*(o.N/120)/1000,qf=o.mf/3600*o.CV;
+ return{T:T,bp:bp,imep:imep,ip:ip,fp:ip-bp,em:bp/ip*100,ebt:bp/qf*100,eit:ip/qf*100,bsfc:o.mf/bp,bmep:bp*1000/(o.L*Ar*o.N/120)/1e5}}
+function solveMorse(o){var ip=o.cut.reduce(function(s,b){return s+(o.all-b)},0),qf=o.mf/3600*o.CV;return{ip:ip,fp:ip-o.all,em:o.all/ip*100,ebt:o.all/qf*100,eit:ip/qf*100}}
+function solveHeat(o){var qf=o.mf*o.CV,bp=o.bp*60,cw=o.mw*4.187*o.dT,ex=(o.ma+o.mf)*o.cp*(o.Tex-o.Tr);return{qf:qf,bp:bp,cw:cw,ex:ex,un:qf-bp-cw-ex}}
+function solveWill(o){var f=fit(o.bp.slice(0,-1),o.mf.slice(0,-1)),fp=f.c/f.m,top=o.bp[o.bp.length-1];return{m:f.m,c:f.c,fp:fp,em:top/(top+fp)*100,top:top}}
+window.U4.solve={full:solveFull,morse:solveMorse,heat:solveHeat,willans:solveWill};
+var G=null;
+function gen(c){var o,a,t,l,w,tol;
+ if(c==='full'){o={D:rnd(.1,.25,.01),L:rnd(.12,.35,.01),N:rnd(300,1500,10),Dd:rnd(.6,1.4,.05),d:.02,W:0,S:rnd(40,120,5),a:rnd(3,6,.1),l:rnd(6,8,.1),k:rnd(6,12,.5),mf:0,CV:rnd(41000,44000,500)};
+  var Ar=Math.PI/4*o.D*o.D,ip0=o.a/o.l*o.k*1e5*o.L*Ar*o.N/120/1000,bp0=ip0*rnd(.72,.85,.01);o.W=Math.round(bp0*60000/(2*Math.PI*o.N)/((o.Dd+o.d)/2)+o.S);o.mf=+(ip0/rnd(.36,.42,.01)/o.CV*3600).toFixed(2);a=solveFull(o);
+  t='A single-cylinder four-stroke diesel engine (bore <b>'+o.D*1000+' mm</b>, stroke <b>'+(o.L*1000).toFixed(0)+' mm</b>) runs at <b>'+o.N+' rpm</b>. Rope brake: drum <b>'+o.Dd.toFixed(2)+' m</b>, rope 20 mm, dead load <b>'+o.W+' N</b>, spring balance <b>'+o.S+' N</b>. Indicator diagram: area <b>'+o.a.toFixed(1)+' cm²</b>, length <b>'+o.l.toFixed(1)+' cm</b>, spring <b>'+o.k+' bar/cm</b>. Fuel <b>'+o.mf+' kg/h</b>, CV <b>'+o.CV+' kJ/kg</b>. Find (1) the brake power and (2) the mechanical efficiency.';
+  l=['BP (kW)','η<sub>m</sub> (%)'];a.A=[a.bp,a.em];tol=[.01,.01];
+  w='T = (W − S)(D + d)/2 = '+a.T.toFixed(2)+' N·m · BP = '+a.bp.toFixed(3)+' kW · imep = '+a.imep.toFixed(3)+' bar · IP = '+a.ip.toFixed(3)+' kW · FP = '+a.fp.toFixed(3)+' kW · η<sub>m</sub> = '+a.em.toFixed(2)+' % · η<sub>bt</sub> = '+a.ebt.toFixed(2)+' % · η<sub>it</sub> = '+a.eit.toFixed(2)+' % · bsfc = '+a.bsfc.toFixed(4)+' kg/kWh · bmep = '+a.bmep.toFixed(2)+' bar'}
+ else if(c==='morse'){var all=rnd(20,60,.5),fpk=rnd(.8,2.5,.1);o={all:all,cut:[0,1,2,3].map(function(){return +(all-(all/4+fpk/4)*rnd(.95,1.05,.01)-0).toFixed(1)}),mf:rnd(6,18,.5),CV:44000};o.cut=o.cut.map(function(b){return +(b-0).toFixed(1)});a=solveMorse(o);
+  t='Morse test on a four-cylinder four-stroke petrol engine at constant speed: BP with all cylinders firing <b>'+o.all+' kW</b>; with cylinders 1–4 cut out in turn <b>'+o.cut.join(', ')+' kW</b>. Fuel <b>'+o.mf+' kg/h</b> of CV 44 000 kJ/kg. Find (1) the indicated power and (2) the mechanical efficiency.';
+  l=['IP (kW)','η<sub>m</sub> (%)'];a.A=[a.ip,a.em];tol=[.005,.01];
+  w='IP of each cylinder = BP − BP<sub>k</sub>: '+o.cut.map(function(b){return (o.all-b).toFixed(1)}).join(', ')+' kW · IP = '+a.ip.toFixed(2)+' kW · FP = '+a.fp.toFixed(2)+' kW · η<sub>m</sub> = '+a.em.toFixed(2)+' % · η<sub>bt</sub> = '+a.ebt.toFixed(2)+' % · η<sub>it</sub> = '+a.eit.toFixed(2)+' %'}
+ else if(c==='heat'){o={mf:rnd(.08,.2,.01),CV:rnd(42000,44000,500),bp:0,mw:rnd(6,14,.5),dT:rnd(25,45,.5),ma:rnd(3,6,.1),Tex:rnd(350,480,5),Tr:rnd(25,32,1),cp:1.05};o.bp=+(o.mf*o.CV/60*rnd(.26,.33,.01)).toFixed(1);a=solveHeat(o);
+  t='One-minute trial of a diesel engine at steady load: fuel <b>'+o.mf.toFixed(2)+' kg</b> (CV <b>'+o.CV+' kJ/kg</b>); BP <b>'+o.bp+' kW</b>; cooling water <b>'+o.mw+' kg/min</b> with temperature rise <b>'+o.dT+' K</b>; air <b>'+o.ma.toFixed(1)+' kg/min</b>; exhaust <b>'+o.Tex+' °C</b>; room <b>'+o.Tr+' °C</b>; c<sub>pg</sub> = 1.05, c<sub>w</sub> = 4.187 kJ/kg·K. Find (1) the heat carried by the exhaust and (2) the unaccounted loss, both in kJ/min.';
+  l=['Exhaust (kJ/min)','Unaccounted (kJ/min)'];a.A=[a.ex,a.un];tol=[.005,.03];
+  var pc=function(x){return (x/a.qf*100).toFixed(2)+' %'};w='Fuel '+a.qf.toFixed(1)+' kJ/min (100 %) · BP '+a.bp.toFixed(1)+' ('+pc(a.bp)+') · cooling water '+a.cw.toFixed(1)+' ('+pc(a.cw)+') · exhaust (ṁ<sub>a</sub> + ṁ<sub>f</sub>)c<sub>pg</sub>ΔT = '+a.ex.toFixed(1)+' ('+pc(a.ex)+') · unaccounted '+a.un.toFixed(1)+' ('+pc(a.un)+')'}
+ else{var fp=rnd(3,9,.1),m=rnd(.21,.27,.005),step=rnd(4,8,1),bp=[0,1,2,3,4,5].map(function(i){return i*step});o={bp:bp,mf:bp.map(function(b,i){var v=m*(b+fp)+(i===5?rnd(.3,.6,.05):rnd(-.03,.03,.01));return +v.toFixed(2)})};a=solveWill(o);
+  t='A diesel engine tested at constant speed gave:<div class="tw"><table class="st"><thead><tr><th>BP (kW)</th><th>Fuel (kg/h)</th></tr></thead><tbody>'+o.bp.map(function(b,i){return '<tr><td>'+b+'</td><td>'+o.mf[i].toFixed(2)+'</td></tr>'}).join('')+'</tbody></table></div>Fit the Willans line through the points up to '+o.bp[4]+' kW (the last point lies above the line). Find (1) the friction power and (2) the mechanical efficiency at '+a.top+' kW.';
+  l=['FP (kW)','η<sub>m</sub> (%)'];a.A=[a.fp,a.em];tol=[.04,.01];
+  w='Least-squares line through the first five points: ṁ<sub>f</sub> = '+a.c.toFixed(3)+' + '+a.m.toFixed(4)+' BP · at zero fuel BP = −'+a.fp.toFixed(2)+' kW, so FP = '+a.fp.toFixed(2)+' kW · IP at '+a.top+' kW = '+(a.top+a.fp).toFixed(2)+' kW · η<sub>m</sub> = '+a.em.toFixed(2)+' %. A graph read-off within ±4 % is accepted.'}
+ return{c:c,t:t,A:a.A,l:l,w:w,tol:tol}}
+document.getElementById('gnew').onclick=function(){G=gen(document.getElementById('gcyc').value);document.getElementById('gq').innerHTML='<p>'+G.t+'</p>';document.getElementById('l1').innerHTML=G.l[0];document.getElementById('l2').innerHTML=G.l[1];document.getElementById('gres').innerHTML='';document.getElementById('g1').value='';document.getElementById('g2').value=''};
+document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+document.getElementById('g1').value,+document.getElementById('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.tol[i]*Math.abs(G.A[i]),.05)});
+ document.getElementById('gres').innerHTML='<p>'+ok.map(function(k,i){return k?'<span class="ok">✔ '+G.l[i]+'</span>':'<span class="no">✘ '+G.l[i]+': expected '+G.A[i].toFixed(2)+'</span>'}).join(' · ')+'</p><p class="note">'+G.w+'</p>';
+ CME.act('apply',UN,G.c+Date.now().toString(36).slice(-4),ok[0]&&ok[1]?2:1)};
+
+/* ---------- Quiz ---------- */
+var Q=window.QUIZ4,box=document.getElementById('qbox'),bestK='te1_q4best';
+function showBest(){var b=CME.rd(bestK,null);document.getElementById('qbest').textContent=b==null?'Best: –':'Best game: '+b}showBest();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+document.getElementById('qgo').onclick=function(){var game=document.getElementById('qset').value==='game',idx=Q.map(function(_,i){return i});if(game)idx=shuffle(idx).slice(0,10);
+ var at=0,score=0,right=0,streak=0,log=[];
+ function show(){if(at>=idx.length)return end();var n=idx[at],q=Q[n];
+  box.innerHTML='<div class="card"><p class="qnum">Question '+(at+1)+' of '+idx.length+' · A'+(n+1)+' · '+q.s+' · '+q.k+(game?' · Score '+score:'')+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+'abcd'[i]+') '+CME.esc(o)+'</button><div class="why" hidden id="w'+i+'"></div>'}).join('')+'<p class="gamebar"><button class="btn" id="qn" type="button" hidden>Next ▶</button></p></div>';
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(box.dataset.lock)return;box.dataset.lock=1;var i=+b.dataset.i,ok=i===q.a;
+   if(ok){right++;streak++;score+=10+(streak>=3?5:0)}else streak=0;log.push({n:n,i:i,ok:ok});
+   box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');var w=document.getElementById('w'+j);w.hidden=false;w.innerHTML=(j===q.a?'✔ ':'✘ ')+CME.esc(q.w[j])});
+   var nb=document.getElementById('qn');nb.hidden=false;nb.focus();nb.onclick=function(){delete box.dataset.lock;at++;show()}}});
+  delete box.dataset.lock}
+ function end(){if(game){var b=CME.rd(bestK,null);if(b==null||score>b)CME.wr(bestK,score);showBest()}CME.act('quiz',UN,(game?'g':'all')+Date.now().toString(36),right);
+  box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
+ show()};
+})();
+</script></body></html>
