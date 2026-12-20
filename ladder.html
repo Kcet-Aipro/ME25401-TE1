@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><title>Exam Ladder | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="ladder-data.js"></script>
+<style>
+.fc{min-height:150px;cursor:pointer}.fc .back{border-top:2px dashed var(--rule);margin-top:12px;padding-top:10px}
+.fc .back p,.step p,.qbox p{margin:.4em 0}.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.bar{height:14px;background:#e6ebf5;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy)}
+.step{border-left:4px solid var(--navy);padding:6px 12px;margin:10px 0;background:#f7f9fc;border-radius:0 8px 8px 0}
+.done{background:#d7efe1;border:2px solid #2e7d4f}.co td,.co th{padding:4px 8px;text-align:left}
+table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--rule);padding:3px 6px;font-size:15px}
+</style></head><body><div id="top"></div><main id="main">
+<h1>Exam Ladder</h1>
+<p class="lede">Climb one rung a day: 10 Part B cards and one Part C problem, about 15 minutes. Cards you know come back later; cards you miss come back tomorrow.</p>
+<p class="ta">தினமும் ஒரு படி: 10 Part B cards + ஒரு Part C problem, சுமார் 15 நிமிடம். தெரிந்த card பிறகு வரும்; தவறிய card நாளை மீண்டும் வரும்.<span class="pend">Tamil under review</span></p>
+<p class="toc noprint"><a class="pill" href="#today">🏁 Today</a><a class="pill" href="#cards">🃏 Part B cards</a><a class="pill" href="#coach">🪜 Part C step coach</a><a class="pill" href="#co">🎯 CO meter</a></p>
+
+<section class="blk" id="today"><h2>🏁 Today's rung</h2><div class="card" id="tbox"></div></section>
+
+<section class="blk" id="cards"><h2>🃏 Part B cards (3 marks)</h2>
+<div class="card"><p class="gamebar"><label>Unit <select id="bu"></select></label><label>Show <select id="bm"><option value="due">Due today</option><option value="all">All cards in order</option></select></label><span class="pill" id="bcount"></span></p>
+<p class="note">Read the question, say or write your answer, then tap the card to check. Be honest with the three buttons: that is what makes the ladder work.</p></div>
+<div id="bpane"></div></section>
+
+<section class="blk" id="coach"><h2>🪜 Part C step coach (12 marks)</h2>
+<div class="card"><p class="gamebar"><label>Problem <select id="cp"></select></label><button class="btn alt" id="cl" type="button">🔊 Listen</button></p>
+<p class="note">Work each step on paper first. Then reveal the step and mark yourself. Full marks come from steps, units and the final answer, not from the answer alone.</p>
+<p class="ta">ஒவ்வொரு step-ஐயும் முதலில் paper-ல் எழுதுங்கள்; பிறகு reveal செய்து சரிபாருங்கள்.<span class="pend">Tamil under review</span></p></div>
+<div id="cpane"></div></section>
+
+<section class="blk" id="co"><h2>🎯 CO meter</h2><div class="card" id="cobox"></div>
+<p class="note">A card counts as learnt once you have marked it "Knew it" on three different days. A Part C step counts when you got it right on your last attempt. Everything stays on this phone.</p></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},RM=['','I','II','III','IV','V','VI'],D=window.LADDER,T=CME.today(),GAP=[0,1,3,7,16,35];
+var open=SITE.units.filter(function(u){return u.ready}).map(function(u){return u.n});
+var B=D.B.filter(function(c){return open.indexOf(c.u)>=0}),C=D.C.filter(function(c){return open.indexOf(c.u)>=0});
+function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});else setTimeout(function(){math(el)},300)}
+function plain(h){var d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').replace(/\\[()\[\]]/g,' ').replace(/[{}_^\\]/g,' ').replace(/\s+/g,' ')}
+function add(dt,n){var d=new Date(dt+'T00:00:00');d.setDate(d.getDate()+n);return CME.ymd(d)}
+var LB=CME.rd('te1_lb',{}),SC=CME.rd('te1_sc',{}),DY=CME.rd('te1_lday',{});
+function day(){if(DY.d!==T)DY={d:T,b:0,c:0};return DY}
+function key(c){return 'u'+c.u+'b'+c.n}
+function cos(c){var r=CME.coOf(c.u,c.s);if(r.length)return r;var all={};SCHEDULE.filter(function(x){return x.u===RM[c.u]&&x.t==='Lecture'}).forEach(function(x){(x.co.match(/CO\d/g)||[]).forEach(function(k){all[k]=1})});return Object.keys(all)}
+/* ---- Today ---- */
+function today(){var d=day(),ok=d.b>=10&&d.c>=1,st=CME.rd('te1_lstreak',{n:0,last:''});
+ if(ok&&st.last!==T){st.n=(st.last===add(T,-1)?st.n:0)+1;st.last=T;CME.wr('te1_lstreak',st);CME.act('ladder','all',T)}
+ $('tbox').className='card'+(ok?' done':'');
+ $('tbox').innerHTML=(ok?'<p><b>✔ Done for today.</b> Put the phone down; the ladder will be here tomorrow.</p>':'<p><b>Today:</b> '+Math.min(d.b,10)+' / 10 cards · '+Math.min(d.c,1)+' / 1 Part C problem</p>')+
+ '<div class="bar" aria-hidden="true"><i style="width:'+Math.round((Math.min(d.b,10)/10*0.7+Math.min(d.c,1)*0.3)*100)+'%"></i></div><p class="note">Streak: '+(st.last===T||st.last===add(T,-1)?st.n:0)+' day(s). Short of time on the bus? Do 5 cards now and 5 later.</p>'}
+/* ---- Cards ---- */
+['all'].concat(open).forEach(function(n){$('bu').insertAdjacentHTML('beforeend','<option value="'+n+'">'+(n==='all'?'All open units':'Unit '+RM[n])+'</option>')});
+var Q=[],qi=0;
+function due(c){var e=LB[key(c)];return !e||e.d<=T}
+function build(){var u=$('bu').value,m=$('bm').value;Q=B.filter(function(c){return u==='all'||c.u===+u});if(m==='due')Q=Q.filter(due).sort(function(a,b){return((LB[key(a)]||{}).d||'')<((LB[key(b)]||{}).d||'')?-1:1});qi=0;card()}
+function card(){$('bcount').textContent=Q.length?('Card '+(qi+1)+' of '+Q.length):'Nothing due';
+ if(!Q.length){$('bpane').innerHTML='<div class="card done"><p><b>No cards due here.</b> Choose "All cards in order" to read ahead, or try a Part C problem.</p></div>';return}
+ var c=Q[qi],e=LB[key(c)]||{b:0};
+ $('bpane').innerHTML='<div class="card fc" id="fc" tabindex="0" role="button" aria-label="Tap to show the answer"><p class="qnum">Unit '+RM[c.u]+' · B'+c.n+(c.s?' · '+c.s:'')+' · box '+e.b+'/5</p><p><b>'+c.q+'</b></p><div class="back" hidden id="bk">'+c.a+'</div><p class="note" id="tap">Tap to check your answer</p></div>'+
+ '<p class="gamebar"><button class="btn alt" id="bl" type="button">🔊 Listen</button><span id="rate" hidden><button class="btn alt" data-r="0" type="button">✘ Again</button> <button class="btn alt" data-r="1" type="button">~ Hard</button> <button class="btn" data-r="2" type="button">✔ Knew it</button></span></p>';
+ math($('bpane'));
+ var flip=function(){$('bk').hidden=false;$('tap').hidden=true;$('rate').hidden=false};
+ $('fc').onclick=flip;$('fc').onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip()}};
+ $('bl').onclick=function(){CME.sayNote(CME.say(plain(c.q)+'. '+($('bk').hidden?'':plain(c.a))))};
+ $('rate').querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){var r=+b.dataset.r,x=LB[key(c)]||{b:0,k:[]};
+  x.b=r===0?0:r===1?Math.max(1,x.b):Math.min(5,x.b+1);x.d=add(T,r===0?1:GAP[x.b]);x.k=x.k||[];if(r===2&&x.k.indexOf(T)<0)x.k=x.k.concat(T).slice(-5);
+  LB[key(c)]=x;CME.wr('te1_lb',LB);var d=day();d.b++;CME.wr('te1_lday',d);CME.act('cardB',c.u,'B'+c.n);
+  if($('bm').value==='due'&&r===2){Q.splice(qi,1);if(qi>=Q.length)qi=0}else{qi=(qi+1)%Q.length}card();today();meter()}})}
+$('bu').onchange=build;$('bm').onchange=build;
+/* ---- Step coach ---- */
+C.forEach(function(c,i){$('cp').insertAdjacentHTML('beforeend','<option value="'+i+'">Unit '+RM[c.u]+' · C'+c.n+' — '+CME.esc(c.t)+((SC['u'+c.u+'c'+c.n]||{}).best!=null?' ✔':'')+'</option>')});
+var cur=null,got=[];
+function prob(){var c=C[+$('cp').value];if(!c){$('cpane').innerHTML='<p class="note">Part C problems appear here as units open.</p>';return}cur=c;got=c.st.map(function(){return null});
+ $('cpane').innerHTML='<div class="card qbox"><p class="qnum">Unit '+RM[c.u]+' · C'+c.n+(c.s?' · '+c.s:'')+'</p>'+c.q+c.g+'</div><div id="steps"></div><div id="cend"></div>';math($('cpane'));step(0)}
+function step(k){var c=cur,s=$('steps');if(k>=c.st.length){fin();return}
+ s.insertAdjacentHTML('beforeend','<div class="step" id="st'+k+'"><p class="gamebar"><b>Step '+(k+1)+' of '+c.st.length+'</b> <button class="btn alt" type="button" id="rv'+k+'">Show this step</button></p><div id="sb'+k+'" hidden>'+c.st[k]+'<p class="gamebar">Did you get it? <button class="btn alt" data-g="0" type="button">✘ Missed</button> <button class="btn" data-g="1" type="button">✔ Got it</button></p></div></div>');
+ math($('sb'+k));$('rv'+k).onclick=function(){$('sb'+k).hidden=false;this.hidden=true};
+ $('sb'+k).querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){got[k]=+b.dataset.g;this.parentNode.innerHTML=got[k]?'<span class="ok">✔ Got it</span>':'<span class="no">✘ Missed — read it once more</span>';step(k+1)}})}
+function fin(){var c=cur,n=got.filter(function(x){return x}).length,k='u'+c.u+'c'+c.n,o=SC[k]||{};o.last=got;o.best=Math.max(o.best||0,n);o.t=T;SC[k]=o;CME.wr('te1_sc',SC);
+ var d=day();d.c++;CME.wr('te1_lday',d);CME.act('stepC',c.u,'C'+c.n,n);
+ $('cend').innerHTML='<div class="card"><p class="qnum">Final answers — check yours</p>'+c.a+'<p><b>You got '+n+' of '+c.st.length+' steps.</b> '+(n===c.st.length?'Exam-ready on this one. 🎉':'Redo the missed steps on paper tomorrow; the coach will remember.')+'</p></div>';math($('cend'));today();meter()}
+$('cp').onchange=prob;$('cl').onclick=function(){if(cur)CME.sayNote(CME.say(plain(cur.q)))};
+/* ---- CO meter ---- */
+function meter(){var A={};function put(cs,v,w){cs.forEach(function(k){var o=A[k]=A[k]||[0,0];o[0]+=v;o[1]+=w})}
+ B.forEach(function(c){var e=LB[key(c)]||{};put(cos(c),(e.k||[]).length>=3?1:((e.k||[]).length/3),1)});
+ C.forEach(function(c){var o=SC['u'+c.u+'c'+c.n],L=o&&o.last?o.last:[];put(cos(c),L.filter(function(x){return x}).length/c.st.length*2,2)});
+ var ks=Object.keys(A).sort();$('cobox').innerHTML=ks.length?'<table class="co"><tr><th>Outcome</th><th style="width:55%">Progress</th><th>%</th></tr>'+ks.map(function(k){var p=Math.round(A[k][0]/A[k][1]*100);return '<tr><td><b>'+k+'</b></td><td><div class="bar"><i style="width:'+p+'%"></i></div></td><td>'+p+'</td></tr>'}).join('')+'</table>':'<p class="note">No units open yet.</p>'}
+build();prob();today();meter();
+})();
+</script>
+</main><footer id="foot"></footer></body></html>
