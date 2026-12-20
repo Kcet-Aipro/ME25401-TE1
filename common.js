@@ -72,6 +72,10 @@ CME.actFlush=function(force){var p=CME.prof();if(!p.reg||!p.code||!(force||CME.r
 CME.use=function(){if(!CME.rd('te1_auto',0))return;var p=CME.prof();if(!p.reg||!p.code)return;var g=((location.pathname.split('/').pop()||'home').replace(/\.html$/,'').replace(/[0-9]+$/,'').replace(/[^a-z0-9]/gi,'').slice(0,16))||'home',t=CME.ymd(new Date()),d=CME.rd('te1_use',{});if(d.day!==t)d={day:t};if(d[g])return;d[g]=1;CME.wr('te1_use',d);var v=CME.rd('te1_dev','');if(!v){v=Math.random().toString(36).slice(2,12);CME.wr('te1_dev',v)}CME.api('use',{dev:v,grp:g})};
 /* My mistakes: wrong quiz answers stay on this device until answered right twice in a row. */
 CME.qlog=function(u,n,ok){var m=CME.rd('te1_mist',{}),k=u+':'+n,e=m[k];if(!ok){m[k]={u:u,n:n,w:(e?e.w:0)+1,r:0,t:CME.today()}}else if(e){e.r++;if(e.r>=2){delete m[k];CME.wr('te1_mclr',CME.rd('te1_mclr',0)+1)}}CME.wr('te1_mist',m)};
+/* XP and levels: a small reward on this device for showing up and practising. Not used for marks. */
+CME.LV=[[0,'🔥 Spark'],[100,'⚙️ Piston'],[250,'🔩 Crankshaft'],[500,'🌀 Turbine'],[900,'✈️ Jet'],[1400,'🚀 Rocket']];
+CME.xp=function(n){var x=CME.rd('te1_xp',0)+(n||0);if(n)CME.wr('te1_xp',x);return x};
+CME.level=function(x){x=x==null?CME.xp():x;var L=CME.LV,i=0;while(i<L.length-1&&x>=L[i+1][0])i++;return{name:L[i][1],next:L[i+1]?L[i+1][0]:null,from:L[i][0]}};
 CME.QZ=function(u){return window['QUIZ'+u]||[]};
 CME.coOf=function(u,s){var L=SCHEDULE.filter(function(x){return x.u===RM[u]&&x.t==='Lecture'}),i=+String(s||'').replace(/\D/g,'')-1,x=L[i];return x?(x.co.match(/CO\d/g)||[]):[]};
 
@@ -100,7 +104,7 @@ var nav='<nav class="nav" aria-label="Sections">'+G.map(function(g,i){if(typeof 
 document.addEventListener('DOMContentLoaded',function(){
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ddb');document.querySelectorAll('.ddb').forEach(function(x){var p=document.getElementById(x.getAttribute('aria-controls')),open=x===b&&x.getAttribute('aria-expanded')!=='true';x.setAttribute('aria-expanded',open);p.hidden=!open;if(open){var nb=document.querySelector('.nav').getBoundingClientRect();if(window.innerWidth<=640){p.style.top=nb.bottom+'px'}else p.style.top=''}})});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ddb[aria-expanded=true]').forEach(function(x){x.setAttribute('aria-expanded',false);document.getElementById(x.getAttribute('aria-controls')).hidden=true;x.focus()})});
- try{var dd=CME.rd('te1_days',[]),td=CME.ymd(new Date());if(dd.indexOf(td)<0){dd.push(td);CME.wr('te1_days',dd.slice(-60))}}catch(e){}try{CME.use()}catch(e){}
+ try{var dd=CME.rd('te1_days',[]),td=CME.ymd(new Date());if(dd.indexOf(td)<0){dd.push(td);CME.wr('te1_days',dd.slice(-200))}}catch(e){}try{CME.use()}catch(e){}
  var h=document.getElementById('top');if(h)h.innerHTML='<a class="skip" href="#main">Skip to content</a><div class="kb"><a href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a></div>'+nav;
  var la=document.getElementById('lisall');if(la)la.onclick=function(){CME.listenPage()};
  var tb=document.getElementById('tatog');if(tb){var tp=function(){var on=!document.documentElement.classList.contains('no-ta');tb.setAttribute('aria-pressed',on);tb.textContent='தமிழ்: '+(on?'ON':'OFF')};tp();tb.onclick=function(){var off=document.documentElement.classList.toggle('no-ta');CME.wr('te1_ta',off?0:1);tp()}}
