@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><title>Exit survey | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>[hidden]{display:none!important}.rate button{min-width:46px}</style></head><body><div id="top"></div><main id="main">
+<h1>Exit survey</h1>
+<p class="lede">Right after IAT 1, IAT 2 and the end of the course, tell us honestly how able you feel for each course outcome. It takes 2 minutes and is never used for your marks.</p>
+<p class="ta">ஒவ்வொரு test முடிந்ததும், ஒவ்வொரு course outcome-லும் உங்களுக்கு எவ்வளவு திறமை வந்திருக்கிறது என்று நேர்மையாகச் சொல்லுங்கள். இது marks-க்கு அல்ல.<span class="pend">Tamil under review</span></p>
+<div class="card"><p class="gamebar"><label>Survey after <select id="tst"><option>IAT 1</option><option>IAT 2</option><option>Course end</option></select></label></p>
+<p class="note">1 = not at all able · 3 = able with help · 5 = fully able on my own</p><div id="cos"></div>
+<p class="gamebar"><button class="btn" type="button" id="snd">Send survey</button><span id="msg" class="note"></span></p></div>
+<script>
+(function(){
+var CO=[['CO1','Explain the basic principles of thermodynamics, air standard cycles, vapour power cycles, IC engines, gas turbines and jet propulsion systems.'],
+['CO2','Apply thermodynamic laws to solve problems related to power cycles and performance of IC engines and gas turbines.'],
+['CO3','Analyse and compare the performance of air standard cycles, vapour power cycles, IC engines and gas turbine cycles including improvement methods.'],
+['CO4','Demonstrate testing and performance evaluation of IC engines and understand the working of engine auxiliary systems.']];
+var $=function(i){return document.getElementById(i)},R={},DONE=CME.rd('te1_survey',{});
+function draw(){var t=$('tst').value;R={};$('cos').innerHTML=DONE[t]?'<p><b>✔ You have sent the '+t+' survey.</b> Thank you.</p>':CO.map(function(c){return '<div class="card"><p><b>'+c[0]+'.</b> '+c[1]+'</p><p class="gamebar rate" data-co="'+c[0]+'">'+[1,2,3,4,5].map(function(v){return '<button type="button" class="btn alt" data-v="'+v+'" aria-pressed="false">'+v+'</button>'}).join('')+'</p></div>'}).join('');
+ $('snd').hidden=!!DONE[t];
+ $('cos').querySelectorAll('[data-co]').forEach(function(g){g.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){R[g.dataset.co]=+b.dataset.v;g.querySelectorAll('[data-v]').forEach(function(x){x.className='btn'+(x===b?'':' alt');x.setAttribute('aria-pressed',x===b)})}})})}
+$('tst').onchange=draw;draw();
+$('snd').onclick=function(){var t=$('tst').value;if(Object.keys(R).length<CO.length){$('msg').textContent='Rate all four outcomes first.';return}var p=CME.prof();
+ if(!p.reg||!p.code){$('msg').innerHTML='Join the register once on <a href="progress.html">My progress</a>, then send.';return}
+ $('msg').textContent='Sending…';CME.api('survey',{test:t,r:R}).then(function(r){if(r&&r.ok){DONE[t]=CME.today();CME.wr('te1_survey',DONE);draw();$('msg').textContent='✔ Sent. Thank you.'}else $('msg').textContent=CME.apiMsg?CME.apiMsg(r.error):'Could not send. Try again.'})};
+})();
+</script>
+</main><footer id="foot"></footer></body></html>

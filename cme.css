@@ -75,3 +75,7 @@ main section[id]{scroll-margin-top:var(--hdr,110px)}
 /* Phone fit (20 Dec 2026 audit): long dropdowns wrap inside the screen; the Listen and Tamil toggles meet the 40 px tap size. */
 .gamebar>label{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%;min-width:0}.gamebar select{min-width:0;max-width:100%;text-overflow:ellipsis}
 .tatog{min-height:40px}
+/* Slim phone header (20 Dec 2026): smaller banner, menu in one row that scrolls sideways; dropdowns still open full width. */
+@media(max-width:640px){.kb{padding:4px 8px}.kb img{width:auto;max-width:100%;max-height:54px}
+.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;position:sticky;top:0}
+.nav>*{flex:0 0 auto}.nav button.tatog{margin:6px 4px;padding:4px 10px;font-size:13px}}
