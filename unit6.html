@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><head><title>Unit VI: Gas Turbines and Jet Propulsion | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="unit6-quiz.js"></script>
+<style>
+:root{--c:#7a3fb0;--t:#f1e8fa}
+.toc a{display:inline-block;margin:3px 6px 3px 0}
+.cv{width:100%;max-width:520px;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps li{margin:4px 0}.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.why{font-size:14px;margin:2px 0 8px 6px}.qnum{font-weight:700;color:#6b7280}
+.st td,.st th{padding:4px 8px;text-align:right}.st td:first-child{text-align:left}
+.dn{display:flex;gap:8px;align-items:center;margin-top:8px}
+textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);border-radius:8px;padding:8px}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px}.sl label{display:flex;justify-content:space-between;gap:8px;align-items:center}.sl input[type=range]{flex:1}
+@media print{#top,.nav,.noprint,footer{display:none}details.s{break-inside:avoid}}
+</style></head><body><div id="top"></div><main id="main">
+<h1>Unit VI: Gas Turbines and Jet Propulsion</h1>
+<p class="lede">Gas turbine plant; Brayton cycle; optimum pressure ratio; real cycle; regeneration, intercooling and reheat; jet propulsion; turbojet, turboprop and turbofan. 9 sessions and a slip test · CO3, CO4.</p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#brayton">🔥 Brayton simulator</a><a class="pill" href="#jet">✈️ Jet engine simulator</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+
+<section class="gc" aria-label="Golden Circle">
+<div class="why"><h3>Why</h3><p>Every aircraft you see, every peak-load power station and every naval ship runs on a gas turbine. Engine makers, airlines, power utilities and the defence services all hire engineers who can read a Brayton cycle and an engine test sheet.</p><p class="ta">வானில் பறக்கும் ஒவ்வொரு விமானமும், peak-load power station-களும், கப்பல்களும் gas turbine-ல் ஓடுகின்றன. Brayton cycle புரிந்த engineer-களை airline, power, defence துறைகள் தேடுகின்றன.<span class="pend">Tamil under review</span></p></div>
+<div class="how"><h3>How</h3><p>Squeeze air, heat it at constant pressure, let it expand through a turbine. The turbine pays for the compressor; what is left becomes shaft power (power plant) or a fast jet (aircraft).</p><p class="ta">Air-ஐ அழுத்து, constant pressure-ல் சூடாக்கு, turbine-ல் விரிவடைய விடு. Compressor-க்கு turbine பணம் கட்டுகிறது; மீதி shaft power அல்லது வேகமான jet ஆகிறது.<span class="pend">Tamil under review</span></p></div>
+<div class="what"><h3>What</h3><p>Open and closed cycles; Brayton efficiency and work ratio; optimum pressure ratio; component efficiencies; regeneration, intercooling, reheat; thrust and efficiencies; turbojet, turboprop, turbofan.</p><p class="ta">Open, closed cycle; Brayton efficiency, work ratio; optimum pressure ratio; regeneration, intercooling, reheat; thrust; turbojet, turboprop, turbofan.<span class="pend">Tamil under review</span></p></div>
+</section>
+
+<section class="blk" id="path"><h2>🗺️ Today's path</h2>
+<p class="note">Open your session. Each one runs the same way: <b>sketch first → worked example → you try → reflect</b>. Tick "Done" when you finish.</p>
+<div id="sess"></div></section>
+
+<section class="blk" id="map"><h2>🧠 Concept map</h2>
+<div class="cm">
+<div class="b"><h4>1. Plant</h4><ul><li>Compressor → combustor → turbine on one shaft</li><li>Open: exhaust to air · Closed: heater and cooler</li><li>Air–fuel 60:1 to protect blades</li></ul></div>
+<div class="b"><h4>2. Ideal Brayton</h4><ul><li>Two isentropic, two constant-pressure</li><li>η = 1 − 1/x, x = rp<sup>0.2857</sup></li><li>Work ratio = 1 − x/t, t = T3/T1</li></ul></div>
+<div class="b"><h4>3. Optimum and real cycle</h4><ul><li>Maximum work: x = √t (T2 = T4)</li><li>Real: x<sub>opt</sub> = √(tη<sub>C</sub>η<sub>T</sub>)</li><li>Efficiency now peaks with rp</li></ul></div>
+<div class="b"><h4>4. Modifications</h4><ul><li>Regeneration: same work, less fuel (needs T4 &gt; T2)</li><li>Intercooling: less compressor work</li><li>Reheat: more turbine work</li></ul></div>
+<div class="b"><h4>5. Jet propulsion</h4><ul><li>F = ṁ[(1 + f)u<sub>j</sub> − u]</li><li>η<sub>p</sub> = 2u/(u + u<sub>j</sub>)</li><li>η<sub>o</sub> = η<sub>p</sub> × η<sub>th</sub></li></ul></div>
+<div class="b"><h4>6. Engines</h4><ul><li>Turbojet: all thrust from the jet</li><li>Turboprop: propeller, short haul</li><li>Turbofan: bypass air, low noise and TSFC</li></ul></div>
+</div></section>
+
+<section class="blk" id="brayton"><h2>🔥 Brayton simulator: build your own gas turbine</h2>
+<p>Set the cycle, switch on the modifications and watch the T–s diagram, the work and the efficiency change. In the small chart the orange line is your pressure ratio and the orange triangle marks the pressure ratio for maximum work.</p>
+<div class="card"><div class="sl">
+<label>Pressure ratio r<sub>p</sub> <input type="range" id="b_rp" min="2" max="30" step="0.5" value="9"><b id="o_rp"></b></label>
+<label>T<sub>max</sub> (K) <input type="range" id="b_t3" min="900" max="1700" step="10" value="1200"><b id="o_t3"></b></label>
+<label>η<sub>C</sub> (%) <input type="range" id="b_ec" min="70" max="100" step="1" value="100"><b id="o_ec"></b></label>
+<label>η<sub>T</sub> (%) <input type="range" id="b_et" min="70" max="100" step="1" value="100"><b id="o_et"></b></label>
+<label>Regenerator ε <input type="range" id="b_eps" min="0" max="1" step="0.05" value="0"><b id="o_eps"></b></label>
+<label>Intercooling <input type="checkbox" id="b_ic"></label><label>Reheat <input type="checkbox" id="b_rh"></label></div>
+<p class="gamebar noprint"><button class="btn alt" type="button" data-pre="a">Simple (C19 a)</button><button class="btn alt" type="button" data-pre="b">+ regenerator (b)</button><button class="btn alt" type="button" data-pre="f">IC + RH + regen (f)</button><button class="btn alt" type="button" data-pre="r">Real (C16)</button></p>
+<div class="two"><canvas class="cv" id="cts" width="520" height="340" aria-label="T–s diagram"></canvas><div><div class="res" id="bout"></div><canvas class="cv" id="ceta" width="520" height="200" aria-label="Efficiency against pressure ratio" style="margin-top:8px"></canvas></div></div></div></section>
+
+<section class="blk" id="jet"><h2>✈️ Jet engine simulator: turbojet or turbofan?</h2>
+<p>Core air 40 kg/s. Change the flight speed, the jet speed and the bypass ratio (0 = turbojet). See why airliners carry huge fans.</p>
+<div class="card"><div class="sl">
+<label>Flight speed u (m/s) <input type="range" id="j_u" min="100" max="300" step="5" value="230"><b id="o_u"></b></label>
+<label>Core jet u<sub>j</sub> (m/s) <input type="range" id="j_uj" min="300" max="1000" step="10" value="550"><b id="o_uj"></b></label>
+<label>Bypass ratio <input type="range" id="j_b" min="0" max="12" step="0.5" value="5"><b id="o_b"></b></label>
+<label>Fan jet u<sub>f</sub> (m/s) <input type="range" id="j_uf" min="200" max="500" step="5" value="300"><b id="o_uf"></b></label></div>
+<div class="two"><canvas class="cv" id="cjet" width="520" height="260" aria-label="Engine and thrust"></canvas><div class="res" id="jout"></div></div></div></section>
+
+<section class="blk" id="apply"><h2>🧮 Apply it: problem generator</h2>
+<p>A new problem every time. Work it on paper, enter your two answers, then check. The full working opens after you try. Take c<sub>p</sub> 1.005 kJ/kg·K and γ 1.4.</p>
+<div class="card"><p class="gamebar noprint"><select id="gcyc" aria-label="Problem type"><option value="ideal">Ideal Brayton (C11, C15)</option><option value="opt">Real cycle, optimum rp (C16)</option><option value="regen">Real cycle with regenerator (C18)</option><option value="thrust">Jet thrust and efficiencies (C20)</option><option value="tj">Ideal turbojet (C21)</option></select><button class="btn" id="gnew" type="button">New problem</button></p>
+<p id="gq"></p>
+<p class="gamebar"><label><span id="l1">Answer 1</span> <input type="number" id="g1" step="0.001" style="width:7em"></label><label><span id="l2">Answer 2</span> <input type="number" id="g2" step="0.01" style="width:7em"></label><button class="btn" id="gchk" type="button">Check</button></p>
+<div id="gres"></div></div></section>
+
+<section class="blk" id="quiz"><h2>🎮 Quiz: GATE/ESE practice (30 questions)</h2>
+<p>Every option has a reason: read why the wrong ones are wrong too. <b>Game mode</b>: 10 random questions, +10 for each right answer, +5 streak bonus from the third right answer in a row.</p>
+<p class="gamebar noprint"><select id="qset" aria-label="Question set"><option value="game">Game: 10 random</option><option value="all">All 30 in order</option></select><button class="btn" id="qgo" type="button">Start</button><span class="pill" id="qbest"></span></p>
+<div id="qbox"></div></section>
+
+<section class="blk" id="rev"><h2>📄 Revision sheet</h2>
+<p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
+<div class="tw"><table><thead><tr><th>Item</th><th>Relation</th></tr></thead><tbody>
+<tr><td>Ideal Brayton</td><td>x = r<sub>p</sub><sup>0.2857</sup> · T<sub>2</sub> = xT<sub>1</sub>, T<sub>4</sub> = T<sub>3</sub>/x · η = 1 − 1/x · work ratio = 1 − x/t</td></tr>
+<tr><td>Maximum work</td><td>x = √t, r<sub>p</sub> = t<sup>1.75</sup> · w<sub>max</sub> = c<sub>p</sub>T<sub>1</sub>(√t − 1)² · η = 1 − 1/√t</td></tr>
+<tr><td>Real cycle</td><td>T<sub>2</sub> = T<sub>1</sub> + T<sub>1</sub>(x − 1)/η<sub>C</sub> · T<sub>4</sub> = T<sub>3</sub> − η<sub>T</sub>T<sub>3</sub>(1 − 1/x) · x<sub>opt</sub> = √(tη<sub>C</sub>η<sub>T</sub>)</td></tr>
+<tr><td>Regenerator</td><td>ε = (T<sub>5</sub> − T<sub>2</sub>)/(T<sub>4</sub> − T<sub>2</sub>) · q<sub>s</sub> = c<sub>p</sub>(T<sub>3</sub> − T<sub>5</sub>) · ideal perfect: η = 1 − x/t</td></tr>
+<tr><td>Intercooling, reheat</td><td>p<sub>i</sub> = √(p<sub>1</sub>p<sub>2</sub>) · equal ratio √r<sub>p</sub> per stage</td></tr>
+<tr><td>Jet</td><td>F = ṁ[(1 + f)u<sub>j</sub> − u] · TP = Fu · η<sub>p</sub> = 2u/(u + u<sub>j</sub>) · η<sub>o</sub> = Fu/(ṁ<sub>f</sub>CV) · TSFC = ṁ<sub>f</sub>/F</td></tr>
+<tr><td>Turbojet</td><td>T<sub>2</sub> = T<sub>a</sub> + u²/(2c<sub>p</sub>) · w<sub>T</sub> = w<sub>C</sub> · u<sub>j</sub> = √(2c<sub>p</sub>(T<sub>5</sub> − T<sub>6</sub>)) · F/ṁ = u<sub>j</sub> − u</td></tr>
+</tbody></table></div>
+<ul class="steps"><li><b>Sketch list:</b> open and closed cycle plants, Brayton p–v and T–s, regenerative layout, intercooled and reheat T–s, turbojet with stations, turboprop, turbofan.</li></ul></section>
+
+<section class="blk" id="drive"><h2>📁 Materials (Google Drive, view only)</h2>
+<p>Q&amp;A bank, slide deck and the cycle calculator used in S66.</p>
+<p><a class="btn" href="https://drive.google.com/file/d/16RuKXxKTDW5mjt_oehSJ2HNVQgfk-nMz/view" target="_blank" rel="noopener">📘 Q&amp;A bank (PDF)</a><a class="btn" href="https://drive.google.com/file/d/1qi7XyE-ISyKIXu4fLpCpN_xnrQZdDmV6/view" target="_blank" rel="noopener">📊 Slide deck</a><a class="btn" href="https://drive.google.com/file/d/1yoNWNql4huuq-Nl5ouSHl31q4Nxi_pK4/view" target="_blank" rel="noopener">🧮 Cycle calculator</a><a class="btn alt" href="https://drive.google.com/drive/folders/1ZFqsj-b8nB5yWeT7dYHVPAihTL1xNFHQ" target="_blank" rel="noopener">Unit VI folder</a></p>
+<p class="note">NPTEL (from the syllabus): <a href="https://onlinecourses.nptel.ac.in/noc25_me36/preview" target="_blank" rel="noopener">noc25_me36</a> · <a href="https://onlinecourses.nptel.ac.in/noc24_me03/preview" target="_blank" rel="noopener">noc24_me03</a></p></section>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+var UN=6,KEYP='u6s';
+var P={
+58:{b:"A1–A4 · B1–B4 · C1",aim:"Gas turbine plant: components, open and closed cycles, uses.",ta:"Gas turbine plant: பாகங்கள், open, closed cycle, பயன்கள்.",st:["Sketch: open and closed cycle plants.","Make the open vs closed table in pairs.","Try: A1–A4."],r:"Why do aircraft never use the closed cycle?"},
+59:{b:"A5–A9 · B5–B8 · C2, C11–C13",aim:"Ideal Brayton cycle: efficiency and work ratio.",ta:"Ideal Brayton cycle: efficiency, work ratio.",st:["Sketch: p–v and T–s of the Brayton cycle.","Worked: C11 (Anna University).","Try: Brayton simulator, simple cycle; then C12."],r:"Why is the work ratio of a gas turbine so much lower than a steam plant's?"},
+60:{b:"A10, A11 · B9 · C3, C14, C15",aim:"Optimum pressure ratio for maximum work.",ta:"அதிகபட்ச work-க்கான optimum pressure ratio.",st:["Derive x = √t (C3).","Worked: C15 (NPTEL).","Try: move r<sub>p</sub> in the simulator and find the peak of work."],r:"Why do we not run the plant at the pressure ratio of highest efficiency?"},
+61:{b:"A12–A14 · B10, B11 · C4, C16",aim:"Real cycle: compressor and turbine efficiencies.",ta:"Real cycle: compressor, turbine efficiency.",st:["Sketch: real T–s with 2s, 4s points.","Worked: C16 (NPTEL).","Try: Apply-it, real cycle optimum."],r:"Which hurts more, a poor compressor or a poor turbine? Test it in the simulator."},
+62:{b:"A15–A17 · B12–B14 · C5, C17, C18",aim:"Regeneration.",ta:"Regeneration.",st:["Sketch: regenerative layout and T–s.","Worked: C18.","Try: regenerator ε in the simulator; raise r<sub>p</sub> until it stops helping."],r:"At what pressure ratio does the regenerator become useless, and why?"},
+63:{b:"A18–A20 · B15–B17 · C6, C19",aim:"Intercooling, reheat and their combination.",ta:"Intercooling, reheat, இரண்டும் சேர்ந்து.",st:["Fill the C19 table with the simulator buttons.","Discuss: which change raises work, which raises efficiency?","Try: A18–A20."],r:"Why are intercooling and reheat almost always used with a regenerator?"},
+64:{b:"A21–A25 · B18–B22 · C7, C8, C20",aim:"Jet propulsion: principle, thrust, efficiencies; IC-engine-driven propulsion.",ta:"Jet propulsion: தத்துவம், thrust, efficiency; IC engine propulsion.",st:["Derive F and η<sub>p</sub> (C7).","Worked: C20.","Try: Apply-it, jet thrust. Assignment 6 issued."],r:"If η<sub>p</sub> is 100 % when u<sub>j</sub> = u, why is no engine built that way?"},
+65:{b:"A26–A30 · B23–B26 · C9, C10, C21, C22",aim:"Turbojet, turboprop and turbofan engines.",ta:"Turbojet, turboprop, turbofan engine-கள்.",st:["Sketch: turbojet with stations a–6.","Worked: C21; then C22 in the jet simulator.","Try: compare the three engines in a table."],r:"Which engine would you choose for a 300 km flight from Chennai to Madurai, and why?"},
+66:{b:"Section 7 · cycle calculator",aim:"Programming activities: Brayton and turbojet models; comparative report brief; revision.",ta:"Programming activity: Brayton, turbojet model; report; revision.",st:["Open the cycle calculator (Materials) or run the Python in Section 7.","Plot η against r<sub>p</sub> for ideal, real and real + regen.","Write the comparative report brief."],r:"What did the plot show that the formula alone did not?"},
+67:{b:"Part A and Part B",aim:"Slip Test 6: basics, definitions and freehand sketches.",ta:"Slip Test 6: அடிப்படை, definition, sketch.",st:["Revise with the revision sheet below.","Play the quiz in game mode twice.","Practise the sketches in the revision sheet."],r:"After the test: which question will you redo, and how?"}};
+var T=CME.today(),DN=CME.done(),h='';
+SCHEDULE.filter(function(s){return CME.unitOf(s.n)===UN}).forEach(function(s){var p=P[s.n];if(!p)return;var k=KEYP+s.n,open=s.d===T;
+h+='<details class="s" id="s'+s.n+'"'+(open?' open':'')+'><summary><span class="chip">S'+s.n+'</span>'+CME.fmt(s.d)+(s.p?' · '+s.p:'')+' — '+CME.esc(s.topic)+(DN[k]?' ✅':'')+'</summary><div class="in"><p><b>Aim:</b> '+p.aim+'</p><p class="ta">'+p.ta+'</p><ol class="steps">'+p.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="note">Activity: '+CME.esc(s.act)+(s.asg?' · <b>'+CME.esc(s.asg)+'</b>':'')+'<br>Bank: '+p.b+(s.t==='Lecture'?' · <a href="#quiz">quiz</a>':'')+'</p><p><b>💭 Reflect:</b> '+p.r+'</p><textarea data-k="'+k+'" aria-label="Your reflection"></textarea><label class="dn"><input type="checkbox" data-d="'+k+'"'+(DN[k]?' checked':'')+'> Done</label></div></details>'});
+var sb=document.getElementById('sess');sb.innerHTML=h;
+sb.querySelectorAll('textarea').forEach(function(t){var k='te1_r_'+t.dataset.k;t.value=CME.rd(k,'');t.oninput=function(){CME.wr(k,t.value)};t.onchange=function(){CME.actW('refl',UN,t.dataset.k,t.value)}});
+sb.querySelectorAll('[data-d]').forEach(function(c){c.onchange=function(){CME.mark(c.dataset.d,c.checked);if(c.checked)CME.act('done',UN,c.dataset.d)}});
+
+/* ---------- solvers ---------- */
+var cp=1.005,Rg=0.287,KX=0.2857;
+function cycle(o){var T1=o.T1,rp=o.rp,T3=o.T3,ec=o.ec||1,et=o.et||1,eps=o.eps||0,s=Math.sqrt(rp),T2,wc,T4,wt,qrh=0,Ti=null,Tr=null;
+ if(o.ic){T2=T1+(T1*Math.pow(s,KX)-T1)/ec;wc=2*cp*(T2-T1);Ti=T2}else{T2=T1+(T1*Math.pow(rp,KX)-T1)/ec;wc=cp*(T2-T1)}
+ if(o.rh){T4=T3-et*(T3-T3/Math.pow(s,KX));wt=2*cp*(T3-T4);qrh=cp*(T3-T4);Tr=T4}else{T4=T3-et*(T3-T3/Math.pow(rp,KX));wt=cp*(T3-T4)}
+ var T5=T4>T2?T2+eps*(T4-T2):T2,qs=cp*(T3-T5)+qrh,w=wt-wc;return{T2:T2,T4:T4,T5:T5,Ti:Ti,Tr:Tr,wc:wc,wt:wt,w:w,qs:qs,eta:w/qs,wr:w/wt}}
+function opt(o){var t=o.T3/o.T1,x=Math.sqrt(t*o.ec*o.et),rp=Math.pow(x,1/KX),c=cycle({T1:o.T1,T3:o.T3,rp:rp,ec:o.ec,et:o.et});c.rp=rp;c.x=x;return c}
+function thrust(o){var F=o.m*((1+o.f)*o.uj-o.u),TP=F*o.u,KE=.5*o.m*((1+o.f)*o.uj*o.uj-o.u*o.u),mf=o.f*o.m,Q=mf*o.CV*1000;return{F:F,TP:TP,KE:KE,ep:TP/KE,eth:KE/Q,eo:TP/Q,mf:mf,tsfc:mf*3600/F}}
+function turbojet(o){var T2=o.Ta+o.u*o.u/(2*cp*1000),p2=o.pa*Math.pow(T2/o.Ta,3.5),p3=p2*o.rpc,T3=T2*Math.pow(o.rpc,KX),T5=o.T4-(T3-T2),p5=p3*Math.pow(T5/o.T4,3.5),T6=T5*Math.pow(o.pa/p5,KX),ue=Math.sqrt(2*cp*1000*(T5-T6)),Fm=ue-o.u,q=cp*1000*(o.T4-T3),eth=(ue*ue-o.u*o.u)/2/q,ep=2*o.u/(o.u+ue);
+ return{T2:T2,p2:p2,T3:T3,p3:p3,T5:T5,p5:p5,T6:T6,ue:ue,Fm:Fm,eth:eth,ep:ep,eo:eth*ep,wc:cp*(T3-T2)}}
+function fan(o){var Fc=o.m*(o.uj-o.u),Ff=o.B*o.m*(o.uf-o.u),F=Fc+Ff,TP=F*o.u,KE=.5*o.m*(o.uj*o.uj-o.u*o.u)+.5*o.B*o.m*(o.uf*o.uf-o.u*o.u);return{Fc:Fc,Ff:Ff,F:F,TP:TP,ep:TP/KE}}
+window.U6={cycle:cycle,opt:opt,thrust:thrust,turbojet:turbojet,fan:fan};
+
+/* ---------- Brayton simulator ---------- */
+var $=function(i){return document.getElementById(i)};
+function ent(T,p){return cp*Math.log(T/300)-Rg*Math.log(p)}
+function bset(v){$('b_rp').value=v[0];$('b_t3').value=v[1];$('b_ec').value=v[2];$('b_et').value=v[3];$('b_eps').value=v[4];$('b_ic').checked=v[5];$('b_rh').checked=v[6];bsim()}
+document.querySelectorAll('[data-pre]').forEach(function(b){b.onclick=function(){bset({a:[9,1200,100,100,0,false,false],b:[9,1200,100,100,.8,false,false],f:[9,1200,100,100,.8,true,true],r:[5.5,1220,82,87,0,false,false]}[b.dataset.pre])}});
+function bsim(){var rp=+$('b_rp').value,T3=+$('b_t3').value,ec=+$('b_ec').value/100,et=+$('b_et').value/100,eps=+$('b_eps').value,ic=$('b_ic').checked,rh=$('b_rh').checked;
+ $('o_rp').textContent=rp;$('o_t3').textContent=T3;$('o_ec').textContent=Math.round(ec*100);$('o_et').textContent=Math.round(et*100);$('o_eps').textContent=eps.toFixed(2);
+ var o={T1:300,rp:rp,T3:T3,ec:ec,et:et,eps:eps,ic:ic,rh:rh},c=cycle(o),xo=Math.sqrt(T3/300*ec*et),rpo=Math.pow(xo,1/KX),s=Math.sqrt(rp);
+ $('bout').innerHTML='T<sub>2</sub> = '+c.T2.toFixed(1)+' K · T<sub>4</sub> = '+c.T4.toFixed(1)+' K'+(eps>0?' · T<sub>5</sub> = '+c.T5.toFixed(1)+' K'+(c.T4<=c.T2?' <b class="no">(T4 &lt; T2: regenerator useless)</b>':''):'')+'<br>w<sub>C</sub> = '+c.wc.toFixed(1)+' · w<sub>T</sub> = '+c.wt.toFixed(1)+' · q<sub>s</sub> = '+c.qs.toFixed(1)+' kJ/kg<br><b>w<sub>net</sub> = '+c.w.toFixed(1)+' kJ/kg · η = '+(c.eta*100).toFixed(1)+' % · work ratio '+c.wr.toFixed(3)+'</b>'+(!ic&&!rh?'<br>r<sub>p</sub> for maximum work = '+rpo.toFixed(2):'');
+ /* T–s */
+ var cv=$('cts'),x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);
+ var pts=[],ph=rp,line=function(T0,T1,p){for(var i=0;i<=20;i++){var T=T0+(T1-T0)*i/20;pts.push([ent(T,p),T])}};
+ var p1=1,pm=s;pts.push([ent(300,1),300]);
+ if(ic){pts.push([ent(c.Ti,pm),c.Ti]);line(c.Ti,300,pm);pts.push([ent(c.T2,rp),c.T2])}else pts.push([ent(c.T2,rp),c.T2]);
+ line(c.T2,T3,rp);
+ if(rh){pts.push([ent(c.Tr,pm),c.Tr]);line(c.Tr,T3,pm);pts.push([ent(c.T4,1),c.T4])}else pts.push([ent(c.T4,1),c.T4]);
+ line(c.T4,300,1);
+ var xs=pts.map(function(q){return q[0]}),mn=Math.min.apply(0,xs),mx=Math.max.apply(0,xs),sx=function(v){return 60+(v-mn)/(mx-mn||1)*(W-90)},sy=function(T){return H-40-(T-250)/(1750-250)*(H-60)};
+ x.strokeStyle='#333';x.lineWidth=1.5;x.beginPath();x.moveTo(50,10);x.lineTo(50,H-30);x.lineTo(W-10,H-30);x.stroke();x.fillStyle='#333';x.font='13px sans-serif';x.fillText('T (K)',8,20);x.fillText('s',W-20,H-12);
+ [500,1000,1500].forEach(function(T){x.fillText(T,14,sy(T)+4)});
+ if(eps>0&&c.T4>c.T2){x.fillStyle='rgba(20,135,124,.18)';x.fillRect(sx(ent(c.T2,rp))-2,sy(c.T5),sx(ent(c.T4,1))-sx(ent(c.T2,rp))+4,sy(c.T2)-sy(c.T5));x.fillStyle='#14877c';x.fillText('regenerated heat',sx(ent(c.T2,rp)),sy(c.T5)-4)}
+ x.strokeStyle='#7a3fb0';x.lineWidth=2.5;x.beginPath();pts.forEach(function(q,i){i?x.lineTo(sx(q[0]),sy(q[1])):x.moveTo(sx(q[0]),sy(q[1]))});x.closePath();x.stroke();
+ x.fillStyle='#7a3fb0';[[300,1,'1'],[c.T2,rp,'2'],[T3,rp,'3'],[c.T4,1,'4']].forEach(function(q){var X=sx(ent(q[0],q[1])),Y=sy(q[0]);x.beginPath();x.arc(X,Y,4,0,7);x.fill();x.fillText(q[2],X+6,Y-4)});
+ /* η and w against rp */
+ var c2=$('ceta'),y=c2.getContext('2d'),W2=c2.width,H2=c2.height;y.clearRect(0,0,W2,H2);y.strokeStyle='#333';y.lineWidth=1;y.beginPath();y.moveTo(40,8);y.lineTo(40,H2-25);y.lineTo(W2-8,H2-25);y.stroke();y.fillStyle='#333';y.font='12px sans-serif';y.fillText('η (purple), w (teal) vs rp',50,16);y.fillText('rp: 2 → 30',W2-80,H2-8);
+ var E=[],Wk=[];for(var r=2;r<=30;r+=.5){var cc=cycle({T1:300,rp:r,T3:T3,ec:ec,et:et,eps:eps,ic:ic,rh:rh});E.push([r,cc.eta]);Wk.push([r,cc.w])}
+ var gx=function(r){return 40+(r-2)/28*(W2-50)},wmx=Math.max.apply(0,Wk.map(function(q){return q[1]}))||1;
+ y.strokeStyle='#7a3fb0';y.lineWidth=2;y.beginPath();E.forEach(function(q,i){var Y=H2-25-Math.max(0,q[1])*(H2-40);i?y.lineTo(gx(q[0]),Y):y.moveTo(gx(q[0]),Y)});y.stroke();
+ y.strokeStyle='#14877c';y.beginPath();Wk.forEach(function(q,i){var Y=H2-25-Math.max(0,q[1])/wmx*(H2-40);i?y.lineTo(gx(q[0]),Y):y.moveTo(gx(q[0]),Y)});y.stroke();
+ y.strokeStyle='#c98512';y.lineWidth=2;y.beginPath();y.moveTo(gx(rp),12);y.lineTo(gx(rp),H2-25);y.stroke();
+ if(!ic&&!rh&&rpo<=30){y.fillStyle='#c98512';y.beginPath();y.moveTo(gx(rpo)-5,H2-25);y.lineTo(gx(rpo)+5,H2-25);y.lineTo(gx(rpo),H2-35);y.fill()}}
+['b_rp','b_t3','b_ec','b_et','b_eps','b_ic','b_rh'].forEach(function(i){$(i).oninput=bsim;$(i).onchange=bsim});bsim();
+
+/* ---------- Jet simulator ---------- */
+function jsim(){var u=+$('j_u').value,uj=+$('j_uj').value,B=+$('j_b').value,uf=+$('j_uf').value;$('o_u').textContent=u;$('o_uj').textContent=uj;$('o_b').textContent=B;$('o_uf').textContent=uf;
+ var r=fan({m:40,u:u,uj:uj,B:B,uf:uf}),tjv=r.F/40+u,tj=fan({m:40,u:u,uj:tjv,B:0,uf:0});
+ $('jout').innerHTML=(uj<=u||(B>0&&uf<=u)?'<b class="no">A jet slower than the aircraft gives negative thrust.</b><br>':'')+'Core thrust '+(r.Fc/1000).toFixed(2)+' kN · fan thrust '+(r.Ff/1000).toFixed(2)+' kN<br><b>Total '+(r.F/1000).toFixed(2)+' kN · thrust power '+(r.TP/1e6).toFixed(2)+' MW · η<sub>p</sub> = '+(r.ep*100).toFixed(1)+' %</b>'+(B>0?'<br>A turbojet giving the same thrust needs a '+tjv.toFixed(0)+' m/s jet and has η<sub>p</sub> = '+(tj.ep*100).toFixed(1)+' %.':'');
+ var c=$('cjet'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);var cy=110,fr=20+B*5;
+ x.fillStyle='#d9d2e9';x.fillRect(60,cy-fr,200,2*fr);x.fillStyle='#7a3fb0';x.fillRect(80,cy-18,220,36);x.fillStyle='#333';x.font='13px sans-serif';x.fillText(B>0?'fan + core':'turbojet',90,cy+4);
+ var arr=function(y0,v,col,lab){var L=Math.max(0,(v-u))/4;x.strokeStyle=col;x.lineWidth=6;x.beginPath();x.moveTo(305,y0);x.lineTo(305+L,y0);x.stroke();x.fillStyle=col;x.fillText(lab,310+L,y0+4)};
+ arr(cy,uj,'#c43d52','core '+uj+' m/s');if(B>0){arr(cy-fr+8,uf,'#14877c','fan '+uf+' m/s');arr(cy+fr-8,uf,'#14877c','')}
+ x.fillStyle='#333';x.fillText('flight '+u+' m/s ←',10,20);
+ var bx=[['F (kN)',r.F/1000,60],['η_p (%)',r.ep*100,100]];bx.forEach(function(b,i){var w=Math.max(0,b[1])/b[2]*(W-160);x.fillStyle=i?'#14877c':'#7a3fb0';x.fillRect(120,200+i*26,Math.min(w,W-160),18);x.fillStyle='#333';x.fillText(b[0]+' '+b[1].toFixed(1),10,214+i*26)})}
+['j_u','j_uj','j_b','j_uf'].forEach(function(i){$(i).oninput=jsim});jsim();
+
+/* ---------- Apply it ---------- */
+function rnd(a,b,s){return Math.round((a+Math.random()*(b-a))/s)*s}
+var G=null;
+function gen(c){var o,a,t,l,w,A,tol;
+ if(c==='ideal'){o={T1:rnd(288,310,1),rp:rnd(3,12,.5),T3:rnd(850,1300,10)};a=cycle(o);
+  t='A gas turbine works on the ideal Brayton cycle. Air enters the compressor at 1 bar and <b>'+(o.T1-273)+' °C</b>; the pressure ratio is <b>'+o.rp+'</b> and the turbine inlet temperature is <b>'+(o.T3-273)+' °C</b>. Find (1) the cycle efficiency in % and (2) the net work in kJ/kg.';
+  l=['η (%)','w (kJ/kg)'];A=[a.eta*100,a.w];tol=[.01,.01];
+  w='x = '+o.rp+'<sup>0.2857</sup> = '+Math.pow(o.rp,KX).toFixed(4)+' · T<sub>2</sub> = '+a.T2.toFixed(2)+' K, T<sub>4</sub> = '+a.T4.toFixed(2)+' K · w<sub>T</sub> = '+a.wt.toFixed(2)+', w<sub>C</sub> = '+a.wc.toFixed(2)+' → w = '+a.w.toFixed(2)+' kJ/kg · q<sub>s</sub> = '+a.qs.toFixed(2)+' → η = '+(a.eta*100).toFixed(2)+' % · work ratio '+a.wr.toFixed(3)}
+ else if(c==='opt'){o={T1:rnd(288,330,1),T3:rnd(1000,1400,10),ec:rnd(.78,.9,.01),et:rnd(.82,.92,.01)};a=opt(o);
+  t='A gas turbine works between <b>'+(o.T1-273)+' °C</b> and <b>'+(o.T3-273)+' °C</b>. Compressor and turbine isentropic efficiencies are <b>'+Math.round(o.ec*100)+' %</b> and <b>'+Math.round(o.et*100)+' %</b>. Find (1) the pressure ratio for maximum net work and (2) the maximum net work in kJ/kg.';
+  l=['r<sub>p,opt</sub>','w<sub>max</sub> (kJ/kg)'];A=[a.rp,a.w];tol=[.01,.01];
+  w='t = '+(o.T3/o.T1).toFixed(4)+' · x<sub>opt</sub> = √(tη<sub>C</sub>η<sub>T</sub>) = '+a.x.toFixed(4)+' → r<sub>p</sub> = x<sup>3.5</sup> = '+a.rp.toFixed(2)+' · T<sub>2</sub> = '+a.T2.toFixed(2)+' K, w<sub>C</sub> = '+a.wc.toFixed(2)+' · T<sub>4</sub> = '+a.T4.toFixed(2)+' K, w<sub>T</sub> = '+a.wt.toFixed(2)+' · w<sub>max</sub> = '+a.w.toFixed(2)+' kJ/kg · η = '+(a.eta*100).toFixed(1)+' %'}
+ else if(c==='regen'){o={T1:rnd(288,310,1),T3:rnd(1100,1400,10),rp:rnd(4,12,1),ec:rnd(.8,.88,.01),et:rnd(.83,.9,.01),eps:rnd(.6,.85,.05),m:rnd(5,20,1)};a=cycle(o);
+  t='A regenerative gas turbine plant works between <b>'+o.T1+' K</b> and <b>'+o.T3+' K</b> with pressure ratio <b>'+o.rp+'</b> and air flow <b>'+o.m+' kg/s</b>. Compressor and turbine efficiencies are <b>'+o.ec.toFixed(2)+'</b> and <b>'+o.et.toFixed(2)+'</b>; regenerator thermal ratio <b>'+o.eps.toFixed(2)+'</b>. Find (1) the net power in MW and (2) the thermal efficiency in %.';
+  l=['P (MW)','η (%)'];A=[a.w*o.m/1000,a.eta*100];tol=[.012,.012];
+  w='T<sub>2</sub> = '+a.T2.toFixed(2)+' K (w<sub>C</sub> '+a.wc.toFixed(2)+') · T<sub>4</sub> = '+a.T4.toFixed(2)+' K (w<sub>T</sub> '+a.wt.toFixed(2)+') · T<sub>5</sub> = T<sub>2</sub> + ε(T<sub>4</sub> − T<sub>2</sub>) = '+a.T5.toFixed(2)+' K · w = '+a.w.toFixed(2)+' kJ/kg → P = '+(a.w*o.m/1000).toFixed(3)+' MW · q<sub>s</sub> = '+a.qs.toFixed(2)+' → η = '+(a.eta*100).toFixed(2)+' %'+(a.T4<=a.T2?' (T<sub>4</sub> &lt; T<sub>2</sub>: regenerator gives nothing)':'')}
+ else if(c==='thrust'){o={u:rnd(180,300,5),m:rnd(30,80,5),uj:rnd(500,800,10),f:rnd(.012,.02,.001),CV:43000};a=thrust(o);
+  t='A turbojet aircraft flies at <b>'+o.u+' m/s</b>. The engine takes in <b>'+o.m+' kg/s</b> of air; the jet leaves at <b>'+o.uj+' m/s</b> relative to the engine. Fuel–air ratio <b>'+o.f.toFixed(3)+'</b>, calorific value 43 000 kJ/kg; nozzle exit pressure equals ambient. Find (1) the thrust in kN and (2) the propulsive efficiency in %.';
+  l=['F (kN)','η<sub>p</sub> (%)'];A=[a.F/1000,a.ep*100];tol=[.01,.01];
+  w='F = ṁ[(1 + f)u<sub>j</sub> − u] = '+a.F.toFixed(0)+' N · TP = Fu = '+(a.TP/1e6).toFixed(3)+' MW · jet KE rate '+(a.KE/1e6).toFixed(3)+' MW → η<sub>p</sub> = '+(a.ep*100).toFixed(2)+' % · fuel '+a.mf.toFixed(3)+' kg/s → η<sub>th</sub> = '+(a.eth*100).toFixed(2)+' %, η<sub>o</sub> = '+(a.eo*100).toFixed(2)+' % · TSFC = '+a.tsfc.toFixed(4)+' kg/(N·h)'}
+ else{o={u:rnd(200,300,10),Ta:rnd(220,260,1),pa:rnd(25,60,.5),rpc:rnd(6,14,1),T4:rnd(1200,1500,10)};a=turbojet(o);
+  t='A turbojet flies at <b>'+o.u+' m/s</b> where the air is at <b>'+o.pa+' kPa</b> and <b>'+(o.Ta-273)+' °C</b>. Compressor pressure ratio <b>'+o.rpc+'</b>, turbine inlet <b>'+o.T4+' K</b>. All components ideal; turbine work equals compressor work; nozzle expands to ambient. Find (1) the jet velocity in m/s and (2) the specific thrust in N·s/kg.';
+  l=['u<sub>j</sub> (m/s)','F/ṁ (N·s/kg)'];A=[a.ue,a.Fm];tol=[.01,.012];
+  w='Diffuser: T<sub>2</sub> = '+a.T2.toFixed(2)+' K, p<sub>2</sub> = '+a.p2.toFixed(2)+' kPa · compressor: T<sub>3</sub> = '+a.T3.toFixed(2)+' K, w<sub>C</sub> = '+a.wc.toFixed(2)+' kJ/kg · turbine: T<sub>5</sub> = '+a.T5.toFixed(2)+' K, p<sub>5</sub> = '+a.p5.toFixed(1)+' kPa · nozzle: T<sub>6</sub> = '+a.T6.toFixed(2)+' K · u<sub>j</sub> = '+a.ue.toFixed(1)+' m/s · F/ṁ = '+a.Fm.toFixed(1)+' · η<sub>p</sub> '+(a.ep*100).toFixed(1)+' %, η<sub>th</sub> '+(a.eth*100).toFixed(1)+' %'}
+ return{c:c,t:t,A:A,l:l,w:w,tol:tol}}
+$('gnew').onclick=function(){G=gen($('gcyc').value);$('gq').innerHTML=G.t;$('l1').innerHTML=G.l[0];$('l2').innerHTML=G.l[1];$('gres').innerHTML='';$('g1').value='';$('g2').value=''};
+$('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+$('g1').value,+$('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.tol[i]*Math.abs(G.A[i]),.005)});
+ $('gres').innerHTML='<p>'+ok.map(function(kk,i){return kk?'<span class="ok">✔ '+G.l[i]+'</span>':'<span class="no">✘ '+G.l[i]+': expected '+G.A[i].toFixed(3)+'</span>'}).join(' · ')+'</p><p class="note">'+G.w+'</p>';
+ CME.act('apply',UN,G.c+Date.now().toString(36).slice(-4),ok[0]&&ok[1]?2:1)};
+
+/* ---------- Quiz ---------- */
+var Q=window.QUIZ6,box=document.getElementById('qbox'),bestK='te1_q6best';
+function showBest(){var b=CME.rd(bestK,null);document.getElementById('qbest').textContent=b==null?'Best: –':'Best game: '+b}showBest();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+document.getElementById('qgo').onclick=function(){var game=document.getElementById('qset').value==='game',idx=Q.map(function(_,i){return i});if(game)idx=shuffle(idx).slice(0,10);
+ var at=0,score=0,right=0,streak=0,log=[];
+ function show(){if(at>=idx.length)return end();var n=idx[at],q=Q[n];
+  box.innerHTML='<div class="card"><p class="qnum">Question '+(at+1)+' of '+idx.length+' · A'+(n+1)+' · '+q.s+' · '+q.k+(game?' · Score '+score:'')+'</p><p><b>'+CME.esc(q.q)+'</b></p>'+q.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+'abcd'[i]+') '+CME.esc(o)+'</button><div class="why" hidden id="w'+i+'"></div>'}).join('')+'<p class="gamebar"><button class="btn" id="qn" type="button" hidden>Next ▶</button></p></div>';
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(box.dataset.lock)return;box.dataset.lock=1;var i=+b.dataset.i,ok=i===q.a;
+   if(ok){right++;streak++;score+=10+(streak>=3?5:0)}else streak=0;log.push({n:n,i:i,ok:ok});
+   box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');var w=document.getElementById('w'+j);w.hidden=false;w.innerHTML=(j===q.a?'✔ ':'✘ ')+CME.esc(q.w[j])});
+   var nb=document.getElementById('qn');nb.hidden=false;nb.focus();nb.onclick=function(){delete box.dataset.lock;at++;show()}}});
+  delete box.dataset.lock}
+ function end(){if(game){var b=CME.rd(bestK,null);if(b==null||score>b)CME.wr(bestK,score);showBest()}CME.act('quiz',UN,(game?'g':'all')+Date.now().toString(36),right);
+  box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
+ show()};
+})();
+</script></body></html>
