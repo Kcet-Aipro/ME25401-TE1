@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><title>Industry Missions | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="missions-data.js"></script>
+<style>[hidden]{display:none!important}.mc{border-left:6px solid var(--navy)}.mc.lock{opacity:.6}.task{background:#f7f9fc;border-radius:10px;padding:10px 12px;margin:10px 0}.task input{width:9em;font-size:17px;padding:6px}.done{background:#d7efe1;border:2px solid #2e7d4f}.src a{word-break:break-word}textarea{width:100%;min-height:4.5em;font-size:16px}</style>
+</head><body><div id="top"></div><main id="main">
+<h1>Industry Missions</h1>
+<p class="lede">Real plants in and around Tamil Nadu, real engineering questions. One mission per unit, about 20 minutes. Finishing one earns your Apply strand for that CA window.</p>
+<p class="ta">நம் ஊர் அருகே உள்ள உண்மையான plants, உண்மையான engineering கேள்விகள். ஒரு unit-க்கு ஒரு mission, சுமார் 20 நிமிடம்.<span class="pend">Tamil under review</span></p>
+<div class="card"><p class="note"><b>How it works:</b> read the brief → solve the three tasks (hints are there if you are stuck) → write your reflection → copy your working and reflection in your notebook for your teacher to check. Plant facts come from the public sources listed under each mission; numbers marked "typical" are teaching values, not the company's own data.</p></div>
+<div id="mlist"></div>
+<script>
+(function(){
+var RM=['','I','II','III','IV','V','VI'],open=SITE.units.filter(function(u){return u.ready}).map(function(u){return u.n}),ST=CME.rd('te1_mis',{});
+function save(){CME.wr('te1_mis',ST)}
+function card(m){var on=open.indexOf(m.u)>=0,s=ST[m.id]||{t:{},r:''},fin=!!s.done;
+ if(!on)return '<div class="card mc lock"><h2>'+m.icon+' Unit '+RM[m.u]+' · '+CME.esc(m.title)+'</h2><p class="note">🔒 Opens with Unit '+RM[m.u]+'.</p></div>';
+ return '<details class="card mc'+(fin?' done':'')+'" id="'+m.id+'"'+(fin?'':' open')+'><summary><b>'+m.icon+' Unit '+RM[m.u]+' · '+CME.esc(m.title)+'</b> — '+CME.esc(m.plant)+(fin?' ✔':'')+'</summary>'+
+ '<p>'+CME.esc(m.brief)+'</p><p><b>Your role:</b> '+CME.esc(m.role)+'</p><p class="note"><b>Data:</b> '+CME.esc(m.data)+'</p>'+
+ m.tasks.map(function(t,i){var st=s.t[i]||'';return '<div class="task"><p><b>Task '+(i+1)+'.</b> '+CME.esc(t.q)+'</p><p class="gamebar"><input inputmode="decimal" aria-label="Answer to task '+(i+1)+'" data-m="'+m.id+'" data-i="'+i+'"'+(st?' disabled':'')+'> '+CME.esc(t.u)+' <button class="btn" type="button" data-chk="'+i+'"'+(st?' hidden':'')+'>Check</button> <button class="btn alt" type="button" data-hint="'+i+'"'+(st?' hidden':'')+'>💡 Hint</button></p><p class="note" data-hb="'+i+'" hidden>'+CME.esc(t.h)+'</p><div data-sol="'+i+'"'+(st?'':' hidden')+'><p class="'+(st==='ok'?'ok':'no')+'">'+(st==='ok'?'✔ Correct. ':'Worked answer: ')+CME.esc(t.s)+'</p></div><p class="gamebar" data-give="'+i+'" hidden><button class="btn alt" type="button" data-show="'+i+'">Show the worked answer</button></p></div>'}).join('')+
+ '<p><b>Reflection.</b> '+CME.esc(m.reflect)+'</p><textarea data-r="'+m.id+'"'+(fin?' disabled':'')+'>'+CME.esc(s.r||'')+'</textarea>'+
+ '<p class="gamebar"><button class="btn" type="button" data-fin="'+m.id+'"'+(fin?' hidden':'')+'>✔ Finish mission</button><span data-msg="'+m.id+'">'+(fin?'<b>Mission complete.</b> Apply strand earned for this window. Show your notebook to your teacher.':'')+'</span></p>'+
+ '<p class="note src">Sources: '+m.src.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+CME.esc(x[0])+'</a>'}).join(' · ')+'</p></details>'}
+function draw(){var L=document.getElementById('mlist');L.innerHTML=MISSIONS.map(card).join('');
+ MISSIONS.forEach(function(m){var el=document.getElementById(m.id);if(!el)return;var s=ST[m.id]=ST[m.id]||{t:{},r:''};
+  function solved(i,how){s.t[i]=how;save();var t=el.querySelector('[data-sol="'+i+'"]');t.hidden=false;t.innerHTML='<p class="'+(how==='ok'?'ok':'no')+'">'+(how==='ok'?'✔ Correct. ':'Worked answer: ')+CME.esc(m.tasks[i].s)+'</p>';
+   ['chk','hint'].forEach(function(k){el.querySelector('[data-'+k+'="'+i+'"]').hidden=true});el.querySelector('[data-give="'+i+'"]').hidden=true;el.querySelector('input[data-i="'+i+'"]').disabled=true}
+  m.tasks.forEach(function(t,i){var tries=0;
+   el.querySelector('[data-hint="'+i+'"]').onclick=function(){el.querySelector('[data-hb="'+i+'"]').hidden=false};
+   el.querySelector('[data-show="'+i+'"]').onclick=function(){solved(i,'shown')};
+   el.querySelector('[data-chk="'+i+'"]').onclick=function(){var v=parseFloat(String(el.querySelector('input[data-i="'+i+'"]').value).replace(/,/g,''));if(isNaN(v)){CME.toast('Type a number first.');return}
+    if(Math.abs(v-t.a)<=Math.abs(t.a)*t.tol/100){solved(i,'ok');CME.xp(5)}else{tries++;CME.toast(tries<2?'Not yet. Check units and try again, or open the hint.':'Still not matching. You can see the worked answer.');if(tries>=2)el.querySelector('[data-give="'+i+'"]').hidden=false}}});
+  var ta=el.querySelector('[data-r="'+m.id+'"]');ta.oninput=function(){s.r=ta.value;save()};
+  el.querySelector('[data-fin="'+m.id+'"]').onclick=function(){var left=m.tasks.filter(function(_,i){return !s.t[i]}).length;
+   if(left){CME.toast('Finish all three tasks first ('+left+' left).');return}if((s.r||'').trim().length<20){CME.toast('Write your reflection (two lines) first.');return}
+   s.done=CME.today();save();CME.act('mission',m.u,m.id);CME.xp(20);draw();CME.toast('Mission complete. Apply strand earned! 🎉')}})}
+draw();
+})();
+</script>
+</main><footer id="foot"></footer></body></html>
