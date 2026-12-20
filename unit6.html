@@ -32,7 +32,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <div class="b"><h4>2. Ideal Brayton</h4><ul><li>Two isentropic, two constant-pressure</li><li>η = 1 − 1/x, x = rp<sup>0.2857</sup></li><li>Work ratio = 1 − x/t, t = T3/T1</li></ul></div>
 <div class="b"><h4>3. Optimum and real cycle</h4><ul><li>Maximum work: x = √t (T2 = T4)</li><li>Real: x<sub>opt</sub> = √(tη<sub>C</sub>η<sub>T</sub>)</li><li>Efficiency now peaks with rp</li></ul></div>
 <div class="b"><h4>4. Modifications</h4><ul><li>Regeneration: same work, less fuel (needs T4 &gt; T2)</li><li>Intercooling: less compressor work</li><li>Reheat: more turbine work</li></ul></div>
-<div class="b"><h4>5. Jet propulsion</h4><ul><li>F = ṁ[(1 + f)u<sub>j</sub> − u]</li><li>η<sub>p</sub> = 2u/(u + u<sub>j</sub>)</li><li>η<sub>o</sub> = η<sub>p</sub> × η<sub>th</sub></li></ul></div>
+<div class="b"><h4>5. Jet propulsion</h4><ul><li>F = ṁ[(1 + f)u<sub>e</sub> − u]</li><li>η<sub>p</sub> = 2u/(u + u<sub>e</sub>)</li><li>η<sub>o</sub> = η<sub>p</sub> × η<sub>th</sub></li></ul></div>
 <div class="b"><h4>6. Engines</h4><ul><li>Turbojet: all thrust from the jet</li><li>Turboprop: propeller, short haul</li><li>Turbofan: bypass air, low noise and TSFC</li></ul></div>
 </div></section>
 
@@ -52,7 +52,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <p>Core air 40 kg/s. Change the flight speed, the jet speed and the bypass ratio (0 = turbojet). See why airliners carry huge fans.</p>
 <div class="card"><div class="sl">
 <label>Flight speed u (m/s) <input type="range" id="j_u" min="100" max="300" step="5" value="230"><b id="o_u"></b></label>
-<label>Core jet u<sub>j</sub> (m/s) <input type="range" id="j_uj" min="300" max="1000" step="10" value="550"><b id="o_uj"></b></label>
+<label>Core jet u<sub>e</sub> (m/s) <input type="range" id="j_uj" min="300" max="1000" step="10" value="550"><b id="o_uj"></b></label>
 <label>Bypass ratio <input type="range" id="j_b" min="0" max="12" step="0.5" value="5"><b id="o_b"></b></label>
 <label>Fan jet u<sub>f</sub> (m/s) <input type="range" id="j_uf" min="200" max="500" step="5" value="300"><b id="o_uf"></b></label></div>
 <div class="two"><canvas class="cv" id="cjet" width="520" height="260" aria-label="Engine and thrust"></canvas><div class="res" id="jout"></div></div></div></section>
@@ -77,8 +77,8 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <tr><td>Real cycle</td><td>T<sub>2</sub> = T<sub>1</sub> + T<sub>1</sub>(x − 1)/η<sub>C</sub> · T<sub>4</sub> = T<sub>3</sub> − η<sub>T</sub>T<sub>3</sub>(1 − 1/x) · x<sub>opt</sub> = √(tη<sub>C</sub>η<sub>T</sub>)</td></tr>
 <tr><td>Regenerator</td><td>ε = (T<sub>5</sub> − T<sub>2</sub>)/(T<sub>4</sub> − T<sub>2</sub>) · q<sub>s</sub> = c<sub>p</sub>(T<sub>3</sub> − T<sub>5</sub>) · ideal perfect: η = 1 − x/t</td></tr>
 <tr><td>Intercooling, reheat</td><td>p<sub>i</sub> = √(p<sub>1</sub>p<sub>2</sub>) · equal ratio √r<sub>p</sub> per stage</td></tr>
-<tr><td>Jet</td><td>F = ṁ[(1 + f)u<sub>j</sub> − u] · TP = Fu · η<sub>p</sub> = 2u/(u + u<sub>j</sub>) · η<sub>o</sub> = Fu/(ṁ<sub>f</sub>CV) · TSFC = ṁ<sub>f</sub>/F</td></tr>
-<tr><td>Turbojet</td><td>T<sub>2</sub> = T<sub>a</sub> + u²/(2c<sub>p</sub>) · w<sub>T</sub> = w<sub>C</sub> · u<sub>j</sub> = √(2c<sub>p</sub>(T<sub>5</sub> − T<sub>6</sub>)) · F/ṁ = u<sub>j</sub> − u</td></tr>
+<tr><td>Jet</td><td>F = ṁ[(1 + f)u<sub>e</sub> − u] · TP = Fu · η<sub>p</sub> = 2u/(u + u<sub>e</sub>) · η<sub>o</sub> = Fu/(ṁ<sub>f</sub>CV) · TSFC = ṁ<sub>f</sub>/F</td></tr>
+<tr><td>Turbojet</td><td>T<sub>2</sub> = T<sub>a</sub> + u²/(2c<sub>p</sub>) · w<sub>T</sub> = w<sub>C</sub> · u<sub>e</sub> = √(2c<sub>p</sub>(T<sub>5</sub> − T<sub>6</sub>)) · F/ṁ = u<sub>e</sub> − u</td></tr>
 </tbody></table></div>
 <ul class="steps"><li><b>Sketch list:</b> open and closed cycle plants, Brayton p–v and T–s, regenerative layout, intercooled and reheat T–s, turbojet with stations, turboprop, turbofan.</li></ul></section>
 
@@ -97,7 +97,7 @@ var P={
 61:{b:"A12–A14 · B10, B11 · C4, C16",aim:"Real cycle: compressor and turbine efficiencies.",ta:"Real cycle: compressor, turbine efficiency.",st:["Sketch: real T–s with 2s, 4s points.","Worked: C16 (NPTEL).","Try: Apply-it, real cycle optimum."],r:"Which hurts more, a poor compressor or a poor turbine? Test it in the simulator."},
 62:{b:"A15–A17 · B12–B14 · C5, C17, C18",aim:"Regeneration.",ta:"Regeneration.",st:["Sketch: regenerative layout and T–s.","Worked: C18.","Try: regenerator ε in the simulator; raise r<sub>p</sub> until it stops helping."],r:"At what pressure ratio does the regenerator become useless, and why?"},
 63:{b:"A18–A20 · B15–B17 · C6, C19",aim:"Intercooling, reheat and their combination.",ta:"Intercooling, reheat, இரண்டும் சேர்ந்து.",st:["Fill the C19 table with the simulator buttons.","Discuss: which change raises work, which raises efficiency?","Try: A18–A20."],r:"Why are intercooling and reheat almost always used with a regenerator?"},
-64:{b:"A21–A25 · B18–B22 · C7, C8, C20",aim:"Jet propulsion: principle, thrust, efficiencies; IC-engine-driven propulsion.",ta:"Jet propulsion: தத்துவம், thrust, efficiency; IC engine propulsion.",st:["Derive F and η<sub>p</sub> (C7).","Worked: C20.","Try: Apply-it, jet thrust. Assignment 6 issued."],r:"If η<sub>p</sub> is 100 % when u<sub>j</sub> = u, why is no engine built that way?"},
+64:{b:"A21–A25 · B18–B22 · C7, C8, C20",aim:"Jet propulsion: principle, thrust, efficiencies; IC-engine-driven propulsion.",ta:"Jet propulsion: தத்துவம், thrust, efficiency; IC engine propulsion.",st:["Derive F and η<sub>p</sub> (C7).","Worked: C20.","Try: Apply-it, jet thrust. Assignment 6 issued."],r:"If η<sub>p</sub> is 100 % when u<sub>e</sub> = u, why is no engine built that way?"},
 65:{b:"A26–A30 · B23–B26 · C9, C10, C21, C22",aim:"Turbojet, turboprop and turbofan engines.",ta:"Turbojet, turboprop, turbofan engine-கள்.",st:["Sketch: turbojet with stations a–6.","Worked: C21; then C22 in the jet simulator.","Try: compare the three engines in a table."],r:"Which engine would you choose for a 300 km flight from Chennai to Madurai, and why?"},
 66:{b:"Section 7 · cycle calculator",aim:"Programming activities: Brayton and turbojet models; comparative report brief; revision.",ta:"Programming activity: Brayton, turbojet model; report; revision.",st:["Open the cycle calculator (Materials) or run the Python in Section 7.","Plot η against r<sub>p</sub> for ideal, real and real + regen.","Write the comparative report brief."],r:"What did the plot show that the formula alone did not?"},
 67:{b:"Part A and Part B",aim:"Slip Test 6: basics, definitions and freehand sketches.",ta:"Slip Test 6: அடிப்படை, definition, sketch.",st:["Revise with the revision sheet below.","Play the quiz in game mode twice.","Practise the sketches in the revision sheet."],r:"After the test: which question will you redo, and how?"}};
@@ -185,11 +185,11 @@ function gen(c){var o,a,t,l,w,A,tol;
  else if(c==='thrust'){o={u:rnd(180,300,5),m:rnd(30,80,5),uj:rnd(500,800,10),f:rnd(.012,.02,.001),CV:43000};a=thrust(o);
   t='A turbojet aircraft flies at <b>'+o.u+' m/s</b>. The engine takes in <b>'+o.m+' kg/s</b> of air; the jet leaves at <b>'+o.uj+' m/s</b> relative to the engine. Fuel–air ratio <b>'+o.f.toFixed(3)+'</b>, calorific value 43 000 kJ/kg; nozzle exit pressure equals ambient. Find (1) the thrust in kN and (2) the propulsive efficiency in %.';
   l=['F (kN)','η<sub>p</sub> (%)'];A=[a.F/1000,a.ep*100];tol=[.01,.01];
-  w='F = ṁ[(1 + f)u<sub>j</sub> − u] = '+a.F.toFixed(0)+' N · TP = Fu = '+(a.TP/1e6).toFixed(3)+' MW · jet KE rate '+(a.KE/1e6).toFixed(3)+' MW → η<sub>p</sub> = '+(a.ep*100).toFixed(2)+' % · fuel '+a.mf.toFixed(3)+' kg/s → η<sub>th</sub> = '+(a.eth*100).toFixed(2)+' %, η<sub>o</sub> = '+(a.eo*100).toFixed(2)+' % · TSFC = '+a.tsfc.toFixed(4)+' kg/(N·h)'}
+  w='F = ṁ[(1 + f)u<sub>e</sub> − u] = '+a.F.toFixed(0)+' N · TP = Fu = '+(a.TP/1e6).toFixed(3)+' MW · jet KE rate '+(a.KE/1e6).toFixed(3)+' MW → η<sub>p</sub> = '+(a.ep*100).toFixed(2)+' % · fuel '+a.mf.toFixed(3)+' kg/s → η<sub>th</sub> = '+(a.eth*100).toFixed(2)+' %, η<sub>o</sub> = '+(a.eo*100).toFixed(2)+' % · TSFC = '+a.tsfc.toFixed(4)+' kg/(N·h)'}
  else{o={u:rnd(200,300,10),Ta:rnd(220,260,1),pa:rnd(25,60,.5),rpc:rnd(6,14,1),T4:rnd(1200,1500,10)};a=turbojet(o);
   t='A turbojet flies at <b>'+o.u+' m/s</b> where the air is at <b>'+o.pa+' kPa</b> and <b>'+(o.Ta-273)+' °C</b>. Compressor pressure ratio <b>'+o.rpc+'</b>, turbine inlet <b>'+o.T4+' K</b>. All components ideal; turbine work equals compressor work; nozzle expands to ambient. Find (1) the jet velocity in m/s and (2) the specific thrust in N·s/kg.';
-  l=['u<sub>j</sub> (m/s)','F/ṁ (N·s/kg)'];A=[a.ue,a.Fm];tol=[.01,.012];
-  w='Diffuser: T<sub>2</sub> = '+a.T2.toFixed(2)+' K, p<sub>2</sub> = '+a.p2.toFixed(2)+' kPa · compressor: T<sub>3</sub> = '+a.T3.toFixed(2)+' K, w<sub>C</sub> = '+a.wc.toFixed(2)+' kJ/kg · turbine: T<sub>5</sub> = '+a.T5.toFixed(2)+' K, p<sub>5</sub> = '+a.p5.toFixed(1)+' kPa · nozzle: T<sub>6</sub> = '+a.T6.toFixed(2)+' K · u<sub>j</sub> = '+a.ue.toFixed(1)+' m/s · F/ṁ = '+a.Fm.toFixed(1)+' · η<sub>p</sub> '+(a.ep*100).toFixed(1)+' %, η<sub>th</sub> '+(a.eth*100).toFixed(1)+' %'}
+  l=['u<sub>e</sub> (m/s)','F/ṁ (N·s/kg)'];A=[a.ue,a.Fm];tol=[.01,.012];
+  w='Diffuser: T<sub>2</sub> = '+a.T2.toFixed(2)+' K, p<sub>2</sub> = '+a.p2.toFixed(2)+' kPa · compressor: T<sub>3</sub> = '+a.T3.toFixed(2)+' K, w<sub>C</sub> = '+a.wc.toFixed(2)+' kJ/kg · turbine: T<sub>5</sub> = '+a.T5.toFixed(2)+' K, p<sub>5</sub> = '+a.p5.toFixed(1)+' kPa · nozzle: T<sub>6</sub> = '+a.T6.toFixed(2)+' K · u<sub>e</sub> = '+a.ue.toFixed(1)+' m/s · F/ṁ = '+a.Fm.toFixed(1)+' · η<sub>p</sub> '+(a.ep*100).toFixed(1)+' %, η<sub>th</sub> '+(a.eth*100).toFixed(1)+' %'}
  return{c:c,t:t,A:A,l:l,w:w,tol:tol}}
 $('gnew').onclick=function(){G=gen($('gcyc').value);$('gq').innerHTML=G.t;$('l1').innerHTML=G.l[0];$('l2').innerHTML=G.l[1];$('gres').innerHTML='';$('g1').value='';$('g2').value=''};
 $('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+$('g1').value,+$('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.tol[i]*Math.abs(G.A[i]),.005)});
