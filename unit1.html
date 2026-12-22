@@ -13,7 +13,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 </style></head><body><div id="top"></div><main id="main">
 <h1>Unit I: Air Standard Cycles</h1>
 <p class="lede">Carnot, Otto, Diesel and Dual cycles, their comparison, and the Atkinson cycle. 11 lectures and a slip test · CO1, CO2, CO3.</p>
-<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#anim">🎞️ Cycle animation</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#fill">🧩 Fill the word</a><a class="pill" href="#anim">🎞️ Cycle animation</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
 
 <section class="gc" aria-label="Golden Circle">
 <div class="why"><h3>Why</h3><p>Your bike, the diesel tractor and the village pump-set all burn fuel, yet they turn very different shares of that heat into work. The air standard cycle explains why, and shows how to do better.</p><p class="ta">Bike, tractor, pump-set — எல்லாமே fuel எரிக்கின்றன; ஆனால் heat-ல் எவ்வளவு work ஆகிறது என்பது வேறுபடுகிறது. ஏன் என்பதை air standard cycle விளக்குகிறது.</p></div>
@@ -34,6 +34,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <div class="b"><h4>5. Dual (real CI engine)</h4><ul><li>Part v = c (α), part p = c (ρ)</li><li>ρ = 1 → Otto · α = 1 → Diesel</li><li>Limited-pressure cycle</li></ul></div>
 <div class="b"><h4>6. Compare and extend</h4><ul><li>Same r, same Qs: Otto > Dual > Diesel</li><li>Same p_max: Diesel > Dual > Otto</li><li>Atkinson: expand to p1 → higher η, lower pm</li></ul></div>
 </div></section>
+<section class="blk" id="fill"><h2>🧩 Fill the word</h2><p class="note">Test yourself on this unit's concept map: Easy, Medium or Hard. Your best score stays on this phone; you can also print a paper worksheet.</p><div id="fillapp"></div></section>
 
 <section class="blk" id="anim"><h2>🎞️ Cycle animation</h2>
 <p>Pick a cycle and watch the state move round the loop on both diagrams. Shaded p–v area = net work. Drawn to scale for r = 8, 100 kPa, 300 K, q<sub>s</sub> = 1400 kJ/kg (Carnot: 1000 K and 300 K).</p>
@@ -71,7 +72,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <p>Q&amp;A bank with step-by-step solutions, slide deck and videos for Unit I are in the course folder. Sign in with your college Google account if asked.</p>
 <p><a class="btn" href="https://drive.google.com/file/d/1Mmmk40EigHrCZKJ4LWyZmcBCqa5krvEc/view" target="_blank" rel="noopener">📘 Q&amp;A bank (PDF)</a><a class="btn" href="https://drive.google.com/file/d/1oE_1m3pi42CPjaeEO9z8O1qq9X-bTJkO/view" target="_blank" rel="noopener">📊 Slide deck</a><a class="btn alt" href="https://drive.google.com/drive/folders/14o_4Ano82XSa81_XCeiiwSZk1VtOmkSs" target="_blank" rel="noopener">Unit I folder</a><a class="btn alt" href="https://drive.google.com/drive/folders/1G3HR6_UXk8z0funyU9kgcvhMSumCyYgw" target="_blank" rel="noopener">All units</a></p>
 <p class="note">NPTEL (from the syllabus): <a href="https://onlinecourses.nptel.ac.in/noc25_me36/preview" target="_blank" rel="noopener">noc25_me36</a> · <a href="https://onlinecourses.nptel.ac.in/noc24_me03/preview" target="_blank" rel="noopener">noc24_me03</a></p></section>
-</main><footer id="foot"></footer>
+</main><script src="fill-data.js"></script><script src="fill.js"></script><script>CME.fillMount(1,document.getElementById("fillapp"))</script><script src="present.js"></script><footer id="foot"></footer>
 <script>
 (function(){
 var U=SITE.units[0];

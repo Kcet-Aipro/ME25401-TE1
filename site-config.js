@@ -26,7 +26,7 @@ window.SITE = {
         attendanceMarks:"1–5 (R2025 clause 11.3), added to each entry, entry capped at 100" },
   analytics: { endpoint: "https://script.google.com/macros/s/AKfycbwTOcoJLc5WsCgE1RPvJ2jDkwJ0L148HLXKlB3EF7JCw7aXvghRkKmh2OaXGRG6Cg5gOA/exec" /* register web app (Apps Script) */, showCounter:false },
   leaderboard: { optIn:true, top:10 },
-  ask: { faculty:false }
+  ask: { faculty:true }
 };
 /* Open a unit on its date, or at once in Self-learning mode once its pack is uploaded. ?today=YYYY-MM-DD previews a date. */
 (function(S){var q=new URLSearchParams(location.search).get("today"),d=new Date(),p=function(n){return(n<10?"0":"")+n},t=q||d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());var self=false;try{self=JSON.parse(localStorage.getItem("te1_mode"))==="self"}catch(e){}S.units.forEach(function(u){if(!u.ready&&S.packReady[u.n]&&(self||(S.openOn[u.n]&&t>=S.openOn[u.n])))u.ready=true})})(window.SITE);

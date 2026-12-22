@@ -13,7 +13,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 </style></head><body><div id="top"></div><main id="main">
 <h1>Unit II: Vapour Power Cycles</h1>
 <p class="lede">Carnot vapour cycle, the Rankine cycle and how to improve it: reheat, regeneration and combined cycles. 10 lectures and a slip test · CO1, CO2, CO3.</p>
-<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#anim">🎞️ Cycle animation</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#fill">🧩 Fill the word</a><a class="pill" href="#anim">🎞️ Cycle animation</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
 
 <section class="gc" aria-label="Golden Circle">
 <div class="why"><h3>Why</h3><p>Most of the electricity that reaches your village comes from steam: coal plants at Neyveli and Mettur, and the nuclear plant at Kalpakkam. Every one of them runs on the Rankine cycle, and a one-point gain in its efficiency saves lakhs of tonnes of coal a year.</p><p class="ta">உங்கள் ஊருக்கு வரும் மின்சாரத்தில் பெரும்பகுதி steam-ல் இருந்து வருகிறது: Neyveli, Mettur coal plant-கள், Kalpakkam nuclear plant. எல்லாமே Rankine cycle-ல் ஓடுகின்றன.</p></div>
@@ -34,6 +34,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <div class="b"><h4>5. Reheat and regeneration</h4><ul><li>Reheat: drier exhaust, small η gain; p_rh ≈ 0.2–0.25 pb</li><li>Open heater: y = (h3 − h2)/(h6 − h2)</li><li>Closed heater: pumped forward or trapped back</li></ul></div>
 <div class="b"><h4>6. Combined cycle</h4><ul><li>Gas turbine tops, steam cycle bottoms</li><li>η = η1 + η2 − η1η2</li><li>HRSG: pinch point limits steam</li></ul></div>
 </div></section>
+<section class="blk" id="fill"><h2>🧩 Fill the word</h2><p class="note">Test yourself on this unit's concept map: Easy, Medium or Hard. Your best score stays on this phone; you can also print a paper worksheet.</p><div id="fillapp"></div></section>
 
 <section class="blk" id="anim"><h2>🎞️ Cycle animation</h2>
 <p>Pick a cycle and watch the state move round it on the T–s and h–s diagrams. All states are computed live from IAPWS-IF97 steam properties, the same data as the Q&amp;A bank.</p>
@@ -74,7 +75,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <p>Q&amp;A bank with step-by-step solutions and the slide deck for Unit II are in the course folder.</p>
 <p><a class="btn" href="https://drive.google.com/file/d/1BWNBL9HmBJKqLkp41-Kvixc3sV9ytl-W/view" target="_blank" rel="noopener">📘 Q&amp;A bank (PDF)</a><a class="btn" href="https://drive.google.com/file/d/1WE9jEhfSIy6viony7usQJyCwzWjPg_cC/view" target="_blank" rel="noopener">📊 Slide deck</a><a class="btn alt" href="https://drive.google.com/drive/folders/1oY0N0SHyzCGiflUBtNnx3BWiQO_Oqu_1" target="_blank" rel="noopener">Unit II folder</a><a class="btn alt" href="https://drive.google.com/drive/folders/1G3HR6_UXk8z0funyU9kgcvhMSumCyYgw" target="_blank" rel="noopener">All units</a></p>
 <p class="note">NPTEL (from the syllabus): <a href="https://onlinecourses.nptel.ac.in/noc25_me36/preview" target="_blank" rel="noopener">noc25_me36</a> · <a href="https://onlinecourses.nptel.ac.in/noc24_me03/preview" target="_blank" rel="noopener">noc24_me03</a></p></section>
-</main><footer id="foot"></footer>
+</main><script src="fill-data.js"></script><script src="fill.js"></script><script>CME.fillMount(2,document.getElementById("fillapp"))</script><script src="present.js"></script><footer id="foot"></footer>
 <script>
 (function(){
 /* ---------- Today's path ---------- */

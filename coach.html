@@ -2,7 +2,14 @@
 <h1>AI Coach</h1>
 <p class="lede">Use an AI chat (Claude, ChatGPT, Gemini) as a patient tutor that explains, quizzes and checks your steps, never as a machine that does your work.</p>
 <p class="ta">AI-ஐ உங்கள் homework செய்யும் இயந்திரமாக அல்ல, பொறுமையான tutor-ஆகப் பயன்படுத்துங்கள்: விளக்கம் கேளுங்கள், quiz கேளுங்கள், உங்கள் steps-ஐச் சரிபார்க்கச் சொல்லுங்கள்.</p>
-<p class="toc noprint"><a class="pill" href="#rules">🛡️ Five rules</a><a class="pill" href="#build">🧩 Build your prompt</a><a class="pill" href="#cmp">⚖️ Weak vs strong</a><a class="pill" href="#after">✍️ After the chat</a></p>
+<p class="toc noprint"><a class="pill" href="#ask">🙋 Ask the class</a><a class="pill" href="#rules">🛡️ Five rules</a><a class="pill" href="#build">🧩 Build your prompt</a><a class="pill" href="#cmp">⚖️ Weak vs strong</a><a class="pill" href="#after">✍️ After the chat</a></p>
+<section class="blk" id="ask"><h2>🙋 Ask the class</h2>
+<p>Quick answers about marks, dates, tests and how to use this site, only from your faculty's approved list. For a topic doubt, use <a href="#build">Build your prompt</a> below or write it in your exit ticket.</p>
+<p class="ta">Marks, dates, tests பற்றிய கேள்விகள்: faculty அனுமதித்த பதில்கள் மட்டும்.<span class="pend">Tamil under review</span></p>
+<div class="notice"><b>Course questions only.</b> It cannot tell you your own marks. Do not type your name or register number here.</div>
+<form class="sb" id="sf" role="search"><input id="q" type="search" placeholder="For example: How do I get assignment marks?" aria-label="Your question" autocomplete="off"><button class="btn" type="submit">🔍 Find answer</button></form>
+<div class="chips" id="chips" aria-label="Common questions"></div><div id="res" aria-live="polite"></div>
+<details class="cat"><summary>📚 Browse all questions</summary><div id="cats"></div></details></section>
 <section class="blk" id="rules"><h2>🛡️ Five rules for using AI</h2>
 <ol class="steps">
 <li><b>Learn, don't copy.</b> Never submit AI text as your assignment, reflection or case study. Your faculty reads your own words.</li>
@@ -54,4 +61,4 @@ $('refl').value=CME.rd('te1_coach_r','');
 $('rsave').onclick=function(){var v=$('refl').value,w=CME.words(v);CME.wr('te1_coach_r',v);if(w<20){$('rmsg').textContent='Saved. Write '+(20-w)+' more words for it to count.';return}CME.actW('coachr',+$('pu').value,CME.today(),v);$('rmsg').textContent='✅ Saved and counted ('+w+' words).'};
 })();
 </script>
-</main><footer id="foot"></footer></body></html>
+</main><script src="faq-data.js"></script><script src="ask-class.js"></script><footer id="foot"></footer></body></html>

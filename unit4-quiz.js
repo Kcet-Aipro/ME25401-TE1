@@ -59,6 +59,6 @@ w:["Calorific value comes from a bomb calorimeter.","Right. Heat lost by gas = h
 w:["bsfc is infinite at no load (BP = 0).","Right. FP is nearly constant, so ηm and η_bt rise with load (C14).","Friction is a large share at quarter load.","Overload gives rich, smoky combustion."]},
 {s:"L9",k:"K2",q:"At full throttle, the torque of an SI engine peaks",o:["at the highest speed","at a medium speed, where volumetric efficiency is highest","at idle","at zero speed"],a:1,
 w:["At high speed ηv and torque fall.","Right. Torque follows ηv; BP keeps rising beyond peak torque (C15).","Idle is part throttle.","No power at zero speed."]},
-{s:"L9",k:"K1",q:"The smoke density of a diesel exhaust is measured with a",o:["Bosch or Hartridge smokemeter","Orsat apparatus only","rope brake","flame ionisation detector"],a:0,
-w:["Right. Bosch: filter-paper blackening; Hartridge: light absorption.","Orsat measures CO2, O2 and CO by volume.","A rope brake measures power.","An FID measures unburnt hydrocarbons."]}
+{s:"L9",k:"K2",q:"In a constant-speed test of a diesel engine, as the load rises from no load to full load, the brake specific fuel consumption",o:["falls, reaches a minimum near full load, then rises at overload","rises steadily from no load to full load","stays the same at every load","is lowest at no load"],a:0,
+w:["Right. At light load friction power is a large share, so bsfc is high; it is lowest near full load (C14).","No: bsfc falls first, because mechanical efficiency improves with load.","No: bsfc changes with load because mechanical efficiency changes.","No: at no load BP is zero, so bsfc is very high (infinite in theory)."]}
 ];
