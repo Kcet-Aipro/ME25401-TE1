@@ -2,7 +2,7 @@
 <style>[hidden]{display:none!important}.msg{white-space:pre-wrap;background:#f4f7fc;border-radius:8px;padding:10px;font-size:.95em;margin:6px 0}.when{font-size:.85em;color:#555}</style></head><body><div id="top"></div><main id="main">
 <h1>Class reminders (for the faculty)</h1>
 <p class="lede">Ready-made WhatsApp messages built from the session calendar and test dates. Tap <b>WhatsApp</b>: it opens with the message typed; choose the class group and tap Send. Or tap <b>Copy</b> and paste anywhere.</p>
-<p class="note">No names or marks are in these messages. Test dates are tentative until the exam cell confirms them. Tamil lines: <span class="pend">Tamil under review</span></p>
+<p class="note">No names or marks are in these messages. Test dates are tentative until the exam cell confirms them.</p>
 <div class="card"><p class="gamebar"><label>Messages for <input type="date" id="day"></label> <button type="button" class="btn alt" id="tod">Today</button></p></div>
 <div id="out"></div>
 <script>
@@ -34,8 +34,15 @@ function build(day){var C=[],T=CME.today();
   'ME25401 Exam Ladder: today\'s rung takes 5 minutes (one Part B card or one step of a Part C problem).\n'+U+'ladder.html\n\nஇன்னைக்கு Exam Ladder rung: 5 நிமிஷம் தான்.'));
  if(!C.length)C.push(card('No class or test reminder for this date','','Nothing scheduled. Pick another date, or send the weekly nudge on Monday.'));
  return C}
-function draw(){var day=$('day').value||CME.today(),C=build(day);
- $('out').innerHTML=C.map(function(c,i){return '<div class="card"><h2 style="margin-top:0">'+CME.esc(c.t)+'</h2>'+(c.w?'<p class="when">'+CME.esc(c.w)+'</p>':'')+'<div class="msg">'+CME.esc(c.x)+'</div>'+(c.w?'<p class="gamebar"><button type="button" class="btn alt" data-cp="'+i+'">Copy</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(c.x)+'">WhatsApp</a></p>':'')+'</div>'}).join('');
+function general(){return [
+ card('Daily 15 minutes','Any day, morning or evening','ME25401 daily 15 minutes:\n1. Today\'s path (5 min)\n2. Five quiz questions (5 min)\n3. Exit ticket or the Exam Ladder rung (5 min)\n'+U+'\n\nதினமும் 15 நிமிஷம் போதும்: Today\'s path, 5 quiz கேள்விகள், exit ticket அல்லது Exam Ladder.'),
+ card('Exit ticket after class','Evening of a class day','Did you send today\'s exit ticket? It takes 1 minute. Your doubt reaches me and I answer it in the next class.\nIt is in today\'s session card on the unit page: '+U+'\n\nஇன்னைக்கு exit ticket அனுப்பிட்டீங்களா? 1 நிமிஷம் தான்; உங்க doubt அடுத்த class-ல clear ஆகும்.'),
+ card('Missed a class?','After a holiday or leave','Missed a class? Catch up in 10 minutes: open that date\'s session card, watch the video and try the quiz.\nSession calendar: '+U+'calendar.html\n\nClass miss ஆச்சா? அந்த session card-ல video, quiz பாத்து 10 நிமிஷத்துல catch up பண்ணுங்க.'),
+ card('Team challenge','Once a week','Team challenge this week: finish one Boss Battle together. Every member who plays lifts the team score.\nTeam arena: '+U+'arena.html\nBoss Battles: '+U+'boss.html\n\nஇந்த வாரம் team-ஆ சேர்ந்து ஒரு Boss Battle முடிங்க.'),
+ card('Stuck on a doubt?','Any day','Stuck? Ask the class first for an instant answer, or write the doubt in your exit ticket.\n'+U+'coach.html#ask\n\nDoubt இருந்தா Ask the class பாருங்க, இல்லன்னா exit ticket-ல எழுதுங்க.'),
+ card('No phone or data today?','When needed','No phone or data? Hand in the same work on paper (quiz sheet, concept map, reflection). It counts the same for your assignment marks.\n\nPhone இல்லன்னா அதே work-ஐ paper-ல கொடுக்கலாம்; marks அதே மாதிரி தான்.')]}
+function draw(){var day=$('day').value||CME.today(),C=build(day).concat([{h:'Any day: class-group messages for steady participation'}]).concat(general());
+ $('out').innerHTML=C.map(function(c,i){if(c.h)return '<h2 style="margin-top:24px">'+CME.esc(c.h)+'</h2>';return '<div class="card"><h2 style="margin-top:0">'+CME.esc(c.t)+'</h2>'+(c.w?'<p class="when">'+CME.esc(c.w)+'</p>':'')+'<div class="msg">'+CME.esc(c.x)+'</div>'+(c.w?'<p class="gamebar"><button type="button" class="btn alt" data-cp="'+i+'">Copy</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(c.x)+'">WhatsApp</a></p>':'')+'</div>'}).join('');
  $('out').querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){var t=C[+b.dataset.cp].x,ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fb(t);ok()});else{fb(t);ok()}}})}
 function fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
