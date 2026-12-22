@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><title>Class reminders | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>[hidden]{display:none!important}.msg{white-space:pre-wrap;background:#f4f7fc;border-radius:8px;padding:10px;font-size:.95em;margin:6px 0}.when{font-size:.85em;color:#555}</style></head><body><div id="top"></div><main id="main">
+<h1>Class reminders (for the faculty)</h1>
+<p class="lede">Ready-made WhatsApp messages built from the session calendar and test dates. Tap <b>WhatsApp</b>: it opens with the message typed; choose the class group and tap Send. Or tap <b>Copy</b> and paste anywhere.</p>
+<p class="note">No names or marks are in these messages. Test dates are tentative until the exam cell confirms them. Tamil lines: <span class="pend">Tamil under review</span></p>
+<div class="card"><p class="gamebar"><label>Messages for <input type="date" id="day"></label> <button type="button" class="btn alt" id="tod">Today</button></p></div>
+<div id="out"></div>
+<script>
+(function(){
+var S=window.SITE||{},U=S.siteUrl||'',RM=['','I','II','III','IV','V','VI'],$=function(i){return document.getElementById(i)};
+function d0(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function nice(s){return d0(s).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}
+function add(s,k){var d=d0(s);d.setDate(d.getDate()+k);return CME.ymd(d)}
+function un(r){return RM.indexOf(r)}
+function card(title,when,text){return {t:title,w:when,x:text}}
+function tests(){var L=SCHEDULE.filter(function(x){return x.t==='Slip test'}).map(function(x){return {name:'Slip Test '+({I:1,II:2,III:3,V:4})[x.u]+' (Unit '+x.u+')',units:[x.u],d:x.d}});
+ (S.exams||[]).forEach(function(e){var m=e.units.split(/[–-]/),a=un(m[0].trim()),b=un((m[1]||m[0]).trim()),us=[];for(var i=a;i<=b;i++)us.push(RM[i]);L.push({name:e.name.replace(' (tentative)',''),units:us,d:e.d,ese:/End-semester/.test(e.name)})});
+ return L.sort(function(a,b){return a.d<b.d?-1:1})}
+function revLinks(us){return us.map(function(r){return 'Unit '+r+' revision: '+U+'unit'+un(r)+'.html#rev'}).join('\n')}
+function build(day){var C=[],T=CME.today();
+ var ses=SCHEDULE.filter(function(x){return x.d===day&&x.t!=='Slip test'});
+ ses.forEach(function(s){var n=un(s.u);if(n<1)return;
+  C.push(card('Today\'s class: session '+s.n,'Send in the morning of '+nice(day),
+   'ME25401 Thermal Engineering-I, '+nice(day)+' ('+s.p.split(' · ')[0]+')\nSession '+s.n+': '+s.topic+'\n\nBefore class (5 min): Today\'s path\n'+U+'unit'+n+'.html#path\nAfter class (1 min): exit ticket in the session card\n'+U+'unit'+n+'.html#s'+s.n+'\nVideos for this unit: '+U+'unit'+n+'.html#vids\n\nClass-க்கு முன் 5 நிமிஷம் Today\'s path பாருங்க; class முடிஞ்சதும் 1 நிமிஷத்துல exit ticket அனுப்புங்க.'))});
+ tests().forEach(function(t){var k=Math.round((d0(t.d)-d0(day))/864e5);
+  if(k===3||k===1){var tag=k===3?'3 days to go':'tomorrow';
+   C.push(card(t.name+': '+tag,'Test on '+nice(t.d),
+    t.name+(t.ese?'':' (tentative)')+' is '+(k===1?'TOMORROW':'on '+nice(t.d))+'. Units '+t.units.join(', ')+'.\n\n'+(k===3?'Plan: '+(t.units.length>3?'two units a day':'one unit a day')+'. Concept map, key formulas, then 5 quiz questions.\n'+revLinks(t.units)+'\nMock test and unit drill: '+U+'mock.html':'Tonight: read the revision sheet and the last-24-hours list only, then sleep early.\n'+U+'last24.html\n'+revLinks(t.units))+'\n\n'+(k===3?(t.units.length>3?'ஒரு நாளுக்கு இரண்டு units':'ஒரு நாளுக்கு ஒரு unit')+': concept map, formulas, அப்புறம் 5 quiz கேள்விகள்.':'இன்னைக்கு revision sheet மட்டும் படிச்சுட்டு சீக்கிரம் தூங்குங்க. All the best!')))}});
+ var dow=d0(day).getDay();
+ if(dow===1&&day<='2027-04-30'){var ca=(S.strands&&S.strands.split)||'2027-02-26',part=day<=ca?'CA-I (closes '+nice(ca)+')':'CA-II';
+  C.push(card('Weekly participation nudge','Mondays',
+   'ME25401 this week: 15 minutes a day is enough.\nYour passport for '+part+' has 5 strands, 1 mark each:\n• Habit: open the site on most days\n• Learn: tick Done and send the exit ticket\n• Practise: finish the Exam Ladder rung\n• Apply: one Industry Mission or case\n• Team: one Boss Battle with your team\nCheck your passport: '+U+'progress.html#pass\n\nஒரு நாளுக்கு 15 நிமிஷம் போதும். உங்க passport-ல 5 strands; ஒவ்வொன்றுக்கும் 1 mark. My passport-ல பாருங்க.'))}
+ if(dow>=1&&dow<=5&&day>='2027-01-18'&&day<='2027-04-30')C.push(card('Exam Ladder (daily)','Any weekday evening',
+  'ME25401 Exam Ladder: today\'s rung takes 5 minutes (one Part B card or one step of a Part C problem).\n'+U+'ladder.html\n\nஇன்னைக்கு Exam Ladder rung: 5 நிமிஷம் தான்.'));
+ if(!C.length)C.push(card('No class or test reminder for this date','','Nothing scheduled. Pick another date, or send the weekly nudge on Monday.'));
+ return C}
+function draw(){var day=$('day').value||CME.today(),C=build(day);
+ $('out').innerHTML=C.map(function(c,i){return '<div class="card"><h2 style="margin-top:0">'+CME.esc(c.t)+'</h2>'+(c.w?'<p class="when">'+CME.esc(c.w)+'</p>':'')+'<div class="msg">'+CME.esc(c.x)+'</div>'+(c.w?'<p class="gamebar"><button type="button" class="btn alt" data-cp="'+i+'">Copy</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(c.x)+'">WhatsApp</a></p>':'')+'</div>'}).join('');
+ $('out').querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){var t=C[+b.dataset.cp].x,ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fb(t);ok()});else{fb(t);ok()}}})}
+function fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+$('day').value=CME.today();$('day').onchange=draw;$('tod').onclick=function(){$('day').value=CME.today();draw()};draw();
+})();
+</script>
+</main><footer id="foot"></footer></body></html>
