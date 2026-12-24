@@ -19,6 +19,12 @@ function run(){var box=document.getElementById('nudge');if(!box)return;
  /* Welcome back after a gap */
  var D=CME.rd('te1_days',[]).filter(function(d){return d<T}).sort(),last=D[D.length-1];
  if(last&&last<=add(T,-3))N.unshift(['👋','Welcome back! Start small: today\'s 2-minute Daily below.','#daily']);
+ /* Your next small step (always one): the latest taught session's Core, else a mistake to redo, else the Daily */
+ var DN=CME.done?CME.done():{},lt=SCHEDULE.filter(function(x){return x.t==='Lecture'&&x.d<=T&&x.d>=add(T,-7)&&CME.unitOf(x.n)}).filter(function(x){return !DN['u'+CME.unitOf(x.n)+'s'+x.n]}).pop(),step;
+ if(!CME.prof().reg)step=['👣','Your next small step: join the class register (Orientation, step 7), 1 minute.','orientation.html#join'];
+ else if(lt)step=['👣','Your next small step: ✅ Core of S'+lt.n+' ('+lt.topic.split(':')[0]+'), about 15 minutes.','unit'+CME.unitOf(lt.n)+'.html#s'+lt.n];
+ else{var mi=Object.keys(CME.rd('te1_mist',{})).length;step=mi?['👣','Your next small step: redo '+mi+' quiz mistake'+(mi>1?'s':'')+' (right twice and they leave the list).','progress.html#mist']:['👣','Your next small step: today\'s 2-minute Daily below.','#daily']}
+ N=N.filter(function(n){return n[2]!==step[2]});N.unshift(step);
  var h=N.slice(0,2).map(function(n){return '<p style="margin:6px 0">'+n[0]+' <a href="'+n[2]+'">'+CME.esc(n[1])+'</a></p>'}).join('');
  box.innerHTML=h;box.hidden=!h;
  var EP=(SITE.analytics||{}).endpoint;if(EP&&navigator.onLine!==false)fetch(EP+'?action=news').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&d.said){box.insertAdjacentHTML('afterbegin','<p style="margin:6px 0"><b>📣 You said, we did:</b> '+CME.esc(d.said)+'</p>');box.hidden=false}}).catch(function(){})}
