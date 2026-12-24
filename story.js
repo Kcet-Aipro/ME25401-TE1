@@ -11,11 +11,14 @@ var KARTHI='<svg class="karthi" viewBox="0 0 64 64" aria-hidden="true"><circle c
 function card(un,n,c,title){
  var P=CME.rd('te1_pred',{}),k=un+'s'+n,pr='';
  if(c.p){var q=c.p,done=P[k];
-  pr='<div class="pred" data-k="'+k+'"><p><b>🔮 Predict first:</b> '+CME.esc(q[0])+' …</p><p class="opts">'+q[1].map(function(o,i){return '<button type="button" class="btn alt" data-i="'+i+'"'+(done!=null?' disabled':'')+'>'+CME.esc(o)+'</button>'}).join(' ')+'</p>'
+  pr='<div class="pred" data-k="'+k+'"><p><b>🔮 Predict first</b> <span class="tag">⭐ Stretch</span>: '+CME.esc(q[0])+' …</p><p class="opts">'+q[1].map(function(o,i){return '<button type="button" class="btn alt" data-i="'+i+'"'+(done!=null?' disabled':'')+'>'+CME.esc(o)+'</button>'}).join(' ')+'</p>'
    +'<p class="why"'+(done==null?' hidden':'')+'>'+(done!=null?(done===q[2]?'✅ ':'💡 ')+CME.esc(q[3]):'')+'</p></div>'}
  return '<div class="story">'+KARTHI+'<div class="sb"><p class="st"><b>📖 '+CME.esc(title)+'</b> '+CME.lisBtn(c.s+' Where the analogy breaks: '+c.b,c.ta)+'</p>'
   +'<p>'+CME.esc(c.s)+'</p><p class="brk"><b>⚠️ Where the analogy breaks:</b> '+CME.esc(c.b)+'</p><p class="ta">'+CME.esc(c.ta)+'</p>'+pr+'</div></div>'}
-CME.story=function(){var m=/unit(\d)\.html$/.exec(location.pathname)||/unit(\d)\.html$/.exec(location.href);if(!m||!document.getElementById('sess'))return;var un=+m[1];
+CME.coreTags=function(){var sb=document.getElementById('sess');if(!sb||sb.dataset.core)return;sb.dataset.core=1;
+ sb.insertAdjacentHTML('beforebegin','<p class="corekey">✅ <b>Core</b>: about 15 minutes, for every learner (sketch, worked example, reflect, Done). ⭐ <b>Stretch</b>: extra practice for higher marks.</p><p class="ta">✅ Core எல்லோருக்கும் (சுமார் 15 நிமிடம்). ⭐ Stretch விருப்பம்.</p>');
+ sb.querySelectorAll('ol.steps').forEach(function(ol){[].forEach.call(ol.children,function(li,i){var st=i>=2||/^\s*(Try|Extend)/i.test(li.textContent);li.classList.add(st?'stx':'core');li.insertAdjacentHTML('afterbegin','<span class="tag">'+(st?'⭐':'✅')+'</span> ')})})};
+CME.story=function(){var m=/unit(\d)\.html$/.exec(location.pathname)||/unit(\d)\.html$/.exec(location.href);if(!m||!document.getElementById('sess'))return;var un=+m[1];CME.coreTags();
  var sc=document.createElement('script');sc.src='story-data.js';sc.onload=function(){var U=(window.STORY||{})[un];if(!U)return;
   Object.keys(U.c).forEach(function(n){var box=document.querySelector('#s'+n+' .in');if(box)box.insertAdjacentHTML('afterbegin',card(un,n,U.c[n],U.t))});
   document.querySelectorAll('#sess .pred button').forEach(function(b){b.onclick=function(){var w=b.closest('.pred'),k=w.dataset.k,n=k.split('s')[1],q=U.c[n].p,i=+b.dataset.i,P=CME.rd('te1_pred',{});

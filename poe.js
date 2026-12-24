@@ -18,7 +18,7 @@ var POE={
  jet:[['Raise the bypass ratio from 0 to 5 with the same core. The propulsive efficiency will',['rise','fall','stay the same'],0,'Moving more air at a lower jet speed brings the jet speed closer to flight speed: η_p = 2u/(u + u_jet) rises.'],
  ['At the same flight speed, raise the jet speed. Thrust rises, but the propulsive efficiency',['rises','falls','stays the same'],1,'A faster jet wastes more kinetic energy behind the aircraft, so η_p falls.']]}};
 function box(un,sec,L){var P=CME.rd('te1_pred',{});
- return '<div class="poe"><p><b>🔮 Predict, then watch</b> <span class="note">Commit to an answer before you move the controls; then check it on the simulator and explain why.</span></p>'+L.map(function(q,j){var k=un+sec+j,d=P[k];
+ return '<div class="poe"><p><b>🔮 Predict, then watch</b> <span class="tag">⭐ Stretch</span> <span class="note">Commit to an answer before you move the controls; then check it on the simulator and explain why.</span></p>'+L.map(function(q,j){var k=un+sec+j,d=P[k];
   return '<div class="pred" data-k="'+k+'" data-j="'+j+'"><p>'+CME.esc(q[0])+' …</p><p class="opts">'+q[1].map(function(o,i){return '<button type="button" class="btn alt'+(d!=null&&i===q[2]?' ok':'')+'" data-i="'+i+'"'+(d!=null?' disabled':'')+'>'+CME.esc(o)+'</button>'}).join(' ')+'</p><p class="why"'+(d==null?' hidden':'')+'>'+(d!=null?(d===q[2]?'✅ ':'💡 ')+CME.esc(q[3]):'')+'</p></div>'}).join('')+'</div>'}
 CME.poe=function(un){var U=POE[un];if(!U)return;Object.keys(U).forEach(function(sec){var s=document.getElementById(sec);if(!s)return;var h=s.querySelector('h2');if(!h)return;
  h.insertAdjacentHTML('afterend',box(un,sec,U[sec]));

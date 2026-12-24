@@ -3,6 +3,7 @@ window.SITE = {
   course: "ME25401", title: "Thermal Engineering – I",
   siteUrl: "https://kcet-aipro.github.io/ME25401-TE1/",
   regulation: "R2025", cohort: "2026–27", startDate: "2026-12-21",
+  myRecord: false,   /* My record (PIN): set true after PINs are issued (menu ME25401 > Generate PINs) */
   updated: "19 Dec 2026",
   /* s0 = first session number of the unit in schedule.js */
   units: [

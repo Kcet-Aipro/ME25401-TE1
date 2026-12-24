@@ -96,3 +96,4 @@ main section[id]{scroll-margin-top:var(--hdr,110px)}
 #game .bch{text-align:left;white-space:normal;min-height:40px}#fb{background:#f1f8e9;border-radius:6px;padding:6px 8px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.rcard{border:1px solid #ddd;border-radius:10px;padding:8px 12px;background:#fffdf7}.rcard h3{margin:4px 0}#dec td{min-width:70px;height:30px}@media print{#run .noprint{display:none!important}.rcard{break-inside:avoid}#dec{break-before:page}}
 .sq{margin:8px 0}.sq .btn{margin:2px 4px 2px 0;min-height:36px}.sq .btn.ok{outline:2px solid #2e7d32}.sq .why,#sres{background:#f1f8e9;border-radius:6px;padding:6px 8px}
+.corekey{background:#f6fbf6;border-left:4px solid #2e7d32;padding:6px 10px;border-radius:6px;margin:6px 0}.tag{font-size:.85em;white-space:nowrap}ol.steps li.stx{color:#555}

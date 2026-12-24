@@ -1,7 +1,7 @@
 /* My record: the student's own attendance and marks from the class register, behind a 4-digit PIN.
    The PIN is never stored on the phone; the reply is shown once and not saved. */
 (function(){
-CME.myrec=function(){var box=document.getElementById('recbox');if(!box)return;var p=CME.prof();
+CME.myrec=function(){var box=document.getElementById('recbox');if(!box)return;if(!SITE.myRecord){var sec=document.getElementById('rec');if(sec)sec.hidden=true;return}var p=CME.prof();
  if(!p.reg){box.innerHTML='<p class="note">Join the class register first (Orientation, step 7). Then enter the PIN your faculty gave you on paper.</p>';return}
  box.innerHTML='<p>Register number ending …'+CME.esc(p.reg.slice(-3))+'</p><p class="gamebar"><label>PIN <input id="rpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="width:6em"></label> <button type="button" class="btn" id="rgo">Show my record</button></p><div id="rout"></div>';
  var out=document.getElementById('rout'),go=document.getElementById('rgo'),pin=document.getElementById('rpin');
