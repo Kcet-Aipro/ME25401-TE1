@@ -79,3 +79,14 @@ main section[id]{scroll-margin-top:var(--hdr,110px)}
 @media(max-width:640px){.kb{padding:4px 8px}.kb img{width:auto;max-width:100%;max-height:54px}
 .nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;position:sticky;top:0}
 .nav>*{flex:0 0 auto}.nav button.tatog{margin:6px 4px;padding:4px 10px;font-size:13px}}
+
+.story{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.story .sb{flex:1;min-width:0}.story p{margin:4px 0}.story .st{margin-top:0}.story .brk{font-size:.93em;color:#5a4300}
+.karthi{width:54px;height:54px;flex:none}.karthi .eyes{transform-origin:32px 29px;animation:kblink 5s infinite}
+.karthi .hand{transform-origin:50px 50px}.karthi.wave .hand,.story:hover .karthi .hand{animation:kwave .9s ease-in-out 2}
+@keyframes kblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes kwave{0%,100%{transform:rotate(0)}30%{transform:rotate(-18deg)}60%{transform:rotate(12deg)}}
+.pred{border-top:1px dashed #e0c48a;margin-top:6px;padding-top:6px}.pred .opts .btn{margin:2px 4px 2px 0;min-height:36px}.pred .btn.ok{outline:2px solid #2e7d32}
+@media (prefers-reduced-motion:reduce){.karthi .eyes,.karthi .hand{animation:none!important}}
+@media (max-width:480px){.story{display:block}.karthi{width:44px;height:44px;float:left;margin:0 8px 2px 0}}
+.lis{min-height:32px}
