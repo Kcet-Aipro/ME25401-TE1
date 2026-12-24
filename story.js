@@ -1,7 +1,7 @@
 /* Story cards with the guide "Karthi": a short story, where the analogy breaks, a Thanglish line, Listen,
    and an optional predict-first question (commit an answer, then see why). Nothing is sent; predictions stay on the phone. */
 (function(){
-var KARTHI='<svg class="karthi" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e8eef8"/>'
+var KARTHI=CME.KARTHI='<svg class="karthi" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e8eef8"/>'
  +'<path d="M14 60c2-11 9-16 18-16s16 5 18 16" fill="#1f3864"/><path d="M27 44l5 7 5-7" fill="#fff"/>'
  +'<ellipse cx="32" cy="29" rx="12" ry="14" fill="#c98e63"/><path d="M20 25c0-9 5-14 12-14s12 5 12 14c-3-5-7-7-12-7s-9 2-12 7z" fill="#2b2b2b"/>'
  +'<g class="eyes"><circle cx="27" cy="29" r="1.6" fill="#222"/><circle cx="37" cy="29" r="1.6" fill="#222"/></g>'

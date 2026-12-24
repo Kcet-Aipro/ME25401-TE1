@@ -8,7 +8,7 @@ CME.fillMount=function(u,el){
  var D=(window.FILL||{})[u];if(!D){el.innerHTML='<p class="note">Fill the word for this unit is coming soon.</p>';return}
  var P=CME.rd('te1_fill',{best:{}}),F=null;
  function best(l){var b=P.best[u+l];return b==null?'':' · best '+b+'%'}
- function home(){F=null;el.innerHTML='<div class="ff"><p>Each sentence is from this map, with one word missing. Tap a word below, then tap the dashed box where it belongs. A wrong try is fine: you get a hint and you try again. Finishing a level earns XP, whatever your score.</p><div class="lv">'+Object.keys(LV).map(function(l){return '<button class="btn" type="button" data-l="'+l+'">'+LV[l].n+' · '+LV[l].k+' blanks'+best(l)+'</button>'}).join('')+'</div><p><button class="btn alt" type="button" id="fpb">🖨️ Print the blank worksheet (paper route)</button></p></div><div id="fpr" style="display:none"></div>';
+ function home(){F=null;el.innerHTML='<div class="ff"><p>Each sentence is from this map, with one word missing. Tap a word below, then tap the dashed box where it belongs (on a computer you can also drag the word into the box). A wrong try is fine: you get a hint and you try again. Finishing a level earns XP, whatever your score.</p><div class="lv">'+Object.keys(LV).map(function(l){return '<button class="btn" type="button" data-l="'+l+'">'+LV[l].n+' · '+LV[l].k+' blanks'+best(l)+'</button>'}).join('')+'</div><p><button class="btn alt" type="button" id="fpb">🖨️ Print the blank worksheet (paper route)</button></p></div><div id="fpr" style="display:none"></div>';
   el.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){start(b.dataset.l)}});el.querySelector('#fpb').onclick=print}
  function start(l){var all=D.items,pick=shuf(all).slice(0,LV[l].k),ans=pick.map(function(x){return x.a}),oth=shuf(all.filter(function(x){return ans.indexOf(x.a)<0}).map(function(x){return x.a})).slice(0,LV[l].x);
   F={l:l,items:pick,bank:shuf(ans.concat(oth)),done:{},wrong:{},first:0,chip:null,gap:null,over:false};draw()}
@@ -20,6 +20,8 @@ CME.fillMount=function(u,el){
   el.innerHTML=h+'</div>';
   el.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){F.gap=F.gap===+b.dataset.g?null:+b.dataset.g;draw();try2()}});
   el.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){if(b.disabled)return;F.chip=F.chip===b.dataset.c?null:b.dataset.c;draw();try2()}});
+  if(window.matchMedia('(pointer:fine)').matches){el.querySelectorAll('[data-c]').forEach(function(b){if(b.disabled)return;b.draggable=true;b.ondragstart=function(e){e.dataTransfer.setData('text/plain',b.dataset.c);b.classList.add('on')}});
+   el.querySelectorAll('[data-g]').forEach(function(g){g.ondragover=function(e){e.preventDefault();g.classList.add('on')};g.ondragleave=function(){g.classList.remove('on')};g.ondrop=function(e){e.preventDefault();F.chip=e.dataTransfer.getData('text/plain');F.gap=+g.dataset.g;try2()}})}
   var a=el.querySelector('#fag'),b2=el.querySelector('#fhm');if(a){a.onclick=function(){start(F.l)};b2.onclick=home}}
  function try2(){if(F.gap==null||F.chip==null)return;var i=F.gap,c=F.chip;F.gap=null;F.chip=null;
   if(F.items[i].a===c){F.done[i]=1;if(!F.wrong[i])F.first++;if(Object.keys(F.done).length===F.items.length){F.over=true;var p=Math.round(F.first/F.items.length*100);if(P.best[u+F.l]==null||p>P.best[u+F.l])P.best[u+F.l]=p;CME.wr('te1_fill',P);CME.act('fill',u,'L'+F.l,20);CME.xp(10)}draw()}

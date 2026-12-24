@@ -22,6 +22,8 @@ function run(){var box=document.getElementById('passbox');if(!box)return;
  [1,2].forEach(function(w){var S=count(w),got=S.filter(function(s){return s[2]>=s[3]}).length;
   h+='<div class="card"'+(w===cur?' style="border:2px solid var(--navy)"':'')+'><h3>CA-'+(w===1?'I (Units I–III)':'II (Units IV–VI)')+(w===cur?' <span class="pill">now</span>':'')+'</h3><p><b>'+got+' / 5 strands</b> · Part 1: '+(45+got)+' / 50 (everyone starts at 45)</p><ul class="plain" style="list-style:none;padding:0">'+
   S.map(function(s){var ok=s[2]>=s[3];return '<li style="margin:8px 0">'+(ok?'✅':'⬜')+' <b>'+s[0]+'</b> '+Math.min(s[2],s[3])+' / '+s[3]+' <span class="note">· '+(ok?s[1]:s[4])+'</span></li>'}).join('')+'</ul></div>'});
+ var cg=count(cur).filter(function(s){return s[2]>=s[3]}).length,SN=CME.rd('te1_strseen',{}),sk='w'+cur;
+ if(cg>(SN[sk]||0)){h='<div class="story">'+(CME.KARTHI||'')+'<div class="sb"><p><b>Well done!</b> You earned '+(cg-(SN[sk]||0)===1?'a new strand':'new strands')+': now '+cg+' / 5 in CA-'+(cur===1?'I':'II')+'. Small steps every day make an engineer. Keep going! 👏</p><p class="ta">சூப்பர்! ஒவ்வொரு நாளும் சின்ன சின்ன step தான் ஒரு engineer-ஐ உருவாக்கும். தொடருங்க! 👏</p></div></div>'+h;SN[sk]=cg;CME.wr('te1_strseen',SN)}
  var x=CME.xp(),L=CME.level(x);
  box.innerHTML='<p><span class="pill">'+L.name+'</span><span class="pill">'+x+' XP</span></p>'+h+'<p class="note">The split date '+CME.fmt(E)+' is tentative until the college calendar is out. Paper work recorded by your teacher also counts, so the register is the final word.</p>'}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
