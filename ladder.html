@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><title>Exam Ladder | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="ladder-data.js"></script>
+<!doctype html><html lang="en"><head><title>Exam Ladder | ME25401 Thermal Engineering – I</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="ladder-data.js"></script><script src="mistakes.js"></script>
 <style>
 .fc{min-height:150px;cursor:pointer}.fc .back{border-top:2px dashed var(--rule);margin-top:12px;padding-top:10px}
 .fc .back p,.step p,.qbox p{margin:.4em 0}.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
@@ -10,7 +10,7 @@ table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto}td,t
 <h1>Exam Ladder</h1>
 <p class="lede">Climb one rung a day: 10 Part B cards and one Part C problem, about 15 minutes. Cards you know come back later; cards you miss come back tomorrow.</p>
 <p class="ta">தினமும் ஒரு படி: 10 Part B cards + ஒரு Part C problem, சுமார் 15 நிமிடம். தெரிந்த card பிறகு வரும்; தவறிய card நாளை மீண்டும் வரும்.</p>
-<p class="toc noprint"><a class="pill" href="#today">🏁 Today</a><a class="pill" href="#cards">🃏 Part B cards</a><a class="pill" href="#coach">🪜 Part C step coach</a><a class="pill" href="#co">🎯 CO meter</a></p>
+<p class="toc noprint"><a class="pill" href="#today">🏁 Today</a><a class="pill" href="#cards">🃏 Part B cards</a><a class="pill" href="#coach">🪜 Part C step coach</a><a class="pill" href="#spot">🔍 Spot the mistake</a><a class="pill" href="#co">🎯 CO meter</a></p>
 
 <section class="blk" id="today"><h2>🏁 Today's rung</h2><div class="card" id="tbox"></div></section>
 
@@ -86,4 +86,4 @@ function meter(){var A={};function put(cs,v,w){cs.forEach(function(k){var o=A[k]
 build();prob();today();meter();
 })();
 </script>
-</main><script src="present.js"></script><footer id="foot"></footer></body></html>
+</main><script src="present.js"></script><footer id="foot"></footer><script>CME.spot&&CME.spot()</script></body></html>
