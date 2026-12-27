@@ -15,7 +15,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 </style></head><body><div id="top"></div><main id="main">
 <h1>Unit IV: IC Engine Testing and Performance</h1>
 <p class="lede">Performance parameters; measuring brake power, indicated power, fuel and air; friction power by Willans line, motoring, retardation and Morse test; heat balance; performance characteristics. 9 lectures, a spreadsheet activity and a slip test · CO2, CO3, CO4.</p>
-<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#fill">🧩 Fill the word</a><a class="pill" href="#bed">🔧 Virtual test bed</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
+<p class="toc noprint"><a class="pill" href="#path">🗺️ Today's path</a><a class="pill" href="#map">🧠 Concept map</a><a class="pill" href="#bed">🔧 Virtual test bed</a><a class="pill" href="#fill">🧩 Fill the word</a><a class="pill" href="#apply">🧮 Apply it</a><a class="pill" href="#quiz">🎮 Quiz</a><a class="pill" href="#rev">📄 Revision sheet</a><a class="pill" href="#drive">📁 Materials</a></p>
 
 <section class="gc" aria-label="Golden Circle">
 <div class="why"><h3>Why</h3><p>When a company claims "40 km per litre" or a pump-set "5 HP", someone has tested the engine to prove it. Test engineers in R&amp;D labs, service centres and certification agencies earn their living with exactly these measurements.</p><p class="ta">"40 km per litre", "5 HP" என்று சொல்லும் ஒவ்வொரு claim-க்கும் பின்னால் engine test உள்ளது. R&amp;D lab, service centre-களில் test engineer-கள் இதையே செய்கிறார்கள்.</p></div>
@@ -36,7 +36,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <div class="b"><h4>5. Heat balance</h4><ul><li>Fuel = BP + cooling water + exhaust + unaccounted</li><li>Q<sub>cw</sub> = ṁ<sub>w</sub>c<sub>w</sub>ΔT</li><li>Q<sub>ex</sub> = (ṁ<sub>a</sub> + ṁ<sub>f</sub>)c<sub>pg</sub>(T<sub>ex</sub> − T<sub>room</sub>)</li></ul></div>
 <div class="b"><h4>6. Characteristics</h4><ul><li>Constant speed: bsfc lowest near full load</li><li>Full throttle: torque peaks at medium speed</li><li>Variable speed: BP and torque vs N</li></ul></div>
 </div></section>
-<section class="blk" id="fill"><h2>🧩 Fill the word</h2><p class="note">Test yourself on this unit's concept map: Easy, Medium or Hard. Your best score stays on this phone; you can also print a paper worksheet.</p><div id="fillapp"></div></section>
+
 
 <section class="blk" id="bed"><h2>🔧 Virtual test bed</h2>
 <p>A single-cylinder four-stroke diesel engine (bore 200 mm, stroke 300 mm) on a rope brake (drum 1.20 m, rope 20 mm), as in C9. Set the dead load and speed, read the dials, then press <b>Take reading</b>. The curves build up as you take readings at different loads.</p>
@@ -48,7 +48,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <p class="gamebar noprint"><button class="btn" id="b_take" type="button">📋 Take reading</button><button class="btn alt" id="b_clr" type="button">Clear readings</button></p>
 <div class="two"><canvas class="cv" id="cbed" width="520" height="340" aria-label="Performance curves"></canvas><div class="tw"><table class="st" id="btab"><thead><tr><th>#</th><th>N</th><th>BP kW</th><th>bsfc</th><th>η<sub>bt</sub> %</th><th>η<sub>m</sub> %</th></tr></thead><tbody></tbody></table></div></div></div></section>
 
-<section class="blk" id="depl"><h2>🚌 Depot story</h2><p>Bus 27 smokes and burns too much diesel. Test it, find the weak cylinder and decide what to fix, at the lowest cost. <a class="btn" href="depot.html">Play the story</a></p></section><section class="blk" id="apply"><h2>🧮 Apply it: problem generator</h2>
+<section class="blk" id="fill"><h2>🧩 Fill the word</h2><p class="note">Test yourself on this unit's concept map: Easy, Medium or Hard. Your best score stays on this phone; you can also print a paper worksheet.</p><div id="fillapp"></div></section><section class="blk" id="depl"><h2>🚌 Depot story</h2><p>Bus 27 smokes and burns too much diesel. Test it, find the weak cylinder and decide what to fix, at the lowest cost. <a class="btn" href="depot.html">Play the story</a></p></section><section class="blk" id="apply"><h2>🧮 Apply it: problem generator</h2>
 <p>A new problem every time. Work it on paper, enter your two answers, then check. The full working opens after you try.</p>
 <div class="card"><p class="gamebar noprint"><select id="gcyc" aria-label="Problem type"><option value="full">Full performance test (C9)</option><option value="morse">Morse test (C11)</option><option value="heat">Heat balance (C12)</option><option value="willans">Willans line (C13)</option></select><button class="btn" id="gnew" type="button">New problem</button></p>
 <div id="gq"></div>

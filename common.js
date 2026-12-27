@@ -93,9 +93,9 @@ CME.vids=function(){var m=/^unit(\d)\.html$/.exec(cur);if(!m||!document.getEleme
   var rows=[];SCHEDULE.filter(function(s){return CME.unitOf(s.n)===un}).forEach(function(s){var L=(V[s.n]||[]).map(li).filter(Boolean);if(!L.length)return;
    rows.push('<details class="s"><summary><span class="chip">S'+s.n+'</span>'+CME.esc(s.topic)+' <span class="note">('+L.length+')</span></summary><ul>'+L.join('')+'</ul></details>');
    var box=document.querySelector('#s'+s.n+' .in');if(box)box.insertAdjacentHTML('beforeend','<div class="note" style="margin-top:8px"><b>🎬 Watch</b><ul style="margin:4px 0">'+L.join('')+'</ul></div>')});
-  if(!rows.length)return;var anchor=document.getElementById('drive');if(!anchor)return;
+  if(!rows.length)return;var anchor=document.getElementById('fill')||document.getElementById('drive');if(!anchor)return;
   anchor.insertAdjacentHTML('beforebegin','<section class="blk" id="vids"><h2>🎬 Videos</h2><p>One NPTEL lecture per topic (IIT Guwahati, IIT Madras), at most one visual from a manufacturer or established engineering educator, and one Tamil explanation (AUmech-in-tamil, Anna University syllabus). All free and open.</p>'+rows.join('')+'</section>');
-  var tc=document.querySelector('.toc'),dl=tc&&tc.querySelector('a[href="#drive"]');if(dl)dl.insertAdjacentHTML('beforebegin','<a class="pill" href="#vids">🎬 Videos</a>');if(location.hash==='#vids'){var vv=document.getElementById('vids');if(vv)setTimeout(function(){vv.scrollIntoView()},50)}
+  var tc=document.querySelector('.toc'),dl=tc&&(tc.querySelector('a[href="#fill"]')||tc.querySelector('a[href="#drive"]'));if(dl)dl.insertAdjacentHTML('beforebegin','<a class="pill" href="#vids">🎬 Videos</a>');if(location.hash==='#vids'){var vv=document.getElementById('vids');if(vv)setTimeout(function(){vv.scrollIntoView()},50)}
   if(CME.tabsRefresh)CME.tabsRefresh()};document.body.appendChild(sc)};
 var VIS={1:'anim',2:'anim',3:'anim',4:'bed',5:'carb',6:'brayton'};
 function sec(id){return S.units.map(function(u){return 'unit'+u.n+'.html#'+(id==='vis'?VIS[u.n]:id)})}
