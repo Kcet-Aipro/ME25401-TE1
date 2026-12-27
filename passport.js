@@ -25,6 +25,14 @@ function run(){var box=document.getElementById('passbox');if(!box)return;
  var cg=count(cur).filter(function(s){return s[2]>=s[3]}).length,SN=CME.rd('te1_strseen',{}),sk='w'+cur;
  if(cg>(SN[sk]||0)){h='<div class="story">'+(CME.mentor?CME.mentor('cheer'):'')+'<div class="sb"><p><b>Well done!</b> You earned '+(cg-(SN[sk]||0)===1?'a new strand':'new strands')+': now '+cg+' / 5 in CA-'+(cur===1?'I':'II')+'. Small steps every day make an engineer. Keep going! 👏</p><p class="ta">சூப்பர்! ஒவ்வொரு நாளும் சின்ன சின்ன step தான் ஒரு engineer-ஐ உருவாக்கும். தொடருங்க! 👏</p></div></div>'+h;SN[sk]=cg;CME.wr('te1_strseen',SN)}
  var x=CME.xp(),L=CME.level(x);
- box.innerHTML='<p><span class="pill">'+L.name+'</span><span class="pill">'+x+' XP</span></p>'+h+'<p class="note">The split date '+CME.fmt(E)+' is tentative until the college calendar is out. Paper work recorded by your teacher also counts, so the register is the final word.</p>'}
+var G='<div class="card guide" id="full"><div class="story">'+(CME.mentor?CME.mentor('encourage'):'')+'<div class="sb"><h3>🎯 How to earn full assignment marks (50 / 50)</h3><p>Everyone starts at <b>45</b>. Each strand below adds <b>1 mark</b>, up to 50, in each CA window. Marks come from taking part, not from scores.</p><ol class="steps">'
+ +'<li><b>Every day, about 15 minutes:</b> open the site and do one ✅ Core session (sketch, worked example), then tick <b>Done</b> with a short reflection. <span class="note">→ 🗓️ Habit (20 days) and 📘 Learn (8 sessions)</span></li>'
+ +'<li><b>Twice a week:</b> finish the daily rung on the <a href="ladder.html">Exam Ladder</a>, or take one <a href="mock.html">mock test</a>. <span class="note">→ 🪜 Practise (4 days)</span></li>'
+ +'<li><b>Once in each unit:</b> one Apply-it problem set, mission, case study or the depot story (Practise menu). <span class="note">→ 🏭 Apply</span></li>'
+ +'<li><b>With your team:</b> a Boss Battle, the jigsaw expert check, the role-play or a class challenge (Team menu). <span class="note">→ 🤝 Team</span></li>'
+ +'<li><b>Every Monday:</b> look at this page. Each ✅ below is one mark. Do the missing strand first.</li></ol>'
+ +'<p class="note">Join once (Orientation, step 7) and keep using the same phone and browser. Go online at least once a day so your work reaches the class register. New phone or cleared browser: join again. No phone or internet: tell your teacher; paper work is entered in the register.</p>'
+ +'<p class="ta">தினமும் 15 நிமிடம் Core + Done, வாரம் இரண்டு முறை Exam Ladder, ஒவ்வொரு unit-லும் ஒரு Apply, team-ஓட ஒரு challenge: இதுவே 50 / 50-க்கு வழி.</p></div></div></div>';
+ box.innerHTML='<p><span class="pill">'+L.name+'</span><span class="pill">'+x+' XP</span></p>'+G+h+'<p class="note">The split date '+CME.fmt(E)+' is tentative until the college calendar is out. Paper work recorded by your teacher also counts, so the register is the final word.</p>'}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
