@@ -28,7 +28,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 
 <section class="blk" id="map"><h2>🧠 Concept map</h2>
 <div class="cm">
-<div class="b"><h4>1. Engine terms</h4><ul><li>Vs = (π/4)D²L · r = (Vc + Vs)/Vc</li><li>Mean piston speed = 2LN/60</li><li>x = r(1 − cos θ) + l − √(l² − r² sin² θ)</li></ul></div>
+<div class="b"><h4>1. Engine terms</h4><ul><li>Vs = (π/4)D²L · r<sub>k</sub> = (Vc + Vs)/Vc</li><li>Mean piston speed = 2LN/60</li><li>x = r(1 − cos θ) + l − √(l² − r² sin² θ)</li></ul></div>
 <div class="b"><h4>2. Parts and materials</h4><ul><li>Piston: Al alloy · rings: cast iron</li><li>Gudgeon pin, connecting rod, crank</li><li>Camshaft at half crank speed (4S)</li></ul></div>
 <div class="b"><h4>3. Four-stroke and two-stroke</h4><ul><li>4S: 720° per cycle; valves</li><li>2S: 360°; ports; crankcase scavenging</li><li>2S power ≈ 1.5 × 4S in practice</li></ul></div>
 <div class="b"><h4>4. Timing diagrams</h4><ul><li>Crank turns 6N °/s = 6N/1000 °/ms</li><li>Inlet = IVO + 180 + IVC; overlap = IVO + EVC</li><li>Ports: blowdown = EPO − TPO</li></ul></div>
@@ -70,7 +70,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <section class="blk" id="rev"><h2>📄 Revision sheet</h2>
 <p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
 <div class="tw"><table><thead><tr><th>Item</th><th>Relation</th></tr></thead><tbody>
-<tr><td>Swept volume, ratio</td><td>V<sub>s</sub> = (π/4)D²L · r = (V<sub>c</sub> + V<sub>s</sub>)/V<sub>c</sub> · V<sub>c</sub> = V<sub>s</sub>/(r − 1)</td></tr>
+<tr><td>Swept volume, ratio</td><td>V<sub>s</sub> = (π/4)D²L · r<sub>k</sub> = (V<sub>c</sub> + V<sub>s</sub>)/V<sub>c</sub> · V<sub>c</sub> = V<sub>s</sub>/(r<sub>k</sub> − 1)</td></tr>
 <tr><td>Mean piston speed</td><td>V<sub>p</sub> = 2LN/60 m/s</td></tr>
 <tr><td>Piston position</td><td>x = r(1 − cos θ) + l − √(l² − r² sin² θ), crank radius r = L/2</td></tr>
 <tr><td>Crank speed</td><td>6N °/s = 6N/1000 °/ms · 4S cycle 720°, 2S cycle 360°</td></tr>
@@ -174,7 +174,7 @@ function rnd(a,b,s){return Math.round((a+Math.random()*(b-a))/s)*s}
 var G=null;
 function gen(c){var o={},A,t;
  if(c==='terms'){var D=rnd(60,100,5),L=rnd(60,110,5),r=rnd(8,18,.5),N=rnd(1500,4500,100),z=[1,2,4,6][Math.floor(Math.random()*4)];var Vs=Math.PI/4*D*D*L/1000,Vc=Vs/(r-1);
-  t='A '+z+'-cylinder four-stroke engine has bore <b>'+D+' mm</b>, stroke <b>'+L+' mm</b> and compression ratio <b>'+r+'</b>; it runs at <b>'+N+' rpm</b>. Find (1) the clearance volume per cylinder in cm³ and (2) the mean piston speed in m/s.';A=[Vc,2*L/1000*N/60];o={l:['V<sub>c</sub> (cm³)','V<sub>p</sub> (m/s)'],tol:[.01,.01],w:'V<sub>s</sub> = (π/4)D²L = '+Vs.toFixed(2)+' cm³ per cylinder (engine '+(z*Vs).toFixed(1)+' cm³) · V<sub>c</sub> = V<sub>s</sub>/(r − 1) = '+Vc.toFixed(2)+' cm³ · V<sub>p</sub> = 2LN/60 = '+A[1].toFixed(2)+' m/s'}}
+  t='A '+z+'-cylinder four-stroke engine has bore <b>'+D+' mm</b>, stroke <b>'+L+' mm</b> and compression ratio <b>r<sub>k</sub> = '+r+'</b>; it runs at <b>'+N+' rpm</b>. Find (1) the clearance volume per cylinder in cm³ and (2) the mean piston speed in m/s.';A=[Vc,2*L/1000*N/60];o={l:['V<sub>c</sub> (cm³)','V<sub>p</sub> (m/s)'],tol:[.01,.01],w:'V<sub>s</sub> = (π/4)D²L = '+Vs.toFixed(2)+' cm³ per cylinder (engine '+(z*Vs).toFixed(1)+' cm³) · V<sub>c</sub> = V<sub>s</sub>/(r<sub>k</sub> − 1) = '+Vc.toFixed(2)+' cm³ · V<sub>p</sub> = 2LN/60 = '+A[1].toFixed(2)+' m/s'}}
  else if(c==='valve'){var a=rnd(5,25,1),b=rnd(25,60,1),e=rnd(30,60,1),f=rnd(5,25,1),N2=rnd(1500,5000,100),d=6*N2/1000;
   t='A four-stroke engine at <b>'+N2+' rpm</b> has IVO <b>'+a+'° bTDC</b>, IVC <b>'+b+'° aBDC</b>, EVO <b>'+e+'° bBDC</b>, EVC <b>'+f+'° aTDC</b>. Find (1) the inlet valve open period in ms and (2) the valve overlap in degrees.';A=[(a+180+b)/d,a+f];o={l:['Inlet open (ms)','Overlap (°)'],tol:[.01,.001],w:'Crank speed 6N/1000 = '+d.toFixed(1)+' °/ms · inlet = '+a+' + 180 + '+b+' = '+(a+180+b)+'° = '+A[0].toFixed(2)+' ms · exhaust = '+(e+180+f)+'° · overlap = '+a+' + '+f+' = '+A[1]+'°'}}
  else if(c==='port'){var E=rnd(50,80,1),T=rnd(35,E-8,1),N3=rnd(2000,6000,100),d3=6*N3/1000;

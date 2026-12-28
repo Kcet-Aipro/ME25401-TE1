@@ -6,7 +6,7 @@ w:["A boiler is the external-combustion (steam) plant of Unit II.","Right. Fuel 
 {s:"L1",k:"K3",q:"A four-cylinder engine has bore 85 mm and stroke 90 mm. Its total displacement is about",o:["0.51 L","1.53 L","2.04 L","2.55 L"],a:2,
 w:["This is ONE cylinder (510.7 cm³); multiply by 4.","This is three cylinders.","Right. Vs = (π/4)(0.085)²(0.090) = 510.7 cm³; × 4 = 2043 cm³ ≈ 2.04 L.","This is five cylinders."]},
 {s:"L1",k:"K3",q:"Swept volume 500 cm³ and clearance volume 50 cm³ give a compression ratio of",o:["9","10","11","12"],a:2,
-w:["Subtracted 1 instead of adding it.","This is Vs/Vc only; add the 1.","Right. r = (Vc + Vs)/Vc = 550/50 = 11.","No basis."]},
+w:["Subtracted 1 instead of adding it.","This is Vs/Vc only; add the 1.","Right. r_k = (Vc + Vs)/Vc = 550/50 = 11.","No basis."]},
 {s:"L1",k:"K3",q:"An engine with stroke 120 mm runs at 3000 rpm. Its mean piston speed is",o:["6 m/s","10 m/s","12 m/s","24 m/s"],a:2,
 w:["Missed the factor 2: the piston travels 2L each revolution.","No basis.","Right. Vp = 2LN/60 = 2 × 0.120 × 3000/60 = 12 m/s.","Doubled twice."]},
 {s:"L2",k:"K1",q:"Piston rings are made of",o:["aluminium alloy","fine-grain cast iron or alloy steel","copper","plain carbon steel"],a:1,
