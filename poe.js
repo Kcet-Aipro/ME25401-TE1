@@ -2,7 +2,7 @@
    Predictions stay on the phone; nothing is sent except a 'pred' activity tick. */
 (function(){
 var POE={
-1:{anim:[['Switch the animation from Otto to Diesel (same r = 8, same heat added). Which shows the higher efficiency?',['Otto','Diesel','Both the same'],0,'For the same compression ratio and heat added, Otto rejects the least heat, so it is the most efficient.'],
+1:{anim:[['Switch the animation from Otto to Diesel (same r_k = 8, same heat added). Which shows the higher efficiency?',['Otto','Diesel','Both the same'],0,'For the same compression ratio and heat added, Otto rejects the least heat, so it is the most efficient.'],
  ['In "Compare Otto, Dual, Diesel", which loop encloses the largest p–v area (net work) for the same heat added?',['Otto','Dual','Diesel'],0,'Same heat in and the highest efficiency means the most work: the Otto loop is the largest.']]},
 2:{anim:[['Move from "Rankine, dry saturated (15 bar)" to "Rankine, superheated (60 bar, 500 °C)". The cycle efficiency will',['rise','fall','stay the same'],0,'Higher pressure and superheat raise the mean temperature of heat addition, so efficiency rises.'],
  ['Pick "Reheat (150 bar, 550 °C; 40 bar)". Compared with expanding straight from 150 bar to the condenser, the steam at turbine exit is',['drier','wetter','the same'],0,'Reheating moves the second expansion to the right on the T–s diagram, so the exit steam is drier.']]},

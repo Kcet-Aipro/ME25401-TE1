@@ -102,3 +102,4 @@ main section[id]{scroll-margin-top:var(--hdr,110px)}
 .mentor .eye{transform-box:fill-box;transform-origin:center;animation:kblink 5s infinite}.karthi.wave .wave,.m-smile.wave{animation:kwave .9s ease-in-out 2;transform-origin:50% 90%}@media (prefers-reduced-motion:reduce){.mentor .eye,.karthi.wave,.m-smile.wave{animation:none!important}}
 .guide{border:2px solid #f0b400;background:#fffdf5}.guide .story{background:none;border:0;padding:0}.guide h3{margin:2px 0 6px}
 #full{scroll-margin-top:120px}
+.rat{padding-left:18px;margin:6px 0}.rat li{margin:4px 0}

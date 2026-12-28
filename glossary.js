@@ -1,8 +1,10 @@
 /* Glossary: Tamil lines in Thanglish (Tamil script with English technical terms). Reviewed by the faculty, 19 Dec 2026. Add new terms at the end. */
 window.GLOSSARY=[
 {u:1,en:"Air standard cycle",ta:"Air-ஐ மட்டும் working fluid ஆக எடுத்து, combustion-ஐ heat addition ஆக கருதும் ideal cycle.",m:"An ideal cycle in which air alone is the working fluid and combustion is replaced by heat addition."},
-{u:1,en:"Compression ratio",ta:"Total volume ÷ clearance volume, r = V1/V2. r அதிகமானால் efficiency அதிகரிக்கும் (knock வரம்பு வரை).",m:"Total cylinder volume divided by clearance volume, r = V1/V2."},
-{u:1,en:"Cut-off ratio",ta:"Diesel cycle-ல் fuel injection நிற்கும் volume ÷ clearance volume, ρ = V3/V2.",m:"Volume at the end of heat addition divided by clearance volume in the Diesel cycle."},
+{u:1,en:"Compression ratio",ta:"Total volume ÷ clearance volume, r<sub>k</sub> = V1/V2. r<sub>k</sub> அதிகமானால் efficiency அதிகரிக்கும் (knock வரம்பு வரை).",m:"Total cylinder volume divided by clearance volume, r<sub>k</sub> = V1/V2."},
+{u:1,en:"Cut-off ratio",ta:"Diesel cycle-ல் fuel injection நிற்கும் volume ÷ clearance volume, r<sub>c</sub> = V3/V2.",m:"Volume at the end of constant-pressure heat addition divided by the volume at its start, r<sub>c</sub> = V3/V2 (Diesel)."},
+{u:1,en:"Pressure ratio (Otto, Dual)",ta:"Constant volume heat addition-ல் pressure எத்தனை மடங்கு உயருது: r<sub>p</sub> = p3/p2.",m:"Pressure at the end of constant-volume heat addition divided by the pressure at its start, r<sub>p</sub> = p3/p2. (In Unit VI, r<sub>p</sub> is the compressor pressure ratio p2/p1.)"},
+{u:1,en:"Expansion ratio",ta:"Expansion-ல் volume எத்தனை மடங்கு பெருகுது: r<sub>e</sub> = V4/V3 (Diesel-ல் r<sub>e</sub> = r<sub>k</sub>/r<sub>c</sub>).",m:"Volume at the end of expansion divided by the volume at its start, r<sub>e</sub> = V4/V3; in the Diesel cycle r<sub>e</sub> = r<sub>k</sub>/r<sub>c</sub>."},
 {u:1,en:"Mean effective pressure",ta:"ஒரு stroke முழுவதும் செயல்பட்டு அதே net work தரும் constant pressure (mep).",m:"The constant pressure that, acting over one stroke, gives the same net work."},
 {u:1,en:"Otto cycle",ta:"Heat constant volume-ல் சேர்க்கப்படும் cycle; petrol (SI) engine-ன் ideal cycle.",m:"Cycle with heat addition at constant volume; ideal cycle of the petrol (SI) engine."},
 {u:1,en:"Diesel cycle",ta:"Heat constant pressure-ல் சேர்க்கப்படும் cycle; CI engine-ன் ideal cycle.",m:"Cycle with heat addition at constant pressure; ideal cycle of the CI engine."},
