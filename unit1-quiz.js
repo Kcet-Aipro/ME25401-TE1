@@ -28,7 +28,7 @@ w:["No standard relation gives 25 %.","Guessing from r_k; you do not need r_k he
 {s:"L3",k:"K4",q:"In an Otto cycle the heat supplied is three times the heat rejected. The compression ratio is",o:["9.00","12.25","15.59","18.40"],a:2,
 w:["This is 3² = 9, using the wrong power.","This is 3.5²; no basis.","Right. η = 1 − 1/3 = 2/3 ⇒ r_k^0.4 = 3 ⇒ r_k = 3^2.5 = 15.59.","Too high: gives r_k^0.4 = 3.2."]},
 {s:"L4",k:"K3",q:"An Otto cycle (r_k = 8) starts at 100 kPa, 300 K and receives 1200 kJ/kg. The maximum pressure is about",o:["42.5 bar","54.8 bar","62.9 bar","71.2 bar"],a:2,
-w:["Too low: check T3 = T2 + qs/cv.","Too low: T3 must use cv (constant volume), giving T3 = 2360.5 K.","Right. T2 = 689.2 K, p2 = 1838 kPa, T3 = 2360.5 K, p3 = p2·T3/T2 = 62.9 bar.","Too high: T3 overestimated."]},
+w:["Too low: check T3 = T2 + Qs/cv.","Too low: T3 must use cv (constant volume), giving T3 = 2360.5 K.","Right. T2 = 689.2 K, p2 = 1838 kPa, T3 = 2360.5 K, p3 = p2·T3/T2 = 62.9 bar.","Too high: T3 overestimated."]},
 {s:"L5",k:"K1",q:"In an ideal Diesel cycle heat is supplied at",o:["constant volume","constant pressure","constant temperature","partly constant volume and partly constant pressure"],a:1,
 w:["That is the Otto cycle.","Right. Process 2–3: fuel is injected into hot air while the piston moves, at constant pressure.","That is the Carnot cycle.","That is the Dual cycle."]},
 {s:"L5",k:"K3",q:"A Diesel engine has r_k = 16 and fuel cut-off at 5 % of the stroke. The cut-off ratio is",o:["1.05","1.75","1.80","2.25"],a:1,

@@ -47,7 +47,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 
 
 <section class="blk" id="anim"><h2>🎞️ Cycle animation</h2>
-<p>Pick a cycle and watch the state move round the loop on both diagrams. Shaded p–v area = net work. Drawn to scale for r<sub>k</sub> = 8, 100 kPa, 300 K, q<sub>s</sub> = 1400 kJ/kg (Carnot: 1000 K and 300 K).</p>
+<p>Pick a cycle and watch the state move round the loop on both diagrams. Shaded p–v area = net work. Drawn to scale for r<sub>k</sub> = 8, 100 kPa, 300 K, Q<sub>s</sub> = 1400 kJ/kg (Carnot: 1000 K and 300 K).</p>
 <p class="gamebar noprint"><select id="acyc" aria-label="Cycle"><option value="otto">Otto</option><option value="diesel">Diesel</option><option value="dual">Dual</option><option value="atk">Atkinson</option><option value="carnot">Carnot</option><option value="all">Compare Otto, Dual, Diesel</option></select><button class="btn alt" id="aplay" type="button">⏸ Pause</button></p>
 <div class="two"><canvas class="cv" id="cpv" width="520" height="360" aria-label="p–v diagram"></canvas><canvas class="cv" id="cts" width="520" height="360" aria-label="T–s diagram"></canvas></div>
 <p class="note" id="acap"></p></section>
@@ -73,7 +73,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <tr><td>Dual</td><td>c<sub>v</sub>(T3 − T2) + c<sub>p</sub>(T4 − T3) / c<sub>v</sub>(T5 − T1)</td><td>1 − (1/r<sub>k</sub><sup>γ−1</sup>)·(r<sub>p</sub>r<sub>c</sub><sup>γ</sup> − 1)/[(r<sub>p</sub> − 1) + γr<sub>p</sub>(r<sub>c</sub> − 1)]</td><td>T5 = r<sub>p</sub>r<sub>c</sub><sup>γ</sup>T1</td></tr>
 <tr><td>Atkinson</td><td>c<sub>v</sub>(T3 − T2) / c<sub>p</sub>(T4 − T1)</td><td>1 − γ(r<sub>e</sub> − r<sub>k</sub>)/(r<sub>e</sub><sup>γ</sup> − r<sub>k</sub><sup>γ</sup>)</td><td>expands to p1</td></tr>
 </tbody></table></div>
-<ul class="steps"><li><b>Six steps for every numerical:</b> Given → convert units (K, kPa, m³) → sketch p–v and T–s → T and p at every state → q<sub>s</sub>, q<sub>r</sub>, w → η and p<sub>m</sub> = w/(v1 − v2), then check η with the formula.</li>
+<ul class="steps"><li><b>Six steps for every numerical:</b> Given → convert units (K, kPa, m³) → sketch p–v and T–s → T and p at every state → Q<sub>s</sub>, Q<sub>r</sub>, W<sub>net</sub> → η and p<sub>m</sub> = W<sub>net</sub>/(v1 − v2), then check η with the formula.</li>
 <li><b>Air:</b> c<sub>p</sub> = 1.005, c<sub>v</sub> = 0.718, R = 0.287 kJ/kg·K, γ = 1.4. 1 bar = 100 kPa.</li>
 <li><b>Traps:</b> °C in Carnot · cut-off % is of the stroke · pressure ratio 11 is not r<sub>k</sub> · cp for constant pressure, cv for constant volume.</li>
 <li><b>Compare:</b> same r<sub>k</sub> and Q<sub>s</sub>: Otto > Dual > Diesel · same p<sub>max</sub>: Diesel > Dual > Otto (real engines).</li></ul></section>
@@ -98,7 +98,7 @@ var P={
 9:{b:"A21 · C16, C17, C24–C26",aim:"Dual cycle: full numericals.",ta:"Dual cycle: முழு numerical-கள்.",st:["Worked: C16.","Half-done: C17 (find T3 first).","Blank: C24."],r:"Which state was hardest to find, and why?"},
 10:{b:"A23–A27, A33 · B19–B21, B25 · C6, C7, C20, C21",aim:"Mean effective pressure; comparing Otto, Diesel and Dual.",ta:"mep; Otto, Diesel, Dual ஒப்பீடு.",st:["Sketch: the four comparison cases on T–s.","Worked: C21 by numbers.","Try: C20, optimum r<sub>k</sub>."],r:"Both 'Otto is better' and 'Diesel is better' are true. Explain."},
 11:{b:"A28–A30 · B23, B24 · C5, C18",aim:"Atkinson cycle: extra expansion, higher efficiency.",ta:"Atkinson cycle: கூடுதல் expansion, அதிக efficiency.",st:["Sketch: expansion beyond V1 to p1.","Worked: C18 vs Otto.","Try: A30."],r:"Why do hybrid cars use Atkinson timing but trucks do not?"},
-12:{b:"Bank Section 7",aim:"Programming activity: Otto, Diesel and Dual analyser with p–v and T–s plots.",ta:"Programming activity: Otto, Diesel, Dual analyser, p–v, T–s plot.",st:["Run the bank's Python code (r<sub>k</sub> = 8, qs = 1400).","Extend: plot η against r<sub>k</sub> for each cycle.","Compare your output with C21."],r:"What did the program show that hand working did not?"},
+12:{b:"Bank Section 7",aim:"Programming activity: Otto, Diesel and Dual analyser with p–v and T–s plots.",ta:"Programming activity: Otto, Diesel, Dual analyser, p–v, T–s plot.",st:["Run the bank's Python code (r<sub>k</sub> = 8, Qs = 1400 kJ/kg).","Extend: plot η against r<sub>k</sub> for each cycle.","Compare your output with C21."],r:"What did the program show that hand working did not?"},
 13:{b:"Part A and Part B",aim:"Slip Test 1: basics, definitions and freehand sketches.",ta:"Slip Test 1: அடிப்படை, definition, sketch.",st:["Revise with the revision sheet below.","Play the quiz in game mode twice.","Practise the five exam sketches."],r:"After the test: which question will you redo, and how?"}};
 var T=CME.today(),D=CME.done(),h='';
 SCHEDULE.filter(function(s){return CME.unitOf(s.n)===1}).forEach(function(s){var p=P[s.n];if(!p)return;var k='u1s'+s.n,open=s.d===T;
@@ -156,7 +156,7 @@ document.getElementById('gnew').onclick=function(){var c=document.getElementById
 document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var e=+document.getElementById('ge').value,p=+document.getElementById('gp').value,a=G.a;
  var okE=Math.abs(e-a.eta)<=Math.max(.5,a.eta*.01),okP=Math.abs(p-a.pm)<=a.pm*.02;
  var t='<p>'+(okE?'<span class="ok">✔ η right</span>':'<span class="no">✘ η: expected '+a.eta.toFixed(2)+' %</span>')+' · '+(okP?'<span class="ok">✔ p<sub>m</sub> right</span>':'<span class="no">✘ p<sub>m</sub>: expected '+a.pm.toFixed(2)+' bar</span>')+'</p>';
- t+='<div class="tw"><table class="st"><thead><tr><th>State</th><th>p (kPa)</th><th>T (K)</th><th>v (m³/kg)</th></tr></thead><tbody>'+a.S.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.p.toFixed(1)+'</td><td>'+s.T.toFixed(1)+'</td><td>'+s.v.toFixed(4)+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">q<sub>r</sub> = '+a.qr.toFixed(1)+' kJ/kg · w = '+a.w.toFixed(1)+' kJ/kg · η = w/q<sub>s</sub> · p<sub>m</sub> = w/(v1 − v2). Tolerance ±1 % (η) and ±2 % (p<sub>m</sub>).</p>';
+ t+='<div class="tw"><table class="st"><thead><tr><th>State</th><th>p (kPa)</th><th>T (K)</th><th>v (m³/kg)</th></tr></thead><tbody>'+a.S.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.p.toFixed(1)+'</td><td>'+s.T.toFixed(1)+'</td><td>'+s.v.toFixed(4)+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">Q<sub>r</sub> = '+a.qr.toFixed(1)+' kJ/kg · W<sub>net</sub> = '+a.w.toFixed(1)+' kJ/kg · η = W<sub>net</sub>/Q<sub>s</sub> · p<sub>m</sub> = W<sub>net</sub>/(v1 − v2). Tolerance ±1 % (η) and ±2 % (p<sub>m</sub>).</p>';
  document.getElementById('gres').innerHTML=t;CME.act('apply',1,G.c+G.r+G.qs,okE&&okP?2:1)};
 
 /* ---------- Quiz ---------- */
