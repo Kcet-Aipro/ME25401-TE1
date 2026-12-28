@@ -134,5 +134,5 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var row=a.parentNode,box=row.nextElementSibling,id=a.getAttribute('data-pv');
 if(box&&box.className==='pvbox'){if(box.getAttribute('data-id')===id){box.remove();return}box.remove()}
 box=document.createElement('div');box.className='pvbox';box.setAttribute('data-id',id);
-box.innerHTML='<div class="pvbar"><b>'+a.textContent+'</b><button type="button">✕ Close</button></div><iframe src="https://drive.google.com/file/d/'+id+'/preview" loading="lazy" allow="autoplay" title="'+a.textContent+'"></iframe>';
+box.oncontextmenu=function(ev){ev.preventDefault()};box.innerHTML='<div class="pvbar"><b>'+a.textContent+'</b><button type="button">✕ Close</button></div><div class="pvf"><iframe src="https://drive.google.com/file/d/'+id+'/preview" loading="lazy" allow="autoplay" title="'+a.textContent+'"></iframe><span class="pvm" aria-hidden="true"></span></div>';
 box.querySelector('button').onclick=function(){box.remove()};row.parentNode.insertBefore(box,row.nextSibling);box.scrollIntoView({behavior:'smooth',block:'start'})});
