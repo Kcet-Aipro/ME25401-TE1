@@ -88,7 +88,7 @@ CME.coOf=function(u,s){var L=SCHEDULE.filter(function(x){return x.u===RM[u]&&x.t
 
 /* Session videos: 🎬 Watch block in each session card and a Videos section on unit pages. */
 CME.vids=function(){var m=/^unit(\d)\.html$/.exec(cur);if(!m||!document.getElementById('sess'))return;var un=+m[1];
- var sc=document.createElement('script');sc.src='videos.js';sc.onload=function(){var V=window.VID||{},LB={core:'▶️ Lecture (must watch)',opt:'➕ Lecture (optional)',vis:'🎞️ Visual',ta:'🗣️ தமிழ் explanation'};
+ var sc=document.createElement('script');sc.src='videos.js';sc.onload=function(){var V=window.VID||{},LB={core:'▶️ Lecture (must watch)',opt:'➕ Lecture (optional)',vis:'🎞️ Visual',ta:'🗣️ தமிழ் explanation',anim:'🎞️ Animation'};
   function li(x){var u=x.u||(x.d?'https://drive.google.com/file/d/'+x.d+'/view':'');if(!u)return '';return '<li><a href="'+u+'" target="_blank" rel="noopener">'+CME.esc(x.t.replace(/^S\d+ /,''))+'</a> <span class="note">· '+LB[x.k]+' · '+x.src+(x.m?' · '+x.m:'')+(x.lang==='Tamil'?' · <b>தமிழ்</b>':'')+'</span></li>'}
   var rows=[];SCHEDULE.filter(function(s){return CME.unitOf(s.n)===un}).forEach(function(s){var L=(V[s.n]||[]).map(li).filter(Boolean);if(!L.length)return;
    rows.push('<details class="s"><summary><span class="chip">S'+s.n+'</span>'+CME.esc(s.topic)+' <span class="note">('+L.length+')</span></summary><ul>'+L.join('')+'</ul></details>');

@@ -38,13 +38,11 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 
 
 <section class="blk" id="carb"><h2>⛽ Carburettor simulator: why compensation is needed</h2>
-<figure class="clip"><video src="media/u5-carburettor.mp4" autoplay muted loop playsinline preload="auto" aria-label="Watch first animation"></video><figcaption>▶ Watch first: air speeds up in the venturi throat, the pressure falls and fuel is drawn from the jet. Then open the throttle below and see what happens to the A/F ratio.</figcaption></figure>
 <p>The carburettor of C11 (throat 26.32 mm, jet 1.52 mm) with no compensating devices. Open the throttle (more air flow, lower throat pressure) and watch the A/F it delivers.</p>
 <div class="card"><div class="sl"><label>Throat pressure (kPa) <input type="range" id="c_p2" min="89" max="101" step="0.1" value="96"><b id="o_p2"></b></label></div>
 <div class="two"><canvas class="cv" id="ccarb" width="520" height="320" aria-label="A/F against air flow"></canvas><div class="res" id="carbout"></div></div></div></section>
 
 <section class="blk" id="boost"><h2>🌀 Boost simulator: supercharging and intercooling</h2>
-<figure class="clip"><video src="media/u5-turbocharger.mp4" autoplay muted loop playsinline preload="auto" aria-label="Watch first animation"></video><figcaption>▶ Watch first: exhaust gas spins the turbine, which drives the compressor on the same shaft. The short delay before boost builds is turbo-lag. Then raise the boost below.</figcaption></figure>
 <p>The 2.0 L engine of C16 (50 kW naturally aspirated at 3000 rpm, 1.0 bar, 300 K, η<sub>v</sub> 85 %). Raise the boost, change the compressor efficiency and switch the intercooler on or off. Power is taken as proportional to air mass.</p>
 <div class="card"><div class="sl">
 <label>Boost pressure (bar) <input type="range" id="s_p2" min="1" max="2.2" step="0.05" value="1.6"><b id="o_sp2"></b></label>

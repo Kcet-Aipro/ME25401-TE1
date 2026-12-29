@@ -43,7 +43,7 @@ window.VID={
 33:[a(21,82666,'Combustion in CI engines','60 min'),ta('vLa14k5Qo9k','Diesel knock (M2.53)',AU,'11 min')],
 36:[b(52,83598,'Performance analysis parameters of IC engines','48 min'),o(a(4,82649,'Engine operating characteristics','45 min'))],
 37:[b(55,83604,'Pressure–crank angle diagram; engine efficiencies','52 min'),o(a(4,82649,'Engine operating characteristics','45 min'))],
-39:[b(51,83597,'MEP and indicator diagram','52 min'),o(b(55,83604,'Pressure–crank angle diagram; efficiencies','52 min'))],
+39:[b(51,83597,'MEP and indicator diagram','52 min'),o(b(55,83604,'Pressure–crank angle diagram; efficiencies','52 min')),{k:'anim',src:'Course animation',t:'Tracing the indicator diagram (p–V loop over one cycle)',u:'media/u4-indicator.mp4',m:'11 s'}],
 40:[b(56,83603,'Numerical problems on engine performance','46 min'),o(a(26,82671,'Problems on IC engine','48 min'))],
 41:[a(17,82662,'Engine friction, lubrication, forces on piston','67 min')],
 43:[a(24,82669,'Heat transfer and energy distribution','60 min')],
