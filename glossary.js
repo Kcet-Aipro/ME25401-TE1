@@ -12,7 +12,7 @@ window.GLOSSARY=[
 {u:1,en:"Atkinson cycle",ta:"Expansion-ஐ starting pressure வரை நீட்டி அதிக work எடுக்கும் cycle; hybrid car engine-களில் பயன்படுகிறது.",m:"Cycle that expands down to the starting pressure to extract more work."},
 {u:2,en:"Rankine cycle",ta:"Steam power plant-ன் ideal cycle: pump, boiler, turbine, condenser.",m:"Ideal cycle of a steam power plant: pump, boiler, turbine, condenser."},
 {u:2,en:"Dryness fraction",ta:"Wet steam-ன் மொத்த mass-ல் dry vapour mass-ன் பங்கு, x.",m:"Mass fraction of dry vapour in wet steam, x."},
-{u:2,en:"Specific steam consumption",ta:"ஒரு kWh net work-க்கு தேவையான steam mass, SSC = 3600/w_net (kg/kWh).",m:"Mass of steam needed per kWh of net work."},
+{u:2,en:"Specific steam consumption",ta:"ஒரு kWh net work-க்கு தேவையான steam mass, SSC = 3600/W_net (kg/kWh).",m:"Mass of steam needed per kWh of net work."},
 {u:2,en:"Work ratio",ta:"Net work ÷ turbine work. 1-க்கு அருகில் இருந்தால் நல்லது.",m:"Net work divided by turbine work."},
 {u:2,en:"Reheat",ta:"HP turbine-ல் விரிந்த steam-ஐ மீண்டும் boiler-ல் சூடாக்குவது; turbine exit-ல் dryness அதிகரிக்கும்.",m:"Heating partly expanded steam again before the LP turbine; keeps the exhaust drier."},
 {u:2,en:"Regeneration",ta:"Turbine-லிருந்து bleed steam எடுத்து feed water-ஐ சூடாக்குவது; efficiency அதிகம்.",m:"Heating feed water with steam bled from the turbine to raise efficiency."},

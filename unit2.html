@@ -29,7 +29,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <div class="cm">
 <div class="b"><h4>1. Steam as working fluid</h4><ul><li>Phase change: use steam tables, not pv = RT</li><li>Wet steam: h = hf + x hfg, s = sf + x sfg</li><li>SFEE for each component</li></ul></div>
 <div class="b"><h4>2. Carnot vapour (yardstick)</h4><ul><li>η = 1 − TL/TH inside the dome</li><li>Wet compression is impractical</li><li>Work ratio low (0.76)</li></ul></div>
-<div class="b"><h4>3. Rankine (basic)</h4><ul><li>η = [(h3 − h4) − wP]/(h3 − h2)</li><li>SSC = 3600/w_net · work ratio ≈ 1</li><li>Actual: h4a = h3 − ηT(h3 − h4s)</li></ul></div>
+<div class="b"><h4>3. Rankine (basic)</h4><ul><li>η = [(h3 − h4) − W<sub>P</sub>]/(h3 − h2)</li><li>SSC = 3600/W<sub>net</sub> · work ratio ≈ 1</li><li>Actual: h4a = h3 − ηT(h3 − h4s)</li></ul></div>
 <div class="b"><h4>4. Raise Tm, lower TL</h4><ul><li>η = 1 − TL/Tm</li><li>Higher pb: η up, x down</li><li>Superheat: both up · lower pc: η up, x down</li></ul></div>
 <div class="b"><h4>5. Reheat and regeneration</h4><ul><li>Reheat: drier exhaust, small η gain; p_rh ≈ 0.2–0.25 pb</li><li>Open heater: y = (h3 − h2)/(h6 − h2)</li><li>Closed heater: pumped forward or trapped back</li></ul></div>
 <div class="b"><h4>6. Combined cycle</h4><ul><li>Gas turbine tops, steam cycle bottoms</li><li>η = η1 + η2 − η1η2</li><li>HRSG: pinch point limits steam</li></ul></div>
@@ -46,7 +46,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <p>A new problem every time, with steam properties from IAPWS-IF97. Read your steam table (your values may differ in the last figure), work it with the six steps, enter your answers and check. The full state table opens after you try.</p>
 <div class="card"><p class="gamebar noprint"><select id="gcyc" aria-label="Problem type"><option value="simple">Simple Rankine (ideal)</option><option value="actual">Actual cycle (turbine and pump efficiency)</option><option value="reheat">Reheat cycle</option><option value="regen">One open feed-water heater</option></select><button class="btn" id="gnew" type="button">New problem</button></p>
 <p id="gq"></p>
-<p class="gamebar"><label>η (%) <input type="number" id="ge" step="0.01" style="width:7em"></label><label>w<sub>net</sub> (kJ/kg) <input type="number" id="gw" step="0.1" style="width:7em"></label><label>Exit dryness x <input type="number" id="gx" step="0.001" style="width:6em"></label><button class="btn" id="gchk" type="button">Check</button></p>
+<p class="gamebar"><label>η (%) <input type="number" id="ge" step="0.01" style="width:7em"></label><label>W<sub>net</sub> (kJ/kg) <input type="number" id="gw" step="0.1" style="width:7em"></label><label>Exit dryness x <input type="number" id="gx" step="0.001" style="width:6em"></label><button class="btn" id="gchk" type="button">Check</button></p>
 <div id="gres"></div></div></section>
 
 <section class="blk" id="quiz"><h2>🎮 Quiz: GATE/ESE practice (35 questions)</h2>
@@ -58,12 +58,12 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
 <div class="tw"><table><thead><tr><th>Item</th><th>Relation</th></tr></thead><tbody>
 <tr><td>Wet steam</td><td>h = h<sub>f</sub> + x h<sub>fg</sub> · s = s<sub>f</sub> + x s<sub>fg</sub> · x = (s − s<sub>f</sub>)/s<sub>fg</sub></td></tr>
-<tr><td>Pump</td><td>w<sub>P</sub> = v<sub>1</sub>(p<sub>2</sub> − p<sub>1</sub>) (kPa × m³/kg = kJ/kg) · actual w<sub>P</sub>/η<sub>P</sub></td></tr>
-<tr><td>Turbine</td><td>w<sub>T</sub> = h<sub>3</sub> − h<sub>4</sub> · actual h<sub>4a</sub> = h<sub>3</sub> − η<sub>T</sub>(h<sub>3</sub> − h<sub>4s</sub>)</td></tr>
-<tr><td>Rankine</td><td>η = [(h<sub>3</sub> − h<sub>4</sub>) − (h<sub>2</sub> − h<sub>1</sub>)]/(h<sub>3</sub> − h<sub>2</sub>) · SSC = 3600/w<sub>net</sub> · heat rate = 3600/η · work ratio = w<sub>net</sub>/w<sub>T</sub></td></tr>
+<tr><td>Pump</td><td>W<sub>P</sub> = v<sub>1</sub>(p<sub>2</sub> − p<sub>1</sub>) (kPa × m³/kg = kJ/kg) · actual W<sub>P</sub>/η<sub>P</sub></td></tr>
+<tr><td>Turbine</td><td>W<sub>T</sub> = h<sub>3</sub> − h<sub>4</sub> · actual h<sub>4a</sub> = h<sub>3</sub> − η<sub>T</sub>(h<sub>3</sub> − h<sub>4s</sub>)</td></tr>
+<tr><td>Rankine</td><td>η = [(h<sub>3</sub> − h<sub>4</sub>) − (h<sub>2</sub> − h<sub>1</sub>)]/(h<sub>3</sub> − h<sub>2</sub>) · SSC = 3600/W<sub>net</sub> · heat rate = 3600/η · work ratio = W<sub>net</sub>/W<sub>T</sub></td></tr>
 <tr><td>Mean temperature</td><td>T<sub>m</sub> = (h<sub>3</sub> − h<sub>2</sub>)/(s<sub>3</sub> − s<sub>2</sub>) · η = 1 − T<sub>L</sub>/T<sub>m</sub></td></tr>
-<tr><td>Reheat</td><td>η = [(h<sub>3</sub> − h<sub>4</sub>) + (h<sub>5</sub> − h<sub>6</sub>) − w<sub>P</sub>]/[(h<sub>3</sub> − h<sub>2</sub>) + (h<sub>5</sub> − h<sub>4</sub>)]</td></tr>
-<tr><td>Open heater</td><td>y = (h<sub>3</sub> − h<sub>2</sub>)/(h<sub>6</sub> − h<sub>2</sub>) · w<sub>T</sub> = (h<sub>5</sub> − h<sub>6</sub>) + (1 − y)(h<sub>6</sub> − h<sub>7</sub>)</td></tr>
+<tr><td>Reheat</td><td>η = [(h<sub>3</sub> − h<sub>4</sub>) + (h<sub>5</sub> − h<sub>6</sub>) − W<sub>P</sub>]/[(h<sub>3</sub> − h<sub>2</sub>) + (h<sub>5</sub> − h<sub>4</sub>)]</td></tr>
+<tr><td>Open heater</td><td>y = (h<sub>3</sub> − h<sub>2</sub>)/(h<sub>6</sub> − h<sub>2</sub>) · W<sub>T</sub> = (h<sub>5</sub> − h<sub>6</sub>) + (1 − y)(h<sub>6</sub> − h<sub>7</sub>)</td></tr>
 <tr><td>Closed heater</td><td>pumped forward y = (h<sub>8</sub> − h<sub>2</sub>)/[(h<sub>6</sub> − h<sub>3</sub>) + (h<sub>8</sub> − h<sub>2</sub>)] · trapped back y = (h<sub>8</sub> − h<sub>2</sub>)/(h<sub>6</sub> − h<sub>3</sub>)</td></tr>
 <tr><td>Combined cycle</td><td>η = η<sub>G</sub> + η<sub>S</sub> − η<sub>G</sub>η<sub>S</sub> · HRSG: ṁ<sub>g</sub>c<sub>p</sub>(T<sub>4</sub> − T<sub>stack</sub>) = ṁ<sub>s</sub>(h<sub>s</sub> − h<sub>feed</sub>)</td></tr>
 </tbody></table></div>
@@ -130,7 +130,7 @@ window.U2={solve:solve,carnot:carnot};
 var CFG={dry:{pb:15,tb:null,pc:0.1},sup:{pb:60,tb:500,pc:0.1},act:{pb:60,tb:500,pc:0.1,eT:.85,eP:.8},rh:{pb:150,tb:550,pc:0.1,prh:40},reg:{pb:150,tb:600,pc:0.1,pbl:12}};
 var CAP={dry:'C9: dry saturated steam at 15 bar. 1–2 pump, 2–3 boiler, 3–4 turbine (vertical), 4–1 condenser. Very wet exhaust.',sup:'Superheated to 500 °C: heat is added at higher temperature, so Tm and η rise and the exhaust is drier.',act:'C12: friction in the turbine moves the exit from 4s to the right (drier, higher entropy); net work falls.',rh:'C14: HP expansion to 40 bar, reheat to 550 °C, LP expansion. The exhaust stays dry enough at high boiler pressure.',reg:'C16: steam bled at 12 bar heats the feed water to its saturation temperature, so the boiler starts from a hotter point.',car:'C8: Carnot vapour cycle inside the dome. Point 1 is a wet mixture: compressing it is the practical difficulty.'};
 var cts=document.getElementById('cts'),chs=document.getElementById('chs'),sel=document.getElementById('acyc'),run=true,fr=0,cur=null;
-function setup(){var k=sel.value;if(k==='car'){var c=carnot();cur={path:c.path,txt:'η = '+c.eta.toFixed(2)+' %'}}else{var r=solve(CFG[k]);cur={path:r.path,mark:r.mark,txt:'η = '+r.eta.toFixed(2)+' % · w_net = '+r.wnet.toFixed(1)+' kJ/kg · exit x = '+(r.x>=1?'superheated':r.x.toFixed(3))+(r.y?' · y = '+r.y.toFixed(4):'')}}
+function setup(){var k=sel.value;if(k==='car'){var c=carnot();cur={path:c.path,txt:'η = '+c.eta.toFixed(2)+' %'}}else{var r=solve(CFG[k]);cur={path:r.path,mark:r.mark,txt:'η = '+r.eta.toFixed(2)+' % · W_net = '+r.wnet.toFixed(1)+' kJ/kg · exit x = '+(r.x>=1?'superheated':r.x.toFixed(3))+(r.y?' · y = '+r.y.toFixed(4):'')}}
  fr=0;document.getElementById('acap').textContent=CAP[k]+' '+cur.txt}
 function draw(cv,Y,yl){var ctx=cv.getContext('2d'),Wd=cv.width,H=cv.height;ctx.clearRect(0,0,Wd,H);ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(50,15);ctx.lineTo(50,H-40);ctx.lineTo(Wd-15,H-40);ctx.stroke();ctx.fillStyle='#333';ctx.font='14px sans-serif';ctx.fillText(yl,8,22);ctx.fillText('s',Wd-30,H-15);
  var all=DOME.concat(cur.path),x0=0,x1=9.5,ys=all.map(Y),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
@@ -163,9 +163,9 @@ document.getElementById('gnew').onclick=function(){var c=document.getElementById
 document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var a=G.a,e=+document.getElementById('ge').value,w=+document.getElementById('gw').value,xv=document.getElementById('gx').value,x=+xv;
  var okE=Math.abs(e-a.eta)<=0.5,okW=Math.abs(w-a.wnet)<=a.wnet*.015,okX=a.x>=1?(xv===''||x>=1):Math.abs(x-a.x)<=0.01;
  var f=function(ok,lab,v){return ok?'<span class="ok">✔ '+lab+'</span>':'<span class="no">✘ '+lab+': expected '+v+'</span>'};
- var t='<p>'+f(okE,'η',a.eta.toFixed(2)+' %')+' · '+f(okW,'w<sub>net</sub>',a.wnet.toFixed(1)+' kJ/kg')+' · '+f(okX,'x',a.x>=1?'superheated (enter 1)':a.x.toFixed(3))+'</p>';
+ var t='<p>'+f(okE,'η',a.eta.toFixed(2)+' %')+' · '+f(okW,'W<sub>net</sub>',a.wnet.toFixed(1)+' kJ/kg')+' · '+f(okX,'x',a.x>=1?'superheated (enter 1)':a.x.toFixed(3))+'</p>';
  t+='<div class="tw"><table class="st"><thead><tr><th>State</th><th>p (bar)</th><th>T (°C)</th><th>h (kJ/kg)</th><th>s (kJ/kg·K)</th></tr></thead><tbody>'+a.st.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(r[1]*10).toFixed(2).replace(/\.?0+$/,'')+'</td><td>'+(r[2]==null?'–':(r[2]-273.15).toFixed(1))+'</td><td>'+r[3].toFixed(2)+'</td><td>'+(r[4]==null?'–':r[4].toFixed(4))+'</td></tr>'}).join('')+'</tbody></table></div>';
- t+='<p class="note">w<sub>T</sub> = '+a.wT.toFixed(1)+', w<sub>P</sub> = '+a.wP.toFixed(2)+', q<sub>s</sub> = '+a.qs.toFixed(1)+' kJ/kg · SSC = '+a.ssc.toFixed(3)+' kg/kWh. Properties from IAPWS-IF97; your table may differ slightly. Tolerance: η ±0.5 point, w<sub>net</sub> ±1.5 %, x ±0.01.</p>';
+ t+='<p class="note">W<sub>T</sub> = '+a.wT.toFixed(1)+', W<sub>P</sub> = '+a.wP.toFixed(2)+', Q<sub>s</sub> = '+a.qs.toFixed(1)+' kJ/kg · SSC = '+a.ssc.toFixed(3)+' kg/kWh. Properties from IAPWS-IF97; your table may differ slightly. Tolerance: η ±0.5 point, W<sub>net</sub> ±1.5 %, x ±0.01.</p>';
  document.getElementById('gres').innerHTML=t;CME.act('apply',UN,G.c+G.o.pb+G.o.tb+Date.now().toString(36).slice(-3),okE&&okW?2:1)};
 
 /* ---------- Quiz ---------- */

@@ -9,7 +9,7 @@ window.CME={
  ymd:function(d){var p=function(n){return(n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())},
  today:function(){var q=new URLSearchParams(location.search).get('today');return q||CME.ymd(new Date())},
  fmt:function(iso){var d=new Date(iso+'T00:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})},
- esc:function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\br_([kcpe])\b/g,'r<sub>$1</sub>')},
+ esc:function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\br_([kcpe])\b/g,'r<sub>$1</sub>').replace(/\b([QW])_(net|in|out|max|[PTCsr])\b/g,'$1<sub>$2</sub>')},
  prof:function(){return CME.rd('te1_prof',{reg:'',nick:'',code:''})},
  setProf:function(p){CME.wr('te1_prof',p)},
  api:function(action,data){var u=S.analytics&&S.analytics.endpoint;if(!u)return Promise.resolve({ok:false,error:'off'});var p=CME.prof();
@@ -23,7 +23,7 @@ window.CME={
 /* Listen engine: English in an Indian-English voice and Tamil in a Tamil voice, spoken in turn, so Thanglish lines are heard in both languages. */
 (function(){
 var TA=/[\u0B80-\u0BFF]/,STOP={on:0};
-function norm(t){return String(t).replace(/<sub>([kcpe])<\/sub>/g,' $1').replace(/\br_([kcpe])\b/g,'r $1')
+function norm(t){return String(t).replace(/<sub>([kcpe])<\/sub>/g,' $1').replace(/\br_([kcpe])\b/g,'r $1').replace(/\b([QW])_(net|in|out|max|[PTCsr])\b/g,'$1 $2')
  .replace(/_{2,}/g,' blank ').replace(/\bkJ\/kg\b/g,'kilo joule per kilo gram').replace(/\bMJ\/kg\b/g,'mega joule per kilo gram')
  .replace(/\bkWh\b/g,'kilo watt hour').replace(/\bMWh\b/g,'mega watt hour').replace(/\bGWh\b/g,'giga watt hour')
  .replace(/\bMW\b/g,'mega watt').replace(/\bkW\b/g,'kilo watt').replace(/\bGW\b/g,'giga watt')

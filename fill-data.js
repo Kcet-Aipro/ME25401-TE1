@@ -24,7 +24,7 @@ window.FILL={
 {g:"Steam",a:"SFEE",q:"Each component (boiler, turbine, condenser, pump) is analysed with the ___."},
 {g:"Carnot vapour",a:"wet",q:"The Carnot vapour cycle is impractical because the pump would have to compress ___ steam."},
 {g:"Rankine",a:"pump",q:"In the Rankine cycle the ___ work is very small because liquid water is nearly incompressible."},
-{g:"Rankine",a:"specific steam consumption",q:"SSC = 3600/w_net is the ___ in kg/kWh."},
+{g:"Rankine",a:"specific steam consumption",q:"SSC = 3600/W_net is the ___ in kg/kWh."},
 {g:"Rankine",a:"isentropic efficiency",q:"Actual turbine exit enthalpy: h4a = h3 − ηT(h3 − h4s), where ηT is the turbine ___."},
 {g:"Improve",a:"mean temperature",q:"Rankine efficiency rises when the ___ of heat addition rises: η = 1 − TL/Tm."},
 {g:"Improve",a:"dryness",q:"Raising boiler pressure alone raises efficiency but lowers the exhaust ___."},
