@@ -66,7 +66,7 @@ html.no-ta .ta,html.no-ta .tm{display:none!important}
 .toc.tabs a{flex:0 0 auto;margin:0;white-space:nowrap;text-decoration:none;color:var(--navy);border:1.5px solid transparent}
 .toc.tabs a:hover{border-color:var(--navy)}.toc.tabs a[aria-current]{background:var(--c,var(--navy));color:#fff}
 .tsel{flex:0 0 auto;font:700 14px var(--body);color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:4px 8px;background:#fff}
-main section[id]{scroll-margin-top:var(--hdr,110px)}
+main [id]{scroll-margin-top:var(--hdr,110px)}#drive,#after{min-height:calc(100vh - var(--hdr,110px) - 24px)}
 @media(min-width:641px){#top{display:contents}}@media(max-width:640px){.nav{position:static}}
 .fc a.soon{opacity:.4;border-style:dashed}
 @media(max-width:640px){.fam{flex-wrap:wrap}.fc{flex-wrap:wrap}}

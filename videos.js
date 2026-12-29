@@ -50,7 +50,7 @@ window.VID={
 42:[v('TD0lVkL_OUk','Morse test on a multi-cylinder petrol engine (lab)','SVNIT Surat, IC engines lab','10 min')],
 44:[a(4,82649,'Engine operating characteristics','45 min'),ta('BTvqfWhE-4c','Performance curve: speed vs brake thermal efficiency (M2.64)',AU,'5 min')],
 47:[o(a(9,82654,'Carburettor, mixture requirements','69 min')),v('toVfvRhWbj8','Transparent carburettor in slow motion','Smarter Every Day','25 min'),ta('6XcYAEIyltw','Simple carburettor (M2.27)',AU,'15 min')],
-48:[o(a(22,82667,'CI engine injection system','52 min')),ta('M0F7oRzyNTQ','Types of CI fuel injection systems (M2.39)',AU,'8 min')],
+48:[o(a(22,82667,'CI engine injection system','52 min')),{k:'vis',src:'Course video',t:'Fuel injection system: pump, injector and nozzle',d:'1EBDJfrDyK1PvSswyjc1qQBQ9PGFlSJed',m:'3.5 MB'},ta('M0F7oRzyNTQ','Types of CI fuel injection systems (M2.39)',AU,'8 min')],
 49:[o(a(15,82660,'Mechanical and electronic injection systems','50 min')),v('jAqC0qxIiL8','Port fuel injection (ECU-controlled)','Bosch Mobility','6 min')],
 50:[o(a(14,82659,'SI engine injection systems','53 min')),v('LjJSbHxIvnM','Gasoline direct injection','Bosch Mobility','8 min'),ta('MLbY3AI1z3Q','GDI',AT,'7 min')],
 51:[o(a(23,82668,'CI engine injection system (contd.)','61 min')),v('AgJRIIMdIM0','Common-rail system','Bosch Mobility','5 min'),ta('jxJAO_ZKC70','Common rail direct injection (CRDI)',AT,'6 min')],
