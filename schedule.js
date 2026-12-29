@@ -12,7 +12,7 @@ window.SCHEDULE = [{"n":1,"d":"2026-12-21","t":"Orientation","u":"Orientation","
 {"n":5,"d":"2026-12-23","t":"Lecture","u":"I","topic":"Otto cycle: mean effective pressure; worked problem","act":"Worked example, then half-done, then blank","asg":"","co":"CO2 (K3)","p":"P7 · 3.00–3.45"},
 {"n":6,"d":"2026-12-28","t":"Lecture","u":"I","topic":"Diesel cycle: processes, cut-off ratio, efficiency","act":"Animation; compare with Otto on T–s","asg":"","co":"CO1, CO2 (K3)","p":"P4 · alteration (extra)"},
 {"n":7,"d":"2026-12-29","t":"Lecture","u":"I","topic":"Diesel cycle: worked problems, effect of cut-off","act":"Anna University problem in pairs","asg":"","co":"CO2 (K3)","p":"P5 · 1.15–2.00"},
-{"n":8,"d":"2026-12-30","t":"Lecture","u":"I","topic":"Dual cycle: processes and efficiency","act":"Limiting cases (r_c = 1, r_p = 1)","asg":"","co":"CO1, CO2 (K3)","p":"P7 · 3.00–3.45"},
+{"n":8,"d":"2026-12-30","t":"Lecture","u":"I","topic":"Dual cycle: processes and efficiency","act":"Limiting cases (r_c = 1, α = 1)","asg":"","co":"CO1, CO2 (K3)","p":"P7 · 3.00–3.45"},
 {"n":9,"d":"2026-12-31","t":"Lecture","u":"I","topic":"Dual cycle: worked problems","act":"Anna University dual-cycle problem","asg":"","co":"CO2 (K3)","p":"P4 · 11.45–12.30"},
 {"n":10,"d":"2027-01-18","t":"Lecture","u":"I","topic":"Mean effective pressure; comparison of Otto, Diesel and Dual cycles","act":"T–s comparison build; same r vs same pmax","asg":"Assignment 1 issued","co":"CO3 (K4)","p":"P1 · 9.15–10.00"},
 {"n":11,"d":"2027-01-19","t":"Lecture","u":"I","topic":"Atkinson cycle; programming activity briefed","act":"Compare Atkinson with Otto; hybrid-car link; brief the analyser activity","asg":"","co":"CO3 (K4)","p":"P5 · 1.15–2.00"},

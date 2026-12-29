@@ -26,10 +26,10 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <ul class="rat">
 <li><b>r<sub>k</sub></b> compression ratio = V<sub>1</sub>/V<sub>2</sub> = 1 + V<sub>s</sub>/V<sub>c</sub> <span class="note">(all cycles)</span></li>
 <li><b>r<sub>c</sub></b> cut-off ratio = V<sub>3</sub>/V<sub>2</sub> (Dual: V<sub>4</sub>/V<sub>3</sub>): volume grows during constant-pressure heating</li>
-<li><b>r<sub>p</sub></b> pressure ratio = p<sub>3</sub>/p<sub>2</sub>: pressure rises during constant-volume heating (Otto, Dual)</li>
+<li><b>α</b> explosion pressure ratio = p<sub>3</sub>/p<sub>2</sub>: pressure rises during constant-volume heating (Otto, Dual)</li>
 <li><b>r<sub>e</sub></b> expansion ratio = V<sub>4</sub>/V<sub>3</sub> (Dual: V<sub>5</sub>/V<sub>4</sub>); for Diesel and Dual r<sub>e</sub> = r<sub>k</sub>/r<sub>c</sub></li></ul>
-<p class="note">State numbers follow the p–v diagram of each cycle. In Unit VI, r<sub>p</sub> is the compressor pressure ratio p<sub>2</sub>/p<sub>1</sub>.</p>
-<p class="ta">r<sub>k</sub> = compression, r<sub>c</sub> = cut-off, r<sub>p</sub> = pressure, r<sub>e</sub> = expansion. நான்கும் "பெரியது ÷ சிறியது"; எப்போதும் 1-ஐ விட அதிகம்.</p></section>
+<p class="note">State numbers follow the p–v diagram of each cycle. (r<sub>p</sub> is used only in Unit VI, for the compressor pressure ratio p<sub>2</sub>/p<sub>1</sub>.)</p>
+<p class="ta">r<sub>k</sub> = compression, r<sub>c</sub> = cut-off, α = explosion pressure, r<sub>e</sub> = expansion. நான்கும் "பெரியது ÷ சிறியது"; எப்போதும் 1-ஐ விட அதிகம்.</p></section>
 
 <section class="blk" id="path"><h2>🗺️ Today's path</h2>
 <p class="note">Open your session. Each one runs the same way: <b>sketch first → worked example → you try → reflect</b>. Tick "Done" when you finish; it stays on this device.</p>
@@ -41,7 +41,7 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <div class="b"><h4>2. Carnot (yardstick)</h4><ul><li>2 isothermal + 2 isentropic</li><li>η = 1 − TL/TH (kelvin!)</li><li>Highest η, but pm tiny → not practical</li></ul></div>
 <div class="b"><h4>3. Otto (SI engine)</h4><ul><li>Heat at constant volume</li><li>η = 1 − 1/r<sub>k</sub>^(γ−1): depends on r<sub>k</sub> only</li><li>r<sub>k</sub> limited to 8–11 by knock</li></ul></div>
 <div class="b"><h4>4. Diesel (CI engine)</h4><ul><li>Heat at constant pressure, r<sub>c</sub> = V3/V2</li><li>η falls as r<sub>c</sub> rises (more load)</li><li>r<sub>c</sub> = 1 + x(r<sub>k</sub> − 1) for cut-off at x of stroke</li></ul></div>
-<div class="b"><h4>5. Dual (real CI engine)</h4><ul><li>Part v = c (r<sub>p</sub>), part p = c (r<sub>c</sub>)</li><li>r<sub>c</sub> = 1 → Otto · r<sub>p</sub> = 1 → Diesel</li><li>Limited-pressure cycle</li></ul></div>
+<div class="b"><h4>5. Dual (real CI engine)</h4><ul><li>Part v = c (α), part p = c (r<sub>c</sub>)</li><li>r<sub>c</sub> = 1 → Otto · α = 1 → Diesel</li><li>Limited-pressure cycle</li></ul></div>
 <div class="b"><h4>6. Compare and extend</h4><ul><li>Same r, same Qs: Otto > Dual > Diesel</li><li>Same p_max: Diesel > Dual > Otto</li><li>Atkinson: expand to p1 → higher η, lower pm</li></ul></div>
 </div></section>
 
@@ -68,9 +68,9 @@ textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--rule);bo
 <p class="noprint"><button class="btn alt" type="button" onclick="print()">🖨️ Print this page</button></p>
 <div class="tw"><table><thead><tr><th>Cycle</th><th>Heat supplied / rejected (per kg)</th><th>Efficiency</th><th>Remember</th></tr></thead><tbody>
 <tr><td>Carnot</td><td>RT<sub>H</sub> ln(v3/v2) / RT<sub>L</sub> ln(v4/v1)</td><td>1 − T<sub>L</sub>/T<sub>H</sub></td><td>kelvin; pm tiny</td></tr>
-<tr><td>Otto</td><td>c<sub>v</sub>(T3 − T2) / c<sub>v</sub>(T4 − T1)</td><td>1 − 1/r<sub>k</sub><sup>γ−1</sup></td><td>T4 = r<sub>p</sub>T1; best work at T2 = √(T1T3)</td></tr>
+<tr><td>Otto</td><td>c<sub>v</sub>(T3 − T2) / c<sub>v</sub>(T4 − T1)</td><td>1 − 1/r<sub>k</sub><sup>γ−1</sup></td><td>T4 = αT1; best work at T2 = √(T1T3)</td></tr>
 <tr><td>Diesel</td><td>c<sub>p</sub>(T3 − T2) / c<sub>v</sub>(T4 − T1)</td><td>1 − (1/r<sub>k</sub><sup>γ−1</sup>)·(r<sub>c</sub><sup>γ</sup> − 1)/[γ(r<sub>c</sub> − 1)]</td><td>T4 = r<sub>c</sub><sup>γ</sup>T1; r<sub>c</sub> = 1 + x(r<sub>k</sub> − 1)</td></tr>
-<tr><td>Dual</td><td>c<sub>v</sub>(T3 − T2) + c<sub>p</sub>(T4 − T3) / c<sub>v</sub>(T5 − T1)</td><td>1 − (1/r<sub>k</sub><sup>γ−1</sup>)·(r<sub>p</sub>r<sub>c</sub><sup>γ</sup> − 1)/[(r<sub>p</sub> − 1) + γr<sub>p</sub>(r<sub>c</sub> − 1)]</td><td>T5 = r<sub>p</sub>r<sub>c</sub><sup>γ</sup>T1</td></tr>
+<tr><td>Dual</td><td>c<sub>v</sub>(T3 − T2) + c<sub>p</sub>(T4 − T3) / c<sub>v</sub>(T5 − T1)</td><td>1 − (1/r<sub>k</sub><sup>γ−1</sup>)·(αr<sub>c</sub><sup>γ</sup> − 1)/[(α − 1) + γα(r<sub>c</sub> − 1)]</td><td>T5 = αr<sub>c</sub><sup>γ</sup>T1</td></tr>
 <tr><td>Atkinson</td><td>c<sub>v</sub>(T3 − T2) / c<sub>p</sub>(T4 − T1)</td><td>1 − γ(r<sub>e</sub> − r<sub>k</sub>)/(r<sub>e</sub><sup>γ</sup> − r<sub>k</sub><sup>γ</sup>)</td><td>expands to p1</td></tr>
 </tbody></table></div>
 <ul class="steps"><li><b>Six steps for every numerical:</b> Given → convert units (K, kPa, m³) → sketch p–v and T–s → T and p at every state → Q<sub>s</sub>, Q<sub>r</sub>, W<sub>net</sub> → η and p<sub>m</sub> = W<sub>net</sub>/(v1 − v2), then check η with the formula.</li>
@@ -94,7 +94,7 @@ var P={
 5:{b:"A14, A26 · B11 · C8–C11",aim:"Otto cycle: mean effective pressure and a full numerical.",ta:"Otto cycle: mep, முழு numerical.",st:["Worked: C8 state by state.","Half-done: C10, finish states 3 and 4.","Blank: C9 on your own, then check."],r:"Which step did you get stuck on, and what unlocked it?"},
 6:{b:"A15–A17, A36 · B13–B15 · C3",aim:"Diesel cycle: cut-off ratio and efficiency.",ta:"Diesel cycle: cut-off ratio, efficiency.",st:["Sketch: horizontal 2–3 on p–v.","Worked: cut-off at 5 % of stroke → r<sub>c</sub>.","Try: A16, beware the 1.05 trap."],r:"Write r<sub>c</sub> = 1 + x(r<sub>k</sub> − 1) in your own words."},
 7:{b:"A18, A19, A34 · B16 · C12–C15, C27",aim:"Diesel cycle: problems and the effect of cut-off.",ta:"Diesel cycle: problem-கள், cut-off-ன் விளைவு.",st:["Worked: C12 state by state.","Half-done: C14 (a).","Blank: C27."],r:"Why do diesel engines lose efficiency at full load?"},
-8:{b:"A20–A22 · B17, B18 · C4",aim:"Dual cycle: the limited-pressure cycle of real CI engines.",ta:"Dual cycle: real CI engine-ன் limited-pressure cycle.",st:["Sketch: vertical then horizontal heat addition.","Worked: show r<sub>c</sub> = 1 gives Otto, r<sub>p</sub> = 1 gives Diesel.","Try: A22, r<sub>p</sub> from p_max."],r:"Where does a real diesel engine sit between Otto and Diesel?"},
+8:{b:"A20–A22 · B17, B18 · C4",aim:"Dual cycle: the limited-pressure cycle of real CI engines.",ta:"Dual cycle: real CI engine-ன் limited-pressure cycle.",st:["Sketch: vertical then horizontal heat addition.","Worked: show r<sub>c</sub> = 1 gives Otto, α = 1 gives Diesel.","Try: A22, α from p_max."],r:"Where does a real diesel engine sit between Otto and Diesel?"},
 9:{b:"A21 · C16, C17, C24–C26",aim:"Dual cycle: full numericals.",ta:"Dual cycle: முழு numerical-கள்.",st:["Worked: C16.","Half-done: C17 (find T3 first).","Blank: C24."],r:"Which state was hardest to find, and why?"},
 10:{b:"A23–A27, A33 · B19–B21, B25 · C6, C7, C20, C21",aim:"Mean effective pressure; comparing Otto, Diesel and Dual.",ta:"mep; Otto, Diesel, Dual ஒப்பீடு.",st:["Sketch: the four comparison cases on T–s.","Worked: C21 by numbers.","Try: C20, optimum r<sub>k</sub>."],r:"Both 'Otto is better' and 'Diesel is better' are true. Explain."},
 11:{b:"A28–A30 · B23, B24 · C5, C18",aim:"Atkinson cycle: extra expansion, higher efficiency.",ta:"Atkinson cycle: கூடுதல் expansion, அதிக efficiency.",st:["Sketch: expansion beyond V1 to p1.","Worked: C18 vs Otto.","Try: A30."],r:"Why do hybrid cars use Atkinson timing but trucks do not?"},
