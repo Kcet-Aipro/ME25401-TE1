@@ -28,5 +28,9 @@ function run(){var box=document.getElementById('sess');if(!box)return;var T=CME.
    var x={u:u,k:k,c:c,clear:cl,unclear:un,ok:ok};var Q=q();Q.push(x);CME.wr('te1_exq',Q);
    var p=CME.prof();ST[k]={c:c,q:!!(p.reg&&p.code),t:T};CME.wr('te1_exit',ST);CME.mark(k,true);cb.checked=true;CME.act('done',u,k);CME.xp(5);
    w.innerHTML='<p><b>🎟️ Thank you!</b> '+(p.reg&&p.code?'Sent to your faculty.':'Saved on this phone. It will go to your faculty once you join the register on <a href="progress.html">My progress</a>.')+'</p>';flush()}})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();flush()});else{run();flush()}
+/* Deep link from the QR code on a deck's last slide: unitN.html?exit=today opens the latest session's exit ticket */
+function go(){if(!/[?&]exit=/.test(location.search))return;var box=document.getElementById('sess');if(!box)return;
+ var L=box.querySelectorAll('details.s .exit');if(!L.length){box.scrollIntoView({block:'start'});return}var e=L[L.length-1],d=e.closest('details');if(d)d.open=true;
+ e.style.scrollMarginTop='calc(var(--hdr,110px) + 8px)';setTimeout(function(){e.scrollIntoView({behavior:'smooth',block:'start'});e.style.outline='3px solid #e69b00';setTimeout(function(){e.style.outline=''},2500)},350)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();flush();go()});else{run();flush();go()}
 })();
