@@ -164,6 +164,7 @@ function gen(c){var o,a,t,l,w,A,tol;
   w='T<sub>2</sub> = '+a.T2.toFixed(2)+' K · densities NA '+a.r0.toFixed(4)+', supercharged '+a.rs.toFixed(4)+', intercooled '+a.ri.toFixed(4)+' kg/m³ · BP '+a.bs.toFixed(2)+' / '+a.bi.toFixed(2)+' kW · compressor '+a.ws.toFixed(2)+' / '+a.wi.toFixed(2)+' kW · net '+a.ns.toFixed(2)+' / '+a.ni.toFixed(2)+' kW'}
  return{c:c,t:t,A:A,l:l,w:w,tol:tol}}
 document.getElementById('gnew').onclick=function(){G=gen(document.getElementById('gcyc').value);document.getElementById('gq').innerHTML=G.t;document.getElementById('l1').innerHTML=G.l[0];document.getElementById('l2').innerHTML=G.l[1];document.getElementById('gres').innerHTML='';document.getElementById('g1').value='';document.getElementById('g2').value=''};
+window.APPLY_STEPS=function(){if(!G)return[];var w=(G.w)||'';return w.split(' · ').map(function(x,i){return 'Step '+(i+1)+': '+x})};
 document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+document.getElementById('g1').value,+document.getElementById('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.tol[i]*Math.abs(G.A[i]),.005)});
  document.getElementById('gres').innerHTML='<p>'+ok.map(function(k,i){return k?'<span class="ok">✔ '+G.l[i]+'</span>':'<span class="no">✘ '+G.l[i]+': expected '+G.A[i].toFixed(3)+'</span>'}).join(' · ')+'</p><p class="note">'+G.w+'</p>';
  CME.act('apply',UN,G.c+Date.now().toString(36).slice(-4),ok[0]&&ok[1]?2:1)};
@@ -185,4 +186,6 @@ document.getElementById('qgo').onclick=function(){var game=document.getElementBy
   box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
  show()};
 })();
-</script></body></html>
+</script><script src="asked.js" defer></script>
+<script src="hints.js" defer></script>
+</body></html>

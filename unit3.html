@@ -185,6 +185,7 @@ function gen(c){var o={},A,t;
   t='A CI engine at <b>'+N5+' rpm</b> starts injection <b>'+soi+'° bTDC</b>; injection lasts <b>'+dur+'°</b> at a uniform rate and the ignition delay is <b>'+dl.toFixed(1)+' ms</b>. Find (1) the delay in degrees and (2) the percentage of the fuel injected before combustion starts.';A=[dd,Math.min(100,dd/dur*100)];o={l:['Delay (°)','Fuel in delay (%)'],tol:[.01,.02],w:'Crank speed '+d5.toFixed(1)+' °/ms · delay = '+dl.toFixed(1)+' × '+d5.toFixed(1)+' = '+dd.toFixed(1)+'° · combustion starts at '+(soi-dd>=0?(soi-dd).toFixed(1)+'° bTDC':(dd-soi).toFixed(1)+'° aTDC')+' · fuel injected in delay = '+A[1].toFixed(1)+' %'+(A[1]>=60?' → high knock risk':'')}}
  return{c:c,t:t,A:A,o:o}}
 document.getElementById('gnew').onclick=function(){G=gen(document.getElementById('gcyc').value);document.getElementById('gq').innerHTML=G.t;document.getElementById('l1').innerHTML=G.o.l[0];document.getElementById('l2').innerHTML=G.o.l[1];document.getElementById('gres').innerHTML='';document.getElementById('g1').value='';document.getElementById('g2').value=''};
+window.APPLY_STEPS=function(){if(!G)return[];var w=(G.o&&G.o.w)||'';return w.split(' · ').map(function(x,i){return 'Step '+(i+1)+': '+x})};
 document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+document.getElementById('g1').value,+document.getElementById('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.o.tol[i]*Math.abs(G.A[i]),.05)});
  document.getElementById('gres').innerHTML='<p>'+ok.map(function(k,i){return k?'<span class="ok">✔ '+G.o.l[i]+'</span>':'<span class="no">✘ '+G.o.l[i]+': expected '+G.A[i].toFixed(2)+'</span>'}).join(' · ')+'</p><p class="note">'+G.o.w+'</p>';
  CME.act('apply',UN,G.c+Date.now().toString(36).slice(-4),ok[0]&&ok[1]?2:1)};
@@ -207,4 +208,6 @@ document.getElementById('qgo').onclick=function(){var game=document.getElementBy
   box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
  show()};
 })();
-</script></body></html>
+</script><script src="asked.js" defer></script>
+<script src="hints.js" defer></script>
+</body></html>

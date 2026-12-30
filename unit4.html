@@ -150,6 +150,7 @@ function gen(c){var o,a,t,l,w,tol;
   w='Least-squares line through the first five points: ṁ<sub>f</sub> = '+a.c.toFixed(3)+' + '+a.m.toFixed(4)+' BP · at zero fuel BP = −'+a.fp.toFixed(2)+' kW, so FP = '+a.fp.toFixed(2)+' kW · IP at '+a.top+' kW = '+(a.top+a.fp).toFixed(2)+' kW · η<sub>m</sub> = '+a.em.toFixed(2)+' %. A graph read-off within ±4 % is accepted.'}
  return{c:c,t:t,A:a.A,l:l,w:w,tol:tol}}
 document.getElementById('gnew').onclick=function(){G=gen(document.getElementById('gcyc').value);document.getElementById('gq').innerHTML='<p>'+G.t+'</p>';document.getElementById('l1').innerHTML=G.l[0];document.getElementById('l2').innerHTML=G.l[1];document.getElementById('gres').innerHTML='';document.getElementById('g1').value='';document.getElementById('g2').value=''};
+window.APPLY_STEPS=function(){if(!G)return[];var w=(G.w)||'';return w.split(' · ').map(function(x,i){return 'Step '+(i+1)+': '+x})};
 document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+document.getElementById('g1').value,+document.getElementById('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.tol[i]*Math.abs(G.A[i]),.05)});
  document.getElementById('gres').innerHTML='<p>'+ok.map(function(k,i){return k?'<span class="ok">✔ '+G.l[i]+'</span>':'<span class="no">✘ '+G.l[i]+': expected '+G.A[i].toFixed(2)+'</span>'}).join(' · ')+'</p><p class="note">'+G.w+'</p>';
  CME.act('apply',UN,G.c+Date.now().toString(36).slice(-4),ok[0]&&ok[1]?2:1)};
@@ -171,4 +172,6 @@ document.getElementById('qgo').onclick=function(){var game=document.getElementBy
   box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
  show()};
 })();
-</script></body></html>
+</script><script src="asked.js" defer></script>
+<script src="hints.js" defer></script>
+</body></html>

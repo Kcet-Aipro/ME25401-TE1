@@ -160,6 +160,11 @@ document.getElementById('gnew').onclick=function(){var c=document.getElementById
  if(c==='regen')t+='Steam is bled at <b>'+o.pbl+' bar</b> to one open feed-water heater; the heater exit is saturated liquid. ';
  t+='Find the cycle efficiency, the net work per kg of steam'+(c==='regen'?' entering the turbine':'')+' and the dryness at the turbine exhaust'+(c!=='simple'&&c!=='actual'?' (LP exit)':'')+'. Include pump work.';
  document.getElementById('gq').innerHTML=t;document.getElementById('gres').innerHTML='';['ge','gw','gx'].forEach(function(i){document.getElementById(i).value=''})};
+window.APPLY_STEPS=function(){if(!G)return[];var a=G.a,L=[];
+ L.push('Step 1: draw the plant and the T–s diagram, number the states, and note p<sub>boiler</sub> = '+G.o.pb+' bar, p<sub>condenser</sub> = '+G.o.pc+' bar.');
+ a.st.forEach(function(r){L.push('State '+r[0]+': p = '+(r[1]*10).toFixed(2).replace(/\.?0+$/,'')+' bar'+(r[2]==null?'':', T = '+(r[2]-273.15).toFixed(1)+' °C')+', h = '+r[3].toFixed(2)+' kJ/kg'+(r[4]==null?'':', s = '+r[4].toFixed(4)+' kJ/kg·K'))});
+ L.push('Works: W<sub>T</sub> = '+a.wT.toFixed(1)+' kJ/kg, W<sub>P</sub> = '+a.wP.toFixed(2)+' kJ/kg, so W<sub>net</sub> = W<sub>T</sub> − W<sub>P</sub> = '+a.wnet.toFixed(1)+' kJ/kg');
+ L.push('Heat: Q<sub>s</sub> = '+a.qs.toFixed(1)+' kJ/kg, so η = W<sub>net</sub>/Q<sub>s</sub> = '+a.eta.toFixed(2)+' %; turbine exit dryness x = '+(a.x>=1?'superheated (enter 1)':a.x.toFixed(3)));return L};
 document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var a=G.a,e=+document.getElementById('ge').value,w=+document.getElementById('gw').value,xv=document.getElementById('gx').value,x=+xv;
  var okE=Math.abs(e-a.eta)<=0.5,okW=Math.abs(w-a.wnet)<=a.wnet*.015,okX=a.x>=1?(xv===''||x>=1):Math.abs(x-a.x)<=0.01;
  var f=function(ok,lab,v){return ok?'<span class="ok">✔ '+lab+'</span>':'<span class="no">✘ '+lab+': expected '+v+'</span>'};
@@ -185,4 +190,6 @@ document.getElementById('qgo').onclick=function(){var game=document.getElementBy
   box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
  show()};
 })();
-</script></body></html>
+</script><script src="asked.js" defer></script>
+<script src="hints.js" defer></script>
+</body></html>

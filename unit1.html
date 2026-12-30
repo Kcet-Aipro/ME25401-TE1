@@ -153,6 +153,18 @@ document.getElementById('gnew').onclick=function(){var c=document.getElementById
  G={c:c,r:r,T1:T1,p1:p1,qs:qs,a:solve(c,r,T1,p1*100,qs)};
  document.getElementById('gq').innerHTML='An air-standard <b>'+NM[c]+'</b> cycle has compression ratio <b>r<sub>k</sub> = '+r+'</b>. At the start of compression air is at <b>'+p1.toFixed(2)+' bar</b> and <b>'+(T1-273)+' °C</b>. Heat supplied is <b>'+qs+' kJ/kg</b>'+(c==='dual'?', half at constant volume and half at constant pressure':'')+'. Find the air-standard efficiency and the mean effective pressure. Take c<sub>p</sub> = 1.005, c<sub>v</sub> = 0.718 kJ/kg·K, γ = 1.4.';
  document.getElementById('gres').innerHTML='';document.getElementById('ge').value='';document.getElementById('gp').value=''};
+window.APPLY_STEPS=function(){if(!G)return[];var a=G.a,S=a.S,c=G.c,f=function(x,n){return x.toFixed(n)},L=[],n=S.length,sub=function(t){return t.replace(/_(\w+)/g,'<sub>$1</sub>')};
+ L.push(sub('Step 1, units: T_1 = '+G.T1+' K, p_1 = '+f(G.p1*100,1)+' kPa, v_1 = RT_1/p_1 = '+f(S[0].v,4)+' m³/kg'));
+ L.push(sub('Step 2, 1→2 isentropic compression: T_2 = T_1 r_k')+'<sup>γ−1</sup> = '+f(S[1].T,1)+' K, '+sub('p_2 = p_1 r_k')+'<sup>γ</sup> = '+f(S[1].p,1)+' kPa, '+sub('v_2 = v_1/r_k = ')+f(S[1].v,4)+' m³/kg');
+ if(c==='otto'){L.push(sub('Step 3, 2→3 heat at constant volume: T_3 = T_2 + Q_s/c_v = '+f(S[2].T,1)+' K, p_3 = p_2T_3/T_2 = '+f(S[2].p,1)+' kPa'));
+  L.push(sub('Step 4, 3→4 isentropic expansion: T_4 = T_3/r_k')+'<sup>γ−1</sup> = '+f(S[3].T,1)+' K')}
+ else if(c==='diesel'){L.push(sub('Step 3, 2→3 heat at constant pressure: T_3 = T_2 + Q_s/c_p = '+f(S[2].T,1)+' K, r_c = T_3/T_2 = '+f(S[2].T/S[1].T,3)+', v_3 = r_c v_2 = '+f(S[2].v,4)+' m³/kg'));
+  L.push(sub('Step 4, 3→4 isentropic expansion to v_1: T_4 = T_3(v_3/v_1)')+'<sup>γ−1</sup> = '+f(S[3].T,1)+' K')}
+ else{L.push(sub('Step 3, 2→3 half of Q_s at constant volume: T_3 = T_2 + (Q_s/2)/c_v = '+f(S[2].T,1)+' K, α = T_3/T_2 = '+f(S[2].T/S[1].T,3)));
+  L.push(sub('Step 4, 3→4 other half at constant pressure: T_4 = T_3 + (Q_s/2)/c_p = '+f(S[3].T,1)+' K, r_c = T_4/T_3 = '+f(S[3].T/S[2].T,3)));
+  L.push(sub('Step 5, 4→5 isentropic expansion to v_1: T_5 = T_4(v_4/v_1)')+'<sup>γ−1</sup> = '+f(S[4].T,1)+' K')}
+ L.push(sub('Next, heat rejected at constant volume: Q_r = c_v(T_'+n+' − T_1) = '+f(a.qr,1)+' kJ/kg; W_net = Q_s − Q_r = '+f(a.w,1)+' kJ/kg'));
+ L.push(sub('Last, η = W_net/Q_s = '+f(a.eta,2)+' %; p_m = W_net/(v_1 − v_2) = '+f(a.pm,2)+' bar. Check η with the formula for this cycle.'));return L};
 document.getElementById('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var e=+document.getElementById('ge').value,p=+document.getElementById('gp').value,a=G.a;
  var okE=Math.abs(e-a.eta)<=Math.max(.5,a.eta*.01),okP=Math.abs(p-a.pm)<=a.pm*.02;
  var t='<p>'+(okE?'<span class="ok">✔ η right</span>':'<span class="no">✘ η: expected '+a.eta.toFixed(2)+' %</span>')+' · '+(okP?'<span class="ok">✔ p<sub>m</sub> right</span>':'<span class="no">✘ p<sub>m</sub>: expected '+a.pm.toFixed(2)+' bar</span>')+'</p>';
@@ -176,4 +188,6 @@ document.getElementById('qgo').onclick=function(){var game=document.getElementBy
   box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
  show()};
 })();
-</script></body></html>
+</script><script src="asked.js" defer></script>
+<script src="hints.js" defer></script>
+</body></html>

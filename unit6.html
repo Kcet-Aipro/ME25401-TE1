@@ -173,7 +173,7 @@ var G=null;
 function gen(c){var o,a,t,l,w,A,tol;
  if(c==='ideal'){o={T1:rnd(288,310,1),rp:rnd(3,12,.5),T3:rnd(850,1300,10)};a=cycle(o);
   t='A gas turbine works on the ideal Brayton cycle. Air enters the compressor at 1 bar and <b>'+(o.T1-273)+' °C</b>; the pressure ratio is <b>'+o.rp+'</b> and the turbine inlet temperature is <b>'+(o.T3-273)+' °C</b>. Find (1) the cycle efficiency in % and (2) the net work in kJ/kg.';
-  l=['η (%)','w (kJ/kg)'];A=[a.eta*100,a.w];tol=[.01,.01];
+  l=['η (%)','W (kJ/kg)'];A=[a.eta*100,a.w];tol=[.01,.01];
   w='x = '+o.rp+'<sup>0.2857</sup> = '+Math.pow(o.rp,KX).toFixed(4)+' · T<sub>2</sub> = '+a.T2.toFixed(2)+' K, T<sub>4</sub> = '+a.T4.toFixed(2)+' K · W<sub>T</sub> = '+a.wt.toFixed(2)+', W<sub>C</sub> = '+a.wc.toFixed(2)+' → W = '+a.w.toFixed(2)+' kJ/kg · Q<sub>s</sub> = '+a.qs.toFixed(2)+' → η = '+(a.eta*100).toFixed(2)+' % · work ratio '+a.wr.toFixed(3)}
  else if(c==='opt'){o={T1:rnd(288,330,1),T3:rnd(1000,1400,10),ec:rnd(.78,.9,.01),et:rnd(.82,.92,.01)};a=opt(o);
   t='A gas turbine works between <b>'+(o.T1-273)+' °C</b> and <b>'+(o.T3-273)+' °C</b>. Compressor and turbine isentropic efficiencies are <b>'+Math.round(o.ec*100)+' %</b> and <b>'+Math.round(o.et*100)+' %</b>. Find (1) the pressure ratio for maximum net work and (2) the maximum net work in kJ/kg.';
@@ -193,6 +193,7 @@ function gen(c){var o,a,t,l,w,A,tol;
   w='Diffuser: T<sub>2</sub> = '+a.T2.toFixed(2)+' K, p<sub>2</sub> = '+a.p2.toFixed(2)+' kPa · compressor: T<sub>3</sub> = '+a.T3.toFixed(2)+' K, W<sub>C</sub> = '+a.wc.toFixed(2)+' kJ/kg · turbine: T<sub>5</sub> = '+a.T5.toFixed(2)+' K, p<sub>5</sub> = '+a.p5.toFixed(1)+' kPa · nozzle: T<sub>6</sub> = '+a.T6.toFixed(2)+' K · u<sub>e</sub> = '+a.ue.toFixed(1)+' m/s · F/ṁ = '+a.Fm.toFixed(1)+' · η<sub>p</sub> '+(a.ep*100).toFixed(1)+' %, η<sub>th</sub> '+(a.eth*100).toFixed(1)+' %'}
  return{c:c,t:t,A:A,l:l,w:w,tol:tol}}
 $('gnew').onclick=function(){G=gen($('gcyc').value);$('gq').innerHTML=G.t;$('l1').innerHTML=G.l[0];$('l2').innerHTML=G.l[1];$('gres').innerHTML='';$('g1').value='';$('g2').value=''};
+window.APPLY_STEPS=function(){if(!G)return[];var w=(G.w)||'';return w.split(' · ').map(function(x,i){return 'Step '+(i+1)+': '+x})};
 $('gchk').onclick=function(){if(!G){CME.toast('Press New problem first.');return}var u=[+$('g1').value,+$('g2').value],ok=u.map(function(x,i){return Math.abs(x-G.A[i])<=Math.max(G.tol[i]*Math.abs(G.A[i]),.005)});
  $('gres').innerHTML='<p>'+ok.map(function(kk,i){return kk?'<span class="ok">✔ '+G.l[i]+'</span>':'<span class="no">✘ '+G.l[i]+': expected '+G.A[i].toFixed(3)+'</span>'}).join(' · ')+'</p><p class="note">'+G.w+'</p>';
  CME.act('apply',UN,G.c+Date.now().toString(36).slice(-4),ok[0]&&ok[1]?2:1)};
@@ -214,4 +215,6 @@ document.getElementById('qgo').onclick=function(){var game=document.getElementBy
   box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
  show()};
 })();
-</script></body></html>
+</script><script src="asked.js" defer></script>
+<script src="hints.js" defer></script>
+</body></html>
