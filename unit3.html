@@ -208,6 +208,9 @@ document.getElementById('qgo').onclick=function(){var game=document.getElementBy
   box.innerHTML='<div class="res">You got '+right+' of '+idx.length+' right'+(game?' · Score '+score:'')+'.</div><h3>Answer key</h3><ol>'+log.map(function(l){var q=Q[l.n];return '<li>A'+(l.n+1)+': <b>'+'abcd'[q.a]+') '+CME.esc(q.o[q.a])+'</b> '+(l.ok?'<span class="ok">✔</span>':'<span class="no">✘ you chose '+'abcd'[l.i]+'</span>')+'</li>'}).join('')+'</ol><p class="note">Wrong answers? Open the bank on Drive and redo the worked solution, then play again.</p>'}
  show()};
 })();
-</script><script src="asked.js" defer></script>
+</script><script src="key3.js" defer></script>
+<script src="warmup.js" defer></script>
+<script src="conf.js" defer></script>
+<script src="asked.js" defer></script>
 <script src="hints.js" defer></script>
 </body></html>
