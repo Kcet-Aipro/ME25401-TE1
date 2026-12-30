@@ -14,7 +14,7 @@ function run(){var box=document.getElementById('passbox');if(!box)return;
    app=keys.filter(function(x){return(x.t==='apply'||x.t==='mission')&&uW(w,x.u)}).length,
    team=keys.filter(function(x){return(x.t==='boss'&&uW(w,x.u))||(x.t==='challenge'&&inW(w,dOf(x)))}).length;
   return[['🗓️ Habit','Active days on the site',hab,C.habit,'Open the site on '+C.habit+' different days'],
-   ['📘 Learn','Sessions ticked Done, with reflection',learn,C.learn,C.learn+' sessions Done in this window\'s units'],
+   ['📘 Learn','Sessions ticked Done (write your reflection too)',learn,C.learn,C.learn+' sessions Done in this window\'s units'],
    ['🪜 Practise','Exam Ladder days finished (a mock counts in full)',mock?C.practise:lad,C.practise,'Finish the daily rung on '+C.practise+' days, or take one mock test'],
    ['🏭 Apply','Apply-it task, mission or case study',app,C.apply,'Complete '+C.apply+' Apply-it task or case study'],
    ['🤝 Team','Boss Battle or class challenge',team,C.team,'Take part in '+C.team+' team challenge (your teacher may record it on paper)']]}
