@@ -17,9 +17,9 @@ window.KEY3={
  ['Cooling and lubrication keep parts at a safe temperature and reduce friction and wear. Supercharging and turbocharging push more air into the cylinder to get more power from the same engine.','Cooling, lubrication: பாதுகாப்பு; supercharging, turbocharging: அதிக air, அதிக power.','CO4']],
 6:[['The ideal Brayton cycle (compressor, combustion chamber, turbine) has η = 1 − 1/r_p<sup>(γ−1)/γ</sup>; it depends only on the pressure ratio.','Brayton η, pressure ratio r_p-ஐ மட்டும் பொறுத்தது.','CO1'],
  ['The compressor uses a large part of the turbine work, so the work ratio is small. Net work is greatest at an optimum r_p; regeneration, intercooling and reheat improve the cycle.','Compressor turbine work-ல் பெரும் பகுதியை எடுக்கிறது; regeneration, intercooling, reheat மேம்படுத்தும்.','CO3'],
- ['A jet engine turns gas energy into thrust: F = ṁ(V_j − V_a). Turbojet, turbofan and turboprop differ in how they share the energy between the jet and a fan or propeller.','Jet engine: gas energy → thrust; turbojet, turbofan, turboprop வேறுபாடு.','CO3']]};
+ ['A jet engine turns gas energy into thrust: F = ṁ(u_e − u). Turbojet, turbofan and turboprop differ in how they share the energy between the jet and a fan or propeller.','Jet engine: gas energy → thrust; turbojet, turbofan, turboprop வேறுபாடு.','CO3']]};
 (function(){function init(){var p=document.getElementById('path'),u=+((location.pathname.match(/unit(\d)/)||[])[1]),K=window.KEY3&&window.KEY3[u];if(!p||!K)return;
- var f=function(t){return CME.esc(t).replace(/&lt;(\/?sup)>/g,'<$1>').replace(/([ηvVp])_([mfja])\b/g,'$1<sub>$2</sub>')};
+ var f=function(t){return CME.esc(t).replace(/&lt;(\/?sup)>/g,'<$1>').replace(/([ηvVpu])_([mfjae])\b/g,'$1<sub>$2</sub>')};
  var s=document.createElement('section');s.className='blk key3';s.id='key3';
  s.innerHTML='<h2>⭐ 3 things to know</h2><p class="note">If you remember only three things from this unit, remember these.</p><ol>'+K.map(function(k){return '<li><span class="cop">'+k[2]+'</span> '+f(k[0])+'<p class="ta">'+CME.esc(k[1])+'</p></li>'}).join('')+'</ol>';
  p.parentNode.insertBefore(s,p)}
