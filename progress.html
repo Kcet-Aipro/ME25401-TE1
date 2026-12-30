@@ -39,7 +39,7 @@ $('mgo').onclick=function(){var K=list();if(!K.length)return;K=K.slice(0,10);var
    var nb=$('mn');nb.hidden=false;nb.focus();nb.onclick=function(){at++;show()}}})}
  show()};
 /* what next */
-var td=[];U.forEach(function(x){if(!x.u.ready)return;var miss=x.past-x.done;if(miss>0)td.push('Unit '+x.u.r+': '+miss+' past session'+(miss>1?'s':'')+' not ticked Done. <a href="#week">See which</a>');if(x.past&&x.best==null)td.push('Unit '+x.u.r+': play the quiz once in game mode. <a href="unit'+x.u.n+'.html#quiz">Quiz</a>');if(x.past&&!x.apply)td.push('Unit '+x.u.r+': check at least one Apply-it problem. <a href="unit'+x.u.n+'.html#apply">Apply it</a>')});
+var td=[];U.forEach(function(x){if(!x.u.ready)return;var miss=x.past-x.done;if(miss>0)td.push('Unit '+x.u.r+': '+miss+' past session'+(miss>1?'s':'')+' not ticked Done. <a href="#week">See which</a>');if(x.past&&x.best==null)td.push('Unit '+x.u.r+': play the quiz once in game mode. <a href="unit'+x.u.n+'.html#quiz">Quiz</a>');if(!SCHEDULE.some(function(s){return s.asg&&s.u===x.u.r&&s.d<=T})&&x.past&&!x.apply)td.push('Unit '+x.u.r+': check at least one Apply-it problem. <a href="unit'+x.u.n+'.html#apply">Apply it</a>')});
 if(K0.length)td.unshift('Retry your '+K0.length+' saved mistake'+(K0.length>1?'s':'')+' above.');
 td.push('Before a test: take a <a href="mock.html">unit drill or the all-units mock</a>.');
 /* sync line: is this phone's work reaching the class register? */
@@ -60,7 +60,12 @@ sync();
  h+='<li style="margin:6px 0">'+(nl>=2?'✅':'⬜')+' 🪜 Exam Ladder: '+nl+' / 2 days this week'+(nl<2?' <a href="ladder.html">Climb today</a>':'')+'</li><li style="margin:6px 0">'+(ad>=5?'✅':'⬜')+' 🗓️ Active days: '+Math.min(ad,5)+' / 5 this week</li></ul>';
  var P=[];U.forEach(function(x){if(!x.u.ready)return;var m=x.L.filter(function(s){return s.d<=T&&!isD(s)});if(m.length)P.push('<li><b>Unit '+x.u.r+'</b>: '+m.slice(0,6).map(function(s){return '<a href="unit'+x.u.n+'.html#path">S'+s.n+'</a>'}).join(', ')+(m.length>6?' and '+(m.length-6)+' more':'')+'</li>')});
  h+='<h3>⏳ Pending from earlier</h3>'+(P.length?'<ul>'+P.join('')+'</ul><p class="note">Open the session card, do the Core part and tick Done.</p>':'<p class="ok">🎉 No pending sessions. Well done!</p>');
- $('wkbox').innerHTML=h})();
+ /* D3: Assignment N = the unit's Apply-it problem set (3 problems checked), from its issue date */
+ var AS=SCHEDULE.filter(function(s){return s.asg}),NEED=3,ah=AS.map(function(s){var n=un(s.u),x=U.filter(function(y){return y.u.n===n})[0]||{apply:0},a=/Assignment (\d+)/.exec(s.asg),k=a?a[1]:'';
+  if(s.d>T)return null;var ok=x.apply>=NEED;if(!ok)td.unshift('Assignment '+k+' (Unit '+s.u+'): '+Math.min(x.apply,NEED)+' / '+NEED+' Apply-it problems checked. <a href="unit'+n+'.html#apply">Finish it</a>');
+  return '<li style="margin:6px 0">'+(ok?'✅':'⬜')+' <b>Assignment '+k+'</b> · Unit '+s.u+' Apply-it set: '+Math.min(x.apply,NEED)+' / '+NEED+' problems '+(ok?'(done)':'<a href="unit'+n+'.html#apply">Finish it</a>')+'</li>'}).filter(Boolean),nx=AS.filter(function(s){return s.d>T})[0];
+ h+='<h3>📝 Assignments</h3><ul class="plain" style="list-style:none;padding:0">'+(ah.length?ah.join(''):'<li class="note">No assignment issued yet.</li>')+(nx?'<li class="note" style="margin:6px 0">🕒 Next: '+CME.esc(nx.asg.split(':')[0])+' on '+CME.fmt(nx.d)+'</li>':'')+'</ul><p class="note">Each assignment is the unit\'s Apply-it problem set: check '+NEED+' problems on the unit page. No device? Do it on paper and hand it to your teacher; it is entered in the register.</p>';
+ $('wkbox').innerHTML=h;$('todo').innerHTML=td.slice(0,8).map(function(t){return '<li>'+t+'</li>'}).join('')})();
 
 $('todo').innerHTML=td.slice(0,8).map(function(t){return '<li>'+t+'</li>'}).join('');
 })();
