@@ -3,7 +3,7 @@
 <p class="lede">Exam conditions: one minute per question, no reasons until you finish. Then see your score by unit, course outcome and Bloom level, with every reason. Wrong answers go to <a href="progress.html#mist">My mistakes</a>.</p>
 <p class="ta">Exam மாதிரி: ஒரு கேள்விக்கு ஒரு நிமிடம். முடித்த பிறகு unit, CO வாரியாக மதிப்பெண் பாருங்கள். தவறியவை My mistakes-க்குப் போகும்.</p>
 <section class="blk" id="setup"><h2>⚙️ Set up</h2>
-<div class="card"><p class="gamebar"><label>Type <select id="mt"><option value="all">All-units mock</option><option value="unit">Unit drill</option></select></label>
+<div class="card"><p class="gamebar"><label>Type <select id="mt"><option value="all">All-units mock</option><option value="iat1">IAT-1 mock (Units I–II)</option><option value="unit">Unit drill</option></select></label>
 <label id="ulab" hidden>Unit <select id="mu"></select></label>
 <label>Questions <select id="mn"><option>10</option><option selected>20</option><option>30</option></select></label>
 <span class="pill" id="mtime"></span><button class="btn" id="mstart" type="button">Start</button></p>
@@ -16,15 +16,15 @@
 var $=function(i){return document.getElementById(i)},RM=['','I','II','III','IV','V','VI'],open=SITE.units.filter(function(u){return u.ready}).map(function(u){return u.n});
 open.forEach(function(n){$('mu').insertAdjacentHTML('beforeend','<option value="'+n+'">Unit '+RM[n]+'</option>')});
 function upd(){var u=$('mt').value==='unit';$('ulab').hidden=!u;$('mtime').textContent='⏱ '+$('mn').value+' min';
- $('mnote').textContent=u?'Questions from one unit only.':'Questions shared equally among the units open so far: '+open.map(function(n){return RM[n]}).join(', ')+'.'}
-['mt','mn','mu'].forEach(function(i){$(i).onchange=upd});upd();
+ $('mnote').textContent=u?'Questions from one unit only.':$('mt').value==='iat1'?(open.indexOf(2)>=0?'IAT-1 covers Units I and II: questions shared equally between them.':'IAT-1 covers Units I and II. Unit I questions for now; Unit II joins when it opens.'):'Questions shared equally among the units open so far: '+open.map(function(n){return RM[n]}).join(', ')+'.'}
+['mt','mn','mu'].forEach(function(i){$(i).onchange=upd});if(/[?&]t=iat1/.test(location.search))$('mt').value='iat1';upd();
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var P=[],ans=[],at=0,tick=null,left=0,mode='';
-$('mstart').onclick=function(){var N=+$('mn').value,units=$('mt').value==='unit'?[+$('mu').value]:open.slice();mode=$('mt').value;P=[];
+$('mstart').onclick=function(){var N=+$('mn').value,units=$('mt').value==='unit'?[+$('mu').value]:$('mt').value==='iat1'?[1,2].filter(function(n){return open.indexOf(n)>=0}):open.slice();mode=$('mt').value;P=[];
  var per=Math.floor(N/units.length),extra=N-per*units.length;
  shuffle(units.slice()).forEach(function(u,ix){var take=per+(ix<extra?1:0),idx=shuffle(CME.QZ(u).map(function(_,i){return i})).slice(0,take);idx.forEach(function(n){P.push({u:u,n:n})})});
  P=shuffle(P);ans=P.map(function(){return null});at=0;left=N*60;
- $('mtitle').textContent=mode==='unit'?'Unit '+RM[units[0]]+' drill':'All-units mock';$('setup').hidden=true;$('result').hidden=true;$('test').hidden=false;
+ $('mtitle').textContent=mode==='unit'?'Unit '+RM[units[0]]+' drill':mode==='iat1'?'IAT-1 mock (Units I–II)':'All-units mock';$('setup').hidden=true;$('result').hidden=true;$('test').hidden=false;
  clearInterval(tick);tick=setInterval(function(){left--;clock();if(left<=0)finish(true)},1000);clock();show();window.scrollTo(0,$('test').offsetTop-60)};
 function clock(){var m=Math.floor(Math.max(0,left)/60),s=Math.max(0,left)%60;$('clock').textContent='⏱ '+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;$('clock').style.background=left<60?'#fde2e2':''}
 function show(){var p=P[at],q=CME.QZ(p.u)[p.n];
